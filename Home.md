@@ -14,7 +14,9 @@ db.query("select * from users")
 
 ## Simple INSERT
 ```javascript
-db.none("insert into users(name, active) values($1, $2)")
+db.none("insert into users(name, active) values($1, $2)", [
+    'John', true
+])
     .then(function () {
         // success;
     }, function (reason) {
