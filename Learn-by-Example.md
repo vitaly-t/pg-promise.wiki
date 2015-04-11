@@ -11,6 +11,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Single](#single)
   - [Multiple](#multiple)
   - [Object](#object)
+* [Transactions](#transactions)
 
 ## Basics
 
@@ -97,18 +98,7 @@ db.query("select * from users where name = ${name} and active = ${active}",
     });
 ```
 
-## WHERE IN (values)
-```javascript
-var data = [1, 2, 3, 4];
-db.query("SELECT * FROM bla WHERE val IN (" + pgp.as.csv(data) + ")")
-    .then(function (data) {
-        console.log(data); // print data;
-    }, function (reason) {
-        console.log(reason); // print error;
-    });
-```
-
-## Transaction
+## Transactions
 ```javascript
 db.tx(function (t) {
     return promise.all([
@@ -121,6 +111,17 @@ db.tx(function (t) {
         // success;
     }, function (reason) {
         // error;
+    });
+```
+
+## WHERE IN (values)
+```javascript
+var data = [1, 2, 3, 4];
+db.query("SELECT * FROM bla WHERE val IN (" + pgp.as.csv(data) + ")")
+    .then(function (data) {
+        console.log(data); // print data;
+    }, function (reason) {
+        console.log(reason); // print error;
     });
 ```
 
