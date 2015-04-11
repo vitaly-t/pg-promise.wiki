@@ -71,24 +71,6 @@ db.query("select * from users where id=$1", 123)
     });
 ```
 
-```javascript
-db.query("select * from users where created < $1::date", new Date())
-    .then(function (data) {
-        console.log(data); // print data;
-    }, function (reason) {
-        console.log(reason); // print error;
-    });
-```
-
-```javascript
-db.query("select * from users where name = $1", "John")
-    .then(function (data) {
-        console.log(data); // print data;
-    }, function (reason) {
-        console.log(reason); // print error;
-    });
-```
-
 ### Multiple
 ```javascript
 db.query("select * from users where id = $1 and created < $2 and active = $3",
