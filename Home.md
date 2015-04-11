@@ -2,7 +2,7 @@
 
 This tutorial got started on April 11, 2015, and needs some good writing before it is good for general use.
 
-## Simple SELECT
+### Simple SELECT
 ```javascript
 db.query("select * from users where active=$1", true)
     .then(function (data) {
@@ -12,7 +12,7 @@ db.query("select * from users where active=$1", true)
     });
 ```
 
-## Simple INSERT
+### Simple INSERT
 ```javascript
 db.none("insert into users(name, active) values($1, $2)", [
     'John', true
@@ -24,7 +24,7 @@ db.none("insert into users(name, active) values($1, $2)", [
     });
 ```
 
-## INSERT with result
+### INSERT with result
 ```javascript
 db.one("insert into users(name, active) values($1, $2) returning id", [
     'John', true
