@@ -1,6 +1,6 @@
 # Learn by Example
 
->This tutorial got started on April 11, 2015, and needs a bit of writing before it is ready for general use.
+>This tutorial got started on April 11, 2015, and needs a bit of writing before it is ready for general use, and until it is, mistakes are quite possible.
 
 This tutorial is to be used for quick reference and to help first time users get started right away. For complete overview of the library use the [official documentation](https://github.com/vitaly-t/pg-promise).
 
