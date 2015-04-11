@@ -2,6 +2,9 @@
 
 This tutorial got started on April 11, 2015, and needs some good writing before it is good for general use.
 
+* [Basics](#basics)
+* [Parameters](#parameters)
+
 ## Basics
 
 ### Simple SELECT
