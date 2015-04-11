@@ -106,8 +106,8 @@ db.query("select * from users where name = ${name} and active = ${active}",
 ```javascript
 db.tx(function (t) {
     return promise.all([
-        t.query("update users set active=$1 where id=$2", [true, 123]),
-        t.query("insert into audit(status, id) values($1, $2)", ['active', 123])
+        t.none("update users set active=$1 where id=$2", [true, 123]),
+        t.none("insert into audit(status, id) values($1, $2)", ['active', 123])
     ]);
 })
     .then(function (data) {
