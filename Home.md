@@ -12,6 +12,28 @@ db.query("select * from users")
     });
 ```
 
+## Simple INSERT
+```javascript
+db.none("insert into users(name, active) values($1, $2)")
+    .then(function () {
+        // success;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
+
+## INSERT with result
+```javascript
+db.one("insert into users(name, active) values($1, $2) returning id", [
+    'John', true
+])
+    .then(function (data) {
+        console.log(data.id); // print new user id;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
+
 ## Parameters
 
 ### Single Parameter
