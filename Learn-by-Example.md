@@ -69,7 +69,7 @@ db.proc('myProcName', [123, new Date()])
 #### Single Parameter
 
 ```javascript
-db.query("select * from users where id=$1", 123)
+db.one("select * from users where id=$1", 123)
     .then(function (data) {
         console.log(data); // print data;
     }, function (reason) {
@@ -79,8 +79,8 @@ db.query("select * from users where id=$1", 123)
 
 #### Multiple Parameters
 ```javascript
-db.query("select * from users where id = $1 and created < $2 and active = $3",
-    [123, new Date(), true])
+db.query("select * from users where created < $2::date and active = $3",
+    [new Date(), true])
     .then(function (data) {
         console.log(data); // print data;
     }, function (reason) {
@@ -98,6 +98,19 @@ db.query("select * from users where name = ${name} and active = ${active}",
     })
     .then(function (data) {
         console.log(data); // print data;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
+
+#### Parameter with Array
+```javascript
+db.none("insert into data(direction) values(${vector})",
+    {
+        vector: [[1,2,3],[4,5,6],[7,8,9]]
+    })
+    .then(function () {
+        // success;
     }, function (reason) {
         console.log(reason); // print error;
     });
