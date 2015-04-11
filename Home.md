@@ -10,6 +10,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [INSERT with Result](#insert-with-result)
   - [Calling Functions](#calling-functions)
 * [Parameters](#parameters)
+  - [Single Parameter](#single-parameter)
 
 ## Basics
 
