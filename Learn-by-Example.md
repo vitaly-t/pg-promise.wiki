@@ -6,9 +6,9 @@ This tutorial is to be used for quick reference and to help first time users get
   - [INSERT with Result](#insert-with-result)
   - [Functions & Procedures](#functions--procedures)
 * [Parameters](#parameters)
-  - [Single](#single)
-  - [Multiple](#multiple)
-  - [Object](#object)
+  - [Single Parameter](#single-parameter)
+  - [Multiple Parameters](#multiple-parameters)
+  - [Parameter-Object](#parameter-object)
 * [Transactions](#transactions)
 * [Miscellaneous](#miscellaneous)
 
@@ -64,7 +64,7 @@ db.proc('myProcName', [123, new Date()])
 ```
 ## Parameters
 
-#### Single
+#### Single Parameter
 
 ```javascript
 db.query("select * from users where id=$1", 123)
@@ -75,7 +75,7 @@ db.query("select * from users where id=$1", 123)
     });
 ```
 
-#### Multiple
+#### Multiple Parameters
 ```javascript
 db.query("select * from users where id = $1 and created < $2 and active = $3",
     [123, new Date(), true])
@@ -86,7 +86,7 @@ db.query("select * from users where id = $1 and created < $2 and active = $3",
     });
 ```
 
-#### Object
+#### Parameter-Object
 
 ```javascript
 db.query("select * from users where name = ${name} and active = ${active}",
