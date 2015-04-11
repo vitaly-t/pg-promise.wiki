@@ -45,16 +45,23 @@ db.one("insert into users(name, active) values($1, $2) returning id",
     });
 ```
 
-#### Calling Functions
+#### Functions & Procedures
 ```javascript
-db.func('findAudit', [123, new Date()])
+db.func('myFuncName', [123, new Date()])
     .then(function (data) {
         console.log(data); // print data;
     }, function (reason) {
         console.log(reason); // print error;
     });
 ```
-
+```javascript
+db.proc('myProcName', [123, new Date()])
+    .then(function (data) {
+        // success;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
 ## Parameters
 
 #### Single
