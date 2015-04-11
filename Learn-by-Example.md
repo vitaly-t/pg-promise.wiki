@@ -4,7 +4,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Simple SELECT](#simple-select)
   - [Simple INSERT](#simple-insert)
   - [INSERT with Result](#insert-with-result)
-  - [Calling Functions](#functions--procedures)
+  - [Functions & Procedures](#functions--procedures)
 * [Parameters](#parameters)
   - [Single](#single)
   - [Multiple](#multiple)
