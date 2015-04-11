@@ -1,4 +1,4 @@
-## Learn by example
+# Learn by example
 
 
 ## WHERE IN (values)
@@ -28,7 +28,7 @@ db.tx(function (t) {
     });
 ```
 
-INSERT Binary
+## INSERT Binary
 ```javascript
 var fs = require('fs');
 
