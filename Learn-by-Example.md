@@ -128,7 +128,7 @@ db.query("SELECT * FROM bla WHERE val IN (" + pgp.as.csv(data) + ")")
     });
 ```
 
-### INSERT Binary
+#### INSERT Binary
 ```javascript
 var fs = require('fs');
 
