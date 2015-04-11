@@ -26,9 +26,8 @@ db.query("select * from users where active=$1", true)
 
 #### Simple INSERT
 ```javascript
-db.none("insert into users(name, active) values($1, $2)", [
-    'John', true
-])
+db.none("insert into users(name, active) values($1, $2)",
+    ['John', true])
     .then(function () {
         // success;
     }, function (reason) {
