@@ -9,6 +9,7 @@ db.query("SELECT * FROM bla WHERE val IN (" + pgp.as.csv(data) + ")")
     }, function (reason) {
         console.log(reason); // print error;
     });
+```
 
 ## Transaction
 ```javascript
