@@ -57,7 +57,7 @@ db.func('myFuncName', [123, new Date()])
 ```javascript
 db.proc('myProcName', [123, new Date()])
     .then(function (data) {
-        // success;
+        console.log(data); // print data, if any;
     }, function (reason) {
         console.log(reason); // print error;
     });
