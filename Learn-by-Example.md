@@ -1,4 +1,4 @@
-# Learn by Example
+# PG Promise Recipes
 
 >This tutorial got started on April 11, 2015, and needs a bit of writing before it is ready for general use, and until it is, mistakes are quite possible.
 
