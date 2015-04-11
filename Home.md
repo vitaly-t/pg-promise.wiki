@@ -2,6 +2,15 @@
 
 This tutorial got started on April 11, 2015, and needs some good writing before it is good for general use.
 
+```javascript
+db.query("select * from users")
+    .then(function (data) {
+        console.log(data); // print data;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
+
 ## WHERE IN (values)
 ```javascript
 var data = [1, 2, 3, 4];
