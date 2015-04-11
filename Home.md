@@ -45,7 +45,7 @@ db.one("insert into users(name, active) values($1, $2) returning id", [
 ```javascript
 db.func('findAudit', [123, new Date()])
     .then(function (data) {
-        console.log(data); // printing data;
+        console.log(data); // print data;
     }, function (reason) {
         console.log(reason); // print error;
     });
