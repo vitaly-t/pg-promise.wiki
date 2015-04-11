@@ -57,7 +57,7 @@ db.query("select * from users where id=$1 and created < $2::date",
 ### Parameter - Object
 
 ```javascript
-db.query("select * from users where name = {$name} and active = ${$active}",
+db.query("select * from users where name = ${name} and active = ${active}",
     {
         name: 'John',
         active: true
@@ -67,7 +67,6 @@ db.query("select * from users where name = {$name} and active = ${$active}",
     }, function (reason) {
         console.log(reason); // print error;
     });
-
 ```
 
 ## WHERE IN (values)
