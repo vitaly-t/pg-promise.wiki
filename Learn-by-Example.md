@@ -16,7 +16,7 @@ This tutorial is to be used for quick reference and to help first time users get
 
 ## Basics
 
-### Simple SELECT
+#### Simple SELECT
 ```javascript
 db.query("select * from users where active=$1", true)
     .then(function (data) {
@@ -26,7 +26,7 @@ db.query("select * from users where active=$1", true)
     });
 ```
 
-### Simple INSERT
+#### Simple INSERT
 ```javascript
 db.none("insert into users(name, active) values($1, $2)", [
     'John', true
@@ -38,7 +38,7 @@ db.none("insert into users(name, active) values($1, $2)", [
     });
 ```
 
-### INSERT with result
+#### INSERT with result
 ```javascript
 db.one("insert into users(name, active) values($1, $2) returning id", [
     'John', true
@@ -50,7 +50,7 @@ db.one("insert into users(name, active) values($1, $2) returning id", [
     });
 ```
 
-### Calling Functions
+#### Calling Functions
 ```javascript
 db.func('findAudit', [123, new Date()])
     .then(function (data) {
@@ -62,7 +62,7 @@ db.func('findAudit', [123, new Date()])
 
 ## Parameters
 
-### Single
+#### Single
 
 ```javascript
 db.query("select * from users where id=$1", 123)
@@ -73,7 +73,7 @@ db.query("select * from users where id=$1", 123)
     });
 ```
 
-### Multiple
+#### Multiple
 ```javascript
 db.query("select * from users where id = $1 and created < $2 and active = $3",
     [123, new Date(), true])
@@ -84,7 +84,7 @@ db.query("select * from users where id = $1 and created < $2 and active = $3",
     });
 ```
 
-### Object
+#### Object
 
 ```javascript
 db.query("select * from users where name = ${name} and active = ${active}",
@@ -100,6 +100,7 @@ db.query("select * from users where name = ${name} and active = ${active}",
 ```
 
 ## Transactions
+
 ```javascript
 db.tx(function (t) {
     return promise.all([
@@ -117,7 +118,7 @@ db.tx(function (t) {
 
 ## Miscellaneous
 
-### WHERE IN (values)
+#### WHERE IN (values)
 ```javascript
 var data = [1, 2, 3, 4];
 db.query("SELECT * FROM bla WHERE val IN (" + pgp.as.csv(data) + ")")
