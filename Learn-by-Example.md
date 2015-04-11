@@ -11,6 +11,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Single Parameter](#single-parameter)
   - [Multiple Parameters](#multiple-parameters)
   - [Parameter-Object](#parameter-object)
+  - [Passing Arrays](#passing-arrays)
 * [Transactions](#transactions)
 * [Miscellaneous](#miscellaneous)
 
