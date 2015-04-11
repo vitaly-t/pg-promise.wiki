@@ -105,7 +105,7 @@ db.query("select * from users where name = ${name} and active = ${active}",
 
 #### Passing Arrays
 
-Passing array as an object property:
+As a property of an object:
 ```javascript
 db.none("insert into data(direction) values(${vector})",
     {
@@ -119,7 +119,7 @@ db.none("insert into data(direction) values(${vector})",
     });
 ```
 
-Passing array as a parameter in array of parameters:
+As a parameter inside the array of parameters:
 ```javascript
 db.none("insert into data(labels) values($1)",
     [
