@@ -1,1 +1,1 @@
->Better to See Once Than to Hear 100 Times
+It's better to see once than to hear 100 times.
