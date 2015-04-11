@@ -4,7 +4,7 @@ This tutorial got started on April 11, 2015, and needs some good writing before 
 
 ## Simple SELECT
 ```javascript
-db.query("select * from users")
+db.query("select * from users where active=$1", true)
     .then(function (data) {
         console.log(data); // print data;
     }, function (reason) {
