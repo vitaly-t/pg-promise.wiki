@@ -103,12 +103,25 @@ db.query("select * from users where name = ${name} and active = ${active}",
     });
 ```
 
-#### Parameter with Array
+#### Passing Arrays
 ```javascript
 db.none("insert into data(direction) values(${vector})",
     {
-        vector: [[1,2,3],[4,5,6],[7,8,9]]
+        vector: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     })
+    .then(function () {
+        // success;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
+
+```javascript
+db.none("insert into data(labels) values($1)",
+    [
+        // two-dimension array of strings:
+        [['one', 'two'], ['three', 'four']]
+    ])
     .then(function () {
         // success;
     }, function (reason) {
