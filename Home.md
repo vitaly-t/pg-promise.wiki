@@ -10,7 +10,9 @@ This tutorial is to be used for quick reference and to help first time users get
   - [INSERT with Result](#insert-with-result)
   - [Calling Functions](#calling-functions)
 * [Parameters](#parameters)
-  - [Single Parameter](#single-parameter)
+  - [Single](#single)
+  - [Multiple](#multiple)
+  - [Object](#object)
 
 ## Basics
 
@@ -60,7 +62,7 @@ db.func('findAudit', [123, new Date()])
 
 ## Parameters
 
-### Single Parameter
+### Single
 
 ```javascript
 db.query("select * from users where id=$1", 123)
@@ -89,7 +91,7 @@ db.query("select * from users where name = $1", "John")
     });
 ```
 
-### Multiple Parameters
+### Multiple
 ```javascript
 db.query("select * from users where id = $1 and created < $2 and active = $3",
     [123, new Date(), true])
@@ -100,7 +102,7 @@ db.query("select * from users where id = $1 and created < $2 and active = $3",
     });
 ```
 
-### Parameter - Object
+### Object
 
 ```javascript
 db.query("select * from users where name = ${name} and active = ${active}",
