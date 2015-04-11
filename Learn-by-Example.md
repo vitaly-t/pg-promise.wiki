@@ -120,7 +120,7 @@ db.none("insert into data(direction) values(${vector})",
     });
 ```
 
-- as a parameter inside the array of parameters:
+- as an element inside the array of parameters:
 ```javascript
 db.none("insert into data(labels) values($1)",
     [
