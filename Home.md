@@ -34,6 +34,25 @@ db.query("select * from users where created < $1::date", new Date())
     });
 ```
 
+```javascript
+db.query("select * from users where name = $1", "John")
+    .then(function (data) {
+        console.log(data); // print data;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
+
+### Multiple Parameters
+```javascript
+db.query("select * from users where id=$1 and created < $2::date", [123, new Date()])
+    .then(function (data) {
+        console.log(data); // print data;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
+
 
 ## WHERE IN (values)
 ```javascript
