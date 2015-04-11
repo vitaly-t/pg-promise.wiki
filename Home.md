@@ -5,6 +5,7 @@ This tutorial got started on April 11, 2015, and needs some good writing before 
 * [Basics](#basics)
   - [Simple SELECT](#simple-select)
   - [Simple INSERT](#simple-insert)
+  - [INSERT with Result](#insert-with-result)
 * [Parameters](#parameters)
 
 ## Basics
