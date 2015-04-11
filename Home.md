@@ -28,3 +28,19 @@ db.tx(function (t) {
     });
 ```
 
+INSERT Binary
+```javascript
+var fs = require('fs');
+
+// read in image in hex format:
+fs.readFile('image.jpg', 'hex', function (err, imgData) {
+    var data = '\\x' + imgData; // indicate a hex string;
+    // inserting data into column 'img' of type 'bytea':
+    db.query('insert into images (img) values ($1)', data)
+        .then(function () {
+            // success;
+        }, function (reason) {
+            console.log(reason); // print why it failed;
+        });
+});
+```
