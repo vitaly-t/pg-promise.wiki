@@ -45,14 +45,14 @@ db.query("select * from users where name = $1", "John")
 
 ### Multiple Parameters
 ```javascript
-db.query("select * from users where id=$1 and created < $2::date", [123, new Date()])
+db.query("select * from users where id=$1 and created < $2::date",
+    [123, new Date()])
     .then(function (data) {
         console.log(data); // print data;
     }, function (reason) {
         console.log(reason); // print error;
     });
 ```
-
 
 ## WHERE IN (values)
 ```javascript
