@@ -12,6 +12,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Multiple](#multiple)
   - [Object](#object)
 * [Transactions](#transactions)
+* [Miscellaneous](#miscellaneous)
 
 ## Basics
 
@@ -114,7 +115,9 @@ db.tx(function (t) {
     });
 ```
 
-## WHERE IN (values)
+## Miscellaneous
+
+### WHERE IN (values)
 ```javascript
 var data = [1, 2, 3, 4];
 db.query("SELECT * FROM bla WHERE val IN (" + pgp.as.csv(data) + ")")
@@ -125,7 +128,7 @@ db.query("SELECT * FROM bla WHERE val IN (" + pgp.as.csv(data) + ")")
     });
 ```
 
-## INSERT Binary
+### INSERT Binary
 ```javascript
 var fs = require('fs');
 
