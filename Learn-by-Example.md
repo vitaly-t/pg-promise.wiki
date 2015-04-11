@@ -108,9 +108,9 @@ db.query("select * from users where name = ${name} and active = ${active}",
 
 - as a property of an object:
 ```javascript
-db.none("insert into data(direction) values(${vector})",
+db.none("insert into data(point) values(${vector})",
     {
-        // two-dimension array of integers: direction int[][];
+        // two-dimension array of integers: point int[][];
         vector: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     })
     .then(function () {
