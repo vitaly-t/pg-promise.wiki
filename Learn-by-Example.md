@@ -36,9 +36,8 @@ db.none("insert into users(name, active) values($1, $2)", ['John', true])
 
 #### INSERT with result
 ```javascript
-db.one("insert into users(name, active) values($1, $2) returning id", [
-    'John', true
-])
+db.one("insert into users(name, active) values($1, $2) returning id",
+    ['John', true])
     .then(function (data) {
         console.log(data.id); // print new user id;
     }, function (reason) {
