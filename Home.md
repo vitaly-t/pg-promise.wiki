@@ -8,6 +8,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Simple SELECT](#simple-select)
   - [Simple INSERT](#simple-insert)
   - [INSERT with Result](#insert-with-result)
+  - [Calling Functions](#calling-functions)
 * [Parameters](#parameters)
 
 ## Basics
@@ -46,7 +47,7 @@ db.one("insert into users(name, active) values($1, $2) returning id", [
     });
 ```
 
-### Select from Function
+### Calling Functions
 ```javascript
 db.func('findAudit', [123, new Date()])
     .then(function (data) {
