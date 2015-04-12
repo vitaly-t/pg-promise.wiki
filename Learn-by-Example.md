@@ -155,7 +155,7 @@ db.tx(function (t) {
 #### WHERE IN (values)
 ```javascript
 var data = [1, 2, 3, 4];
-db.query("SELECT * FROM table WHERE id IN (" + pgp.as.csv(data) + ")")
+db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
     .then(function (data) {
         console.log(data); // print data;
     }, function (reason) {
