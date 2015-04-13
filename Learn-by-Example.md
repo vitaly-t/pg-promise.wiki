@@ -10,6 +10,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Multiple Parameters](#multiple-parameters)
   - [Parameter-Object](#parameter-object)
   - [Passing Arrays](#passing-arrays)
+  - [Raw Text](#raw-text)
 * [Transactions](#transactions)
   - [Simple](#simple)
   - [With Results](#with-results)
@@ -134,7 +135,7 @@ db.none("insert into data(labels) values($1)",
         console.log(reason); // print error;
     });
 ```
-#### Raw Text injection
+#### Raw Text
 
 Raw text is injected by appending `^` to variable name: `$1^,$2^,..` and `${propName^}`:
 ```javascript
