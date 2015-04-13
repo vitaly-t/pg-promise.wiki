@@ -153,6 +153,7 @@ db.tx(function (t) {
 ## Miscellaneous
 
 #### WHERE IN (values)
+* simple
 ```javascript
 var data = [1, 2, 3, 4];
 db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
@@ -160,6 +161,21 @@ db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
         console.log(data); // print data;
     }, function (reason) {
         console.log(reason); // print error;
+    });
+```
+* with return results
+```javascript
+db.tx(function (t) {
+    return promise.all([
+        t.one("insert into users(name) values($1) returning id", "John"),
+        t.one("insert into events(code) values($1) returning id", 123)
+    ]);
+})
+    .then(function (data) {
+        console.log(data[0].id); // print new user id;
+        console.log(data[1].id); // print new event id;
+    }, function (reason) {
+        // error;
     });
 ```
 
