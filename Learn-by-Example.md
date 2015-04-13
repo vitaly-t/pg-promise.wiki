@@ -15,7 +15,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Simple](#simple)
   - [With Results](#with-results)
   - [Nested](#nested)
-* [Miscellaneous](#miscellaneous)
+* [Other Recipes](#other-recipes)
   - [WHERE IN (values)](#where-in-values)
   - [INSERT Binary](#insert-binary)
 
@@ -201,7 +201,7 @@ db.tx(function (t1) {
     });
 ```
 
-## Misc. Recipes
+## Other Recipes
 
 #### WHERE IN (values)
 ```javascript
