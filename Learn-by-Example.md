@@ -13,6 +13,8 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Parameter-Object](#parameter-object)
   - [Passing Arrays](#passing-arrays)
 * [Transactions](#transactions)
+  - [Simple](#simple)
+  - [With Results](#with-results)
 * [Miscellaneous](#miscellaneous)
 
 ## Basics
