@@ -201,7 +201,7 @@ db.tx(function (t1) {
     });
 ```
 
-## Miscellaneous
+## Misc. Recipes
 
 #### WHERE IN (values)
 ```javascript
