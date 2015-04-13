@@ -15,6 +15,7 @@ This tutorial is to be used for quick reference and to help first time users get
 * [Transactions](#transactions)
   - [Simple](#simple)
   - [With Results](#with-results)
+  - [Nested](#nested)
 * [Miscellaneous](#miscellaneous)
 
 ## Basics
@@ -162,6 +163,27 @@ db.tx(function (t) {
     .then(function (data) {
         console.log(data[0].id); // print new user id;
         console.log(data[1].id); // print new event id;
+    }, function (reason) {
+        // error;
+    });
+```
+#### Nested
+```javascript
+db.tx(function (t1) {
+    return promise.all([
+        t1.none("update users set active=$1 where id=$2", [true, 123]),
+        t1.none("insert into audit(status, id) values($1, $2)", ['active', 123]),
+        t1.tx(function (t2) {
+            return promise.all([
+                t2.one("insert into users(name) values($1) returning id", "John"),
+                t2.one("insert into events(code) values($1) returning id", 123)
+            ]);
+        })
+    ]);
+})
+    .then(function (data) {
+        console.log(data[2][0].id); // print new user id;
+        console.log(data[2][1].id); // print new event id;
     }, function (reason) {
         // error;
     });
