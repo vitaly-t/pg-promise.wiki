@@ -149,7 +149,7 @@ db.tx(function (t) {
         // error;
     });
 ```
-#### with return results
+#### With Results
 ```javascript
 db.tx(function (t) {
     return promise.all([
