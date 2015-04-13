@@ -16,6 +16,8 @@ This tutorial is to be used for quick reference and to help first time users get
   - [With Results](#with-results)
   - [Nested](#nested)
 * [Miscellaneous](#miscellaneous)
+  - [WHERE IN (values)](#where-in-values)
+  - [INSERT Binary](#insert-binary)
 
 ## Basics
 
