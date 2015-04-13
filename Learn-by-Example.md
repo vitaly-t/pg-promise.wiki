@@ -134,6 +134,17 @@ db.none("insert into data(labels) values($1)",
         console.log(reason); // print error;
     });
 ```
+#### Raw Text injection
+
+Raw text is injected by appending `^` to variable name: `$1^,$2^,..` and `${propName^}`:
+```javascript
+db.query("select * from users where name like '%$1^'", "John")
+    .then(function (data) {
+        console.log(data); // print data;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
 
 ## Transactions
 #### Simple
