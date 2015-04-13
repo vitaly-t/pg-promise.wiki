@@ -11,7 +11,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Parameter-Object](#parameter-object)
   - [Passing Arrays](#passing-arrays)
 * [Transactions](#transactions)
-  - [Simple](#simple)
+  - [Without Results](#without-results)
   - [With Results](#with-results)
   - [Nested](#nested)
 * [Miscellaneous](#miscellaneous)
@@ -136,7 +136,7 @@ db.none("insert into data(labels) values($1)",
 ```
 
 ## Transactions
-#### Simple
+#### Without Results
 ```javascript
 db.tx(function (t) {
     return promise.all([
