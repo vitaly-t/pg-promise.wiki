@@ -175,8 +175,8 @@ db.tx(function (t1) {
         t1.none("insert into audit(status, id) values($1, $2)", ['active', 123]),
         t1.tx(function (t2) {
             return promise.all([
-                t2.one("insert into users(name) values($1) returning id", "John"),
-                t2.one("insert into events(code) values($1) returning id", 123)
+               t2.one("insert into users(name) values($1) returning id", "John"),
+               t2.one("insert into events(code) values($1) returning id", 123)
             ]);
         })
     ]);
