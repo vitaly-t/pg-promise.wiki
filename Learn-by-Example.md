@@ -135,7 +135,7 @@ db.none("insert into data(labels) values($1)",
 ```
 
 ## Transactions
-
+* simple:
 ```javascript
 db.tx(function (t) {
     return promise.all([
@@ -149,21 +149,7 @@ db.tx(function (t) {
         // error;
     });
 ```
-
-## Miscellaneous
-
-#### WHERE IN (values)
-* simple
-```javascript
-var data = [1, 2, 3, 4];
-db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
-    .then(function (data) {
-        console.log(data); // print data;
-    }, function (reason) {
-        console.log(reason); // print error;
-    });
-```
-* with return results
+* with return results:
 ```javascript
 db.tx(function (t) {
     return promise.all([
@@ -176,6 +162,19 @@ db.tx(function (t) {
         console.log(data[1].id); // print new event id;
     }, function (reason) {
         // error;
+    });
+```
+
+## Miscellaneous
+
+#### WHERE IN (values)
+```javascript
+var data = [1, 2, 3, 4];
+db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
+    .then(function (data) {
+        console.log(data); // print data;
+    }, function (reason) {
+        console.log(reason); // print error;
     });
 ```
 
