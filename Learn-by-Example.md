@@ -135,7 +135,7 @@ db.none("insert into data(labels) values($1)",
 ```
 
 ## Transactions
-* simple:
+#### Simple
 ```javascript
 db.tx(function (t) {
     return promise.all([
@@ -149,7 +149,7 @@ db.tx(function (t) {
         // error;
     });
 ```
-* with return results:
+#### with return results
 ```javascript
 db.tx(function (t) {
     return promise.all([
