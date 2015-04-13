@@ -110,7 +110,7 @@ db.query("select * from users where name = ${name} and active = ${active}",
 ```javascript
 db.none("insert into data(point) values(${vector})",
     {
-        // two-dimension array of integers: point int[][];
+        // two-dimension array of integers: int[][];
         vector: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     })
     .then(function () {
@@ -124,7 +124,7 @@ db.none("insert into data(point) values(${vector})",
 ```javascript
 db.none("insert into data(labels) values($1)",
     [
-        // three-dimension array of strings: labels text[][][];
+        // three-dimension array of strings: text[][][];
         [[['one'], ['two']], [['three'], ['four']]]
     ])
     .then(function () {
