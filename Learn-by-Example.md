@@ -17,6 +17,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Nested](#nested)
 * [Other Recipes](#other-recipes)
   - [WHERE IN (values)](#where-in-values)
+  - [INSERT JSON](#insert-json)
   - [INSERT Binary](#insert-binary)
 
 ## Basics
@@ -211,6 +212,24 @@ db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
         console.log(data); // print data;
     }, function (reason) {
         console.log(reason); // print error;
+    });
+```
+
+#### INSERT JSON
+
+```javascript
+var user = {
+    name: "John",
+    age: 30,
+    active: true,
+    dob: new Date(1980, 12, 4)
+};
+
+db.none("insert into users values($1)", JSON.stringify(user))
+    .then(function () {
+        // success;
+    }, function (reason) {
+        console.log(reason); // print why failed;
     });
 ```
 
