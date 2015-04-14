@@ -224,8 +224,8 @@ var user = {
     active: true,
     dob: new Date(1980, 12, 4)
 };
-
-db.none("insert into users values($1)", JSON.stringify(user))
+// 'info' column is of type json;
+db.none("insert into users(info) values($1)", JSON.stringify(user))
     .then(function () {
         // success;
     }, function (reason) {
