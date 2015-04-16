@@ -221,8 +221,7 @@ db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
 var user = {
     name: "John",
     age: 30,
-    active: true,
-    dob: new Date(1980, 12, 4)
+    active: true
 };
 // 'info' column is of type json;
 db.none("insert into users(info) values($1)", JSON.stringify(user))
