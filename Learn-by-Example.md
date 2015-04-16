@@ -258,7 +258,7 @@ fs.readFile('image.jpg', 'hex', function (err, imgData) {
         .then(function () {
             // success;
         }, function (reason) {
-            console.log(reason); // print why it failed;
+            console.log(reason); // print error;
         });
 });
 ```
