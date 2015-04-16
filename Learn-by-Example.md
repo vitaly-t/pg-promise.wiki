@@ -217,7 +217,7 @@ db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
 ```
 
 #### INSERT Special Numbers
-Floating-point types can accept special values: `NaN`, `+Infinity` and `-Infinity`:
+Floating-point types can accept special strings: `NaN`, `+Infinity` and `-Infinity`:
 ```javascript
 db.none("insert into test values($1, $2, $3, $4)", [123, NaN, 1/0, -1/0])
     .then(function () {
