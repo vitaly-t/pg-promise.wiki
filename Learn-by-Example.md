@@ -230,7 +230,7 @@ db.none("insert into users(info) values($1)", [user])
     .then(function () {
         // success;
     }, function (reason) {
-        console.log(reason); // print why failed;
+        console.log(reason); // print error;
     });
 ```
 * as an object property:
@@ -242,7 +242,7 @@ db.none("insert into users(info) values(${obj})", {
     .then(function () {
         // success;
     }, function (reason) {
-        console.log(reason); // print why failed;
+        console.log(reason); // print error;
     });
 ```
 
