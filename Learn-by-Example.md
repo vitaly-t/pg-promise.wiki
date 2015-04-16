@@ -17,9 +17,9 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Nested](#nested)
 * [Other Recipes](#other-recipes)
   - [WHERE col IN (values)](#where-col-in-values)
-  - [INSERT JSON](#insert-json)
+  - [INSERT Special Numbers](#insert-special-numbers)
   - [INSERT Binary](#insert-binary)
-  - [INSERT Special Values](#insert-special-values)
+  - [INSERT JSON](#insert-json)
 
 ## Basics
 
@@ -216,6 +216,36 @@ db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
     });
 ```
 
+#### INSERT Special Numbers
+Floating-point types can accept special values: `NaN`, `+Infinity` and `-Infinity`:
+```javascript
+db.none("insert into test values($1, $2, $3, $4)", [123, NaN, 1/0, -1/0])
+    .then(function () {
+        // success;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+// This will execute the following query:
+// insert into test values(123, 'NaN', '+Infinity', '-Infinity')
+```
+
+#### INSERT Binary
+```javascript
+var fs = require('fs');
+
+// read in image in hex format:
+fs.readFile('image.jpg', 'hex', function (err, imgData) {
+    var data = '\\x' + imgData; // indicate a hex string;
+    // inserting data into column 'img' of type 'bytea':
+    db.query('insert into images (img) values ($1)', data)
+        .then(function () {
+            // success;
+        }, function (reason) {
+            console.log(reason); // print error;
+        });
+});
+```
+
 #### INSERT JSON
 ```javascript
 var user = {
@@ -253,34 +283,4 @@ db.none("insert into users(info) values($1)", JSON.stringify(user))
     }, function (reason) {
         console.log(reason); // print error;
     });
-```
-
-#### INSERT Binary
-```javascript
-var fs = require('fs');
-
-// read in image in hex format:
-fs.readFile('image.jpg', 'hex', function (err, imgData) {
-    var data = '\\x' + imgData; // indicate a hex string;
-    // inserting data into column 'img' of type 'bytea':
-    db.query('insert into images (img) values ($1)', data)
-        .then(function () {
-            // success;
-        }, function (reason) {
-            console.log(reason); // print error;
-        });
-});
-```
-
-#### INSERT Special Values
-Floating-point types can accept special values: `NaN`, `+Infinity` and `-Infinity`:
-```javascript
-db.none("insert into test values($1, $2, $3, $4)", [123, NaN, 1/0, -1/0])
-    .then(function () {
-        // success;
-    }, function (reason) {
-        console.log(reason); // print error;
-    });
-// This will execute the following query:
-// insert into test values(123, 'NaN', '+Infinity', '-Infinity')
 ```
