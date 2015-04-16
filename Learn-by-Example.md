@@ -272,12 +272,15 @@ fs.readFile('image.jpg', 'hex', function (err, imgData) {
 ```
 
 #### INSERT Special Numbers
+Floating-point types can accept special values: `NaN`, `+Infinity` and `-Infinity`:
 ```javascript
-db.none("insert into test(col1,col2,col3,col4) values($1,$2,$3,$)",
+db.none("insert into test values($1, $2, $3, $4)",
     [123, NaN, 1/0, -1/0])
     .then(function () {
         // success;
     }, function (reason) {
         console.log(reason); // print error;
     });
+// This will execute the following query:
+// insert into test values(123, 'NaN', '+Infinity', '-Infinity')
 ```
