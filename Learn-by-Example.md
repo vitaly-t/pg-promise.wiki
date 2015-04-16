@@ -216,15 +216,29 @@ db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
 ```
 
 #### INSERT JSON
-
 ```javascript
 var user = {
     name: "John",
     age: 30,
     active: true
 };
+```
+* as an array element:
+```javascript
 // 'info' column is of type json;
-db.none("insert into users(info) values($1)", JSON.stringify(user))
+db.none("insert into users(info) values($1)", [user])
+    .then(function () {
+        // success;
+    }, function (reason) {
+        console.log(reason); // print why failed;
+    });
+```
+* as an object property:
+```javascript
+// 'info' column is of type json;
+db.none("insert into users(info) values(${obj})", {
+    obj: user
+})
     .then(function () {
         // success;
     }, function (reason) {
