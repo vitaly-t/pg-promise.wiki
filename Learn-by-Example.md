@@ -16,7 +16,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [With Results](#with-results)
   - [Nested](#nested)
 * [Other Recipes](#other-recipes)
-  - [WHERE IN (values)](#where-in-values)
+  - [WHERE col IN (values)](#where-col-in-values)
   - [INSERT JSON](#insert-json)
   - [INSERT Binary](#insert-binary)
   - [INSERT Special Values](#insert-special-values)
@@ -205,7 +205,7 @@ db.tx(function (t1) {
 
 ## Other Recipes
 
-#### WHERE IN (values)
+#### WHERE col IN (values)
 ```javascript
 var data = [1, 2, 3, 4];
 db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
