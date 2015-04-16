@@ -270,3 +270,14 @@ fs.readFile('image.jpg', 'hex', function (err, imgData) {
         });
 });
 ```
+
+#### INSERT Special Numbers
+```javascript
+db.none("insert into test(col1,col2,col3,col4) values($1,$2,$3,$)",
+    [123, NaN, 1/0, -1/0])
+    .then(function () {
+        // success;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
