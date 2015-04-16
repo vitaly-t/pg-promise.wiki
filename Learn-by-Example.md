@@ -235,10 +235,18 @@ db.none("insert into users(info) values($1)", [user])
 ```
 * as an object property:
 ```javascript
-// 'info' column is of type json;
 db.none("insert into users(info) values(${obj})", {
     obj: user
 })
+    .then(function () {
+        // success;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
+* through manual serialization:
+```javascript
+db.none("insert into users(info) values($1)", JSON.stringify(user))
     .then(function () {
         // success;
     }, function (reason) {
