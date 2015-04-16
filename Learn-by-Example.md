@@ -19,7 +19,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [WHERE IN (values)](#where-in-values)
   - [INSERT JSON](#insert-json)
   - [INSERT Binary](#insert-binary)
-  - [INSERT Special Numbers](#insert-special-numbers)
+  - [INSERT Special Values](#insert-special-values)
 
 ## Basics
 
@@ -272,7 +272,7 @@ fs.readFile('image.jpg', 'hex', function (err, imgData) {
 });
 ```
 
-#### INSERT Special Numbers
+#### INSERT Special Values
 Floating-point types can accept special values: `NaN`, `+Infinity` and `-Infinity`:
 ```javascript
 db.none("insert into test values($1, $2, $3, $4)", [123, NaN, 1/0, -1/0])
