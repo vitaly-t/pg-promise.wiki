@@ -143,7 +143,7 @@ db.none("insert into data(labels) values($1)",
 
 Raw text is injected by appending symbol `^` to the variable name: `$1^,$2^,...` or `${propName^}`:
 ```javascript
-db.query("select * from users where name like '%$1^'", "John")
+db.query("select * from users where name like '%$1^%'", "John")
     .then(function (data) {
         console.log(data); // print data;
     }, function (reason) {
