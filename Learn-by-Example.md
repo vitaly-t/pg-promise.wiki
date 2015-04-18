@@ -8,7 +8,7 @@ This tutorial is to be used for quick reference and to help first time users get
 * [Parameters](#parameters)
   - [Single Parameter](#single-parameter)
   - [Multiple Parameters](#multiple-parameters)
-  - [Parameter-Object](#parameter-object)
+  - [Named Parameters](#named-parameters)
   - [Passing Arrays](#passing-arrays)
   - [Raw Text](#raw-text)
 * [Transactions](#transactions)
@@ -95,7 +95,7 @@ db.query("select * from users where created < $2::date and active = $3",
     });
 ```
 
-#### Parameter-Object
+#### Named Parameters
 
 ```javascript
 db.query("select * from users where name = ${name} and active = ${active}",
