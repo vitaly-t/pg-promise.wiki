@@ -77,8 +77,8 @@ db.proc('myProcName', [123, new Date()])
 
 ```javascript
 db.one("select * from users where id=$1", 123)
-    .then(function (data) {
-        console.log(data); // print data;
+    .then(function (user) {
+        console.log(user); // print user object;
     }, function (reason) {
         console.log(reason); // print error;
     });
