@@ -75,7 +75,7 @@ db.proc('myProcName', [123, new Date()])
 
 #### Affected Rows
 
-When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js) object for properties like `rowCount`, use method `queryRaw(query, values)` to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js) object passed from PG.
+When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js) object for properties like `rowCount`, use method `queryRaw(query, values)` to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js) object passed from [PG](https://github.com/brianc/node-postgres).
 ```javascript
 // delete all inactive users;
 db.queryRaw("delete from users where active = $1", false)
