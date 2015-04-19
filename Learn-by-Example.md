@@ -165,6 +165,10 @@ db.query("select * from users where name like '%$1^%'", "John")
         console.log(reason); // print error;
     });
 ```
+A raw-text value:
+* doesn't get single-quotes fixed (replaced with two);
+* isn't wrapped in quotes;
+* cannot be `null` or `undefined`.
 
 ## Transactions
 #### Simple
