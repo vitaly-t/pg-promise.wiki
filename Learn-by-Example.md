@@ -168,7 +168,7 @@ db.query("select * from users where name like '%$1^%'", "John")
 A raw-text value:
 * doesn't get single-quotes fixed (replaced with two);
 * isn't wrapped in quotes;
-* cannot be `null` or `undefined`.
+* cannot be `null` or `undefined` (in array or object).
 
 ## Transactions
 #### Simple
