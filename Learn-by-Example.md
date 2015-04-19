@@ -5,6 +5,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Simple INSERT](#simple-insert)
   - [INSERT with Result](#insert-with-result)
   - [Functions & Procedures](#functions--procedures)
+  - [Affected Rows](#affected-rows)
 * [Parameters](#parameters)
   - [Single Parameter](#single-parameter)
   - [Multiple Parameters](#multiple-parameters)
@@ -71,6 +72,20 @@ db.proc('myProcName', [123, new Date()])
         console.log(reason); // print error;
     });
 ```
+
+#### Affected Rows
+
+When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js) object for properties like `rowCount` or something else, use method `queryRaw(query, values)` that bypasses the result verification and resolves with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js) object passed from PG.
+```javascript
+// delete all inactive users;
+db.queryRaw("delete from users where active = $1", false)
+    .then(function (result) {
+        console.log(result.rowCount); // print how many records were deleted;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
+
 ## Parameters
 
 #### Single Parameter
