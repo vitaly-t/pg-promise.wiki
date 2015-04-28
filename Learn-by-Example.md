@@ -21,6 +21,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [INSERT Special Numbers](#insert-special-numbers)
   - [INSERT Binary](#insert-binary)
   - [INSERT JSON](#insert-json)
+* [Event Monitoring](#event-monitoring)
 
 ## Basics
 
@@ -308,4 +309,3 @@ db.none("insert into users(info) values($1)", JSON.stringify(user))
 
 This library provides a powerful event system for you to be able to track every aspect of query execution, but [pg-monitor](https://github.com/vitaly-t/pg-monitor) makes the best of it:
 [![matrix](http://s2.postimg.org/4hgqhkzih/matrix.gif)](https://github.com/vitaly-t/pg-monitor)
-
