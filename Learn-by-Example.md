@@ -303,3 +303,9 @@ db.none("insert into users(info) values($1)", JSON.stringify(user))
         console.log(reason); // print error;
     });
 ```
+
+## Event Monitoring
+
+This library provides a powerful event system for you to be able to track every aspect of query execution, but [pg-monitor](https://github.com/vitaly-t/pg-monitor) makes the best of it:
+[![matrix](http://s2.postimg.org/4hgqhkzih/matrix.gif)](http://s2.postimg.org/4hgqhkzih/matrix.gif)
+
