@@ -102,7 +102,7 @@ db.one("select * from users where id=$1", 123)
 
 #### Multiple Parameters
 ```javascript
-db.query("select * from users where created < $2::date and active = $3",
+db.query("select * from users where created < $1::date and active = $2",
     [new Date(), true])
     .then(function (data) {
         console.log(data); // print data;
