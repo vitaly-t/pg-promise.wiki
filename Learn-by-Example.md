@@ -10,8 +10,8 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Single Parameter](#single-parameter)
   - [Multiple Parameters](#multiple-parameters)
   - [Named Parameters](#named-parameters)
-  - [Passing Arrays](#passing-arrays)
   - [Raw Text](#raw-text)
+  - [Passing Arrays](#passing-arrays)
 * [Transactions](#transactions)
   - [Simple](#simple)
   - [With Results](#with-results)
@@ -126,6 +126,22 @@ db.query("select * from users where name = ${name} and active = ${active}",
     });
 ```
 
+#### Raw Text
+
+Raw text is injected by appending symbol `^` to the variable name: `$1^,$2^,...` or `${propName^}`:
+```javascript
+db.query("select * from users where name like '%$1^%'", "John")
+    .then(function (data) {
+        console.log(data); // print data;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
+A raw-text value:
+* doesn't get single-quotes fixed (replaced with two);
+* isn't wrapped in quotes;
+* cannot be `null` or `undefined` (in array or object).
+
 #### Passing Arrays
 
 - as a property of an object:
@@ -155,21 +171,6 @@ db.none("insert into data(labels) values($1)",
         console.log(reason); // print error;
     });
 ```
-#### Raw Text
-
-Raw text is injected by appending symbol `^` to the variable name: `$1^,$2^,...` or `${propName^}`:
-```javascript
-db.query("select * from users where name like '%$1^%'", "John")
-    .then(function (data) {
-        console.log(data); // print data;
-    }, function (reason) {
-        console.log(reason); // print error;
-    });
-```
-A raw-text value:
-* doesn't get single-quotes fixed (replaced with two);
-* isn't wrapped in quotes;
-* cannot be `null` or `undefined` (in array or object).
 
 ## Transactions
 #### Simple
