@@ -147,6 +147,16 @@ db.none("insert into activity values(${balance},${expenses},${total})", account)
         // failed;
     });
 ```
+the same with simple parameter syntax:
+```javascript
+db.none("insert into activity values($1,$2,$3)",
+    [account.balance, account.expenses, account.total])
+    .then(function () {
+        // success;
+    }, function (reason) {
+        // failed;
+    });
+```
 
 #### Raw Text
 
