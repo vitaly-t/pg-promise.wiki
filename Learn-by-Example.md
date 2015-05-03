@@ -10,6 +10,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Single Parameter](#single-parameter)
   - [Multiple Parameters](#multiple-parameters)
   - [Named Parameters](#named-parameters)
+  - [Parameters-Functions](#parameters-functions)
   - [Raw Text](#raw-text)
   - [Passing Arrays](#passing-arrays)
 * [Transactions](#transactions)
@@ -123,6 +124,27 @@ db.query("select * from users where name = ${name} and active = ${active}",
         console.log(data); // print data;
     }, function (reason) {
         console.log(reason); // print error;
+    });
+```
+
+#### Parameters-Functions
+
+```javascript
+var account = {
+    balance: 123.45,
+    expenses: 2.7,
+    margin: 0.1,
+    total: function () {
+        var t = account.balance + account.expenses;
+        return account.margin ? (t + t * account.margin / 10) : t;
+    }
+};
+
+db.none("insert into activity values(${balance},${expenses},${total})", account)
+    .then(function () {
+        // success;
+    }, function (reason) {
+        // failed;
     });
 ```
 
