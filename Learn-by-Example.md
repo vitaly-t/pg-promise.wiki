@@ -42,7 +42,7 @@ db.query("select * from users where active=$1", true)
 
 #### Simple INSERT
 ```javascript
-db.query("insert into users(name, active) values($1, $2)", ['John', true])
+db.none("insert into users(name, active) values($1, $2)", ['John', true])
     .then(function () {
         // success;
     }, function (reason) {
@@ -307,7 +307,7 @@ var fs = require('fs');
 fs.readFile('image.jpg', 'hex', function (err, imgData) {
     var data = '\\x' + imgData; // indicate a hex string;
     // inserting data into column 'img' of type 'bytea':
-    db.query('insert into images (img) values ($1)', data)
+    db.none('insert into images (img) values ($1)', data)
         .then(function () {
             // success;
         }, function (reason) {
