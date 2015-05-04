@@ -169,6 +169,7 @@ db.none("insert into activity values($1,$2,$3)",
         // failed;
     });
 ```
+The second example is more of an exercise, because it makes more sense to just pass `account.total()` into the array, and then you can use `this` within the function to access other properties of the object.
 
 #### Raw Text
 
