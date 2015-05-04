@@ -1,9 +1,6 @@
 This tutorial is to be used for quick reference and to help first time users get started right away. For complete overview of the library use the [official documentation](https://github.com/vitaly-t/pg-promise).
 
 * [Basics](#basics)
-
-Query method names of the library denote the expected query result: `query` (generic), `none`, `one`, `many`, `oneOrNone`, `oneOrMany` and `any`. See chapter [Queries and Parameters](https://github.com/vitaly-t/pg-promise#queries-and-parameters) to understand the difference between them.
-
   - [Simple SELECT](#simple-select)
   - [Simple INSERT](#simple-insert)
   - [INSERT with Result](#insert-with-result)
@@ -28,6 +25,8 @@ Query method names of the library denote the expected query result: `query` (gen
 * [Event Monitoring](#event-monitoring)
 
 ## Basics
+
+Query method names of the library denote the expected query result: `query` (generic), `none`, `one`, `many`, `oneOrNone`, `oneOrMany` and `any`. See chapter [Queries and Parameters](https://github.com/vitaly-t/pg-promise#queries-and-parameters) to understand the difference between them.
 
 #### Simple SELECT
 ```javascript
