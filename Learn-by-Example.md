@@ -151,29 +151,6 @@ db.none("insert into activity values(${balance},${expenses},${total})", account)
         // failed;
     });
 ```
-the same with simple parameter syntax:
-```javascript
-var account = {
-    balance: 123.45,
-    expenses: 2.7,
-    margin: 0.1,
-    total: function () {
-        // have to use `account` here, because simple variables
-        // cannot provide the calling context;
-        var t = account.balance + account.expenses;
-        return account.margin ? (t + t * account.margin / 10) : t;
-    }
-};
-
-db.none("insert into activity values($1,$2,$3)",
-    [account.balance, account.expenses, account.total])
-    .then(function () {
-        // success;
-    }, function (reason) {
-        // failed;
-    });
-```
-This is just to show that functions can be passed as parameters using any variable syntax, as you could simply pass `account.total()` into the array, and then use `this` within the function to access other properties of the object.
 
 #### Raw Text
 
