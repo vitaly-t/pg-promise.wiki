@@ -334,5 +334,5 @@ db.none("insert into users(info) values($1)", JSON.stringify(user))
 
 ## Event Monitoring
 
-This library provides a flexible [event system](https://github.com/vitaly-t/pg-promise#connect) for you to be able to track every aspect of the query execution, but [pg-monitor](https://github.com/vitaly-t/pg-monitor) makes the best of it:
+This library provides a flexible [event system](https://github.com/vitaly-t/pg-promise#connect) for you to be able to track every aspect of the query execution, while [pg-monitor](https://github.com/vitaly-t/pg-monitor) makes the full use of it:
 [![matrix](http://s2.postimg.org/4hgqhkzih/matrix.gif)](https://github.com/vitaly-t/pg-monitor)
