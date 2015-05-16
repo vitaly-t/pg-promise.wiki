@@ -118,8 +118,22 @@ db.query("select * from users where created < $1 and active = $2",
 
 #### Named Parameters
 
+* using `${propName}` syntax:
 ```javascript
 db.query("select * from users where name = ${name} and active = ${active}",
+    {
+        name: 'John',
+        active: true
+    })
+    .then(function (data) {
+        console.log(data); // print data;
+    }, function (reason) {
+        console.log(reason); // print error;
+    });
+```
+or with `$(propName)` syntax:
+```javascript
+db.query("select * from users where name = $(name) and active = $(active)",
     {
         name: 'John',
         active: true
@@ -154,7 +168,7 @@ db.none("insert into activity values(${balance},${expenses},${total})", account)
 
 #### Raw Text
 
-Raw text is injected by appending symbol `^` to the variable name: `$1^,$2^,...` or `${propName^}`:
+Raw text is injected by appending symbol `^` to the variable name: `$1^,$2^,...`, `${propName^}` or `$(propName^)`:
 ```javascript
 db.query("select * from users where name like '%$1^%'", "John")
     .then(function (data) {
