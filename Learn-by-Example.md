@@ -131,7 +131,7 @@ db.query("select * from users where name = ${name} and active = ${active}",
         console.log(reason); // print error;
     });
 ```
-* or with `$(propName)`, for compliance with ES6 template strings:
+* or with `$(propName)`, if used inside ES6 template strings:
 ```javascript
 db.query(`select * from users where name = $(name) and active = $(active)`,
     {
