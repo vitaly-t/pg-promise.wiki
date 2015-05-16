@@ -168,7 +168,7 @@ db.none("insert into activity values(${balance},${expenses},${total})", account)
 
 #### Raw Text
 
-Raw text is injected by appending symbol `^` to the variable name: `$1^,$2^,...`, `${propName^}` or `$(propName^)`:
+Raw (pre-formatted) text is injected by appending symbol `^` to the variable name: `$1^,$2^,...`, `${propName^}` or `$(propName^)`:
 ```javascript
 db.query("select * from users where name like '%$1^%'", "John")
     .then(function (data) {
