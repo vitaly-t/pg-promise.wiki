@@ -177,7 +177,7 @@ db.query("select * from users where name like '%$1^%'", "John")
         console.log(reason); // print error;
     });
 ```
-Unlike a regular variable, value for a raw-text variable:
+Unlike a regular variable, the value for a raw-text variable:
 * doesn't get inner single-quotes fixed (replaced with two);
 * isn't wrapped in single quotes;
 * cannot be `null`;
