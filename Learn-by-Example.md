@@ -30,7 +30,7 @@ Query method names of the library denote the expected query result: `query` (gen
 
 See [Queries and Parameters](https://github.com/vitaly-t/pg-promise#queries-and-parameters) to understand the difference between them.
 
-Use [examples](https://github.com/vitaly-t/pg-promise/tree/master/examples) for a quick copy'n paste of code snippets provided here.
+You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/master/examples) for a quick copy'n paste of the code snippets provided here.
 
 #### Simple SELECT
 ```javascript
