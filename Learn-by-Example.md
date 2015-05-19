@@ -214,6 +214,7 @@ db.none("insert into data(labels) values($1)",
         console.log(reason); // print error;
     });
 ```
+You can also pass an array as the return result from a function-parameter, if it is to be assembled in-line.
 
 ## Transactions
 #### Simple
