@@ -167,7 +167,7 @@ db.none("insert into activity values(${balance},${expenses},${total})", account)
         // failed;
     });
 ```
-Functions-parameters can be used for returning any type of value that needs to created in-line.
+Functions can be used for returning any type of value that needs to created in-line.
 
 #### Raw Text
 
@@ -215,7 +215,7 @@ db.none("insert into data(labels) values($1)",
         console.log(reason); // print error;
     });
 ```
-You can also pass an array as the return result from a function-parameter, if it needs to be created in-line.
+You can also pass an array as the return result from a function, if the array needs to be created in-line.
 
 ## Transactions
 #### Simple
