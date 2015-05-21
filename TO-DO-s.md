@@ -2,5 +2,4 @@
 
 Just some random thoughts on what else can be done to improve the library.
 
-Nothing at the moment, everything has been finished.
-
+1. Replace the raw flag with the "raw" string, for simplicity.
