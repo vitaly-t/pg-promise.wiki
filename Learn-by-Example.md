@@ -133,7 +133,7 @@ db.query("select * from users where name = ${name} and active = ${active}",
         console.log(reason); // print error;
     });
 ```
-* or with `$(propName)`, if used inside ES6 template strings:
+* or with `$(propName)` (required when used inside ES6 template strings):
 ```javascript
 db.query(`select * from users where name = $(name) and active = $(active)`,
     {
@@ -160,7 +160,7 @@ var account = {
     }
 };
 
-db.none("insert into activity values(${balance},${expenses},${total})", account)
+db.none("insert into activity values(${balance},${total})", account)
     .then(function () {
         // success;
     }, function (reason) {
