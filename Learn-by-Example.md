@@ -167,7 +167,7 @@ db.none("insert into activity values(${balance},${total})", account)
         // failed;
     });
 ```
-Functions can be used for returning any type of value that needs to be created in-line.
+Functions are good for returning any type of value that needs to be created in-line.
 
 #### Raw Text
 
