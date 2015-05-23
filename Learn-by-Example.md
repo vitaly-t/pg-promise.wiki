@@ -218,6 +218,9 @@ db.none("insert into data(labels) values($1)",
 You can also pass an array as the return result from a function, if the array needs to be created in-line.
 
 ## Transactions
+
+A transaction starts with method `transact` or its alias `tx`.
+
 #### Simple
 ```javascript
 db.tx(function (t) {
