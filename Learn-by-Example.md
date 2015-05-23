@@ -219,7 +219,7 @@ You can also pass an array as the return result from a function, if the array ne
 
 ## Transactions
 
-A transaction starts with method `transact` or its shorter alias - `tx`.
+A transaction starts with method `transact`, or its shorter alias - `tx`.
 
 #### Simple
 ```javascript
