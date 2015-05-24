@@ -120,7 +120,7 @@ db.query("select * from users where created < $1 and active = $2",
 
 #### Named Parameters
 
-[Named Parameters](https://github.com/vitaly-t/pg-promise#named-parameters) are defined using syntax `$*propName*`, where `*` is any of the following open-close pairs: `{}`, `()`, `[]`, `<>`, `//`, so you can use one to your liking, and just to remember that `{}` won't work within ES6 template strings.
+[Named Parameters](https://github.com/vitaly-t/pg-promise#named-parameters) are defined using syntax `$*propName*`, where `*` is any of the following open-close pairs: `{}`, `()`, `[]`, `<>`, `//`, so you can use one to your liking, but just remember that `{}` won't work within ES6 template strings.
 
 ```javascript
 db.query("select * from users where name = ${name} and active = $/active/",
@@ -159,7 +159,7 @@ Functions are good for returning any type of value that needs to be created in-l
 
 #### Raw Text
 
-Raw (pre-formatted) text is injected by appending symbol `^` to the variable name: `$1^,$2^,...`, `${propName^}` or `$(propName^)`:
+Raw (pre-formatted) text is injected by appending symbol `^` to the variable name: `$1^,$2^,...` or `$*propName^*` , where `*` is any of: `{}`, `()`, `[]`, `<>`, `//`.
 ```javascript
 db.query("select * from users where name like '%$1^%'", "John")
     .then(function (data) {
