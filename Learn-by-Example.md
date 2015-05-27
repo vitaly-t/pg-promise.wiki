@@ -181,7 +181,7 @@ Unlike a regular variable, the value for a raw-text variable:
 ```javascript
 db.none("insert into data(point) values(${vector})",
     {
-        // two-dimension array of integers: int[][];
+        // 2D array of integers: int[][];
         vector: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     })
     .then(function () {
@@ -195,7 +195,7 @@ db.none("insert into data(point) values(${vector})",
 ```javascript
 db.none("insert into data(labels) values($1)",
     [
-        // three-dimension array of strings: text[][][];
+        // 3D array of strings: text[][][];
         [[['one'], ['two']], [['three'], ['four']]]
     ])
     .then(function () {
