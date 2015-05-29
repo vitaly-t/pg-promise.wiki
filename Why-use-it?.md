@@ -6,6 +6,6 @@ The focus here is on simplicity and ease of maintainability. There is no learnin
 
 This library simply takes [node-postgres](https://github.com/brianc/node-postgres) and addresses its key problems via promises, and that is it. In time though, as a good plus, it was able to offer a more flexible query-formatting platform than the original library.
 
-In conclusion, if you are familiar with PostgreSQL, this library will give you the easiest and quickest start at using it from Node JS, while avoiding from the beginning all the typical mistakes people do when trying to use [node-postgres](https://github.com/brianc/node-postgres).
+In conclusion, if you are familiar with PostgreSQL, this library will give you the easiest and quickest start at using it from Node JS, while avoiding from the beginning all the typical mistakes people make when trying to use [node-postgres](https://github.com/brianc/node-postgres).
 
 
