@@ -214,8 +214,10 @@ A transaction starts with calling `transact`, or its shorter alias - `tx`.
 ```javascript
 db.tx(function (t) {
     return promise.all([
-        t.none("update users set active=$1 where id=$2", [true, 123]),
-        t.none("insert into audit(status, id) values($1, $2)", ['active', 123])
+        t.none("update users set active=$1 where id=$2",
+            [true, 123]),
+        t.none("insert into audit(status, id) values($1, $2)",
+            ['active', 123])
     ]);
 })
     .then(function (data) {
@@ -228,8 +230,10 @@ You can also use `this` instead of parameter `t`:
 ```javascript
 db.tx(function () {
     return promise.all([
-        this.none("update users set active=$1 where id=$2", [true, 123]),
-        this.none("insert into audit(status, id) values($1, $2)", ['active', 123])
+        this.none("update users set active=$1 where id=$2",
+            [true, 123]),
+        this.none("insert into audit(status, id) values($1, $2)",
+            ['active', 123])
     ]);
 })
     .then(function (data) {
