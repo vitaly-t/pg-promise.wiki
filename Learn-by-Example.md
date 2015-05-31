@@ -224,6 +224,21 @@ db.tx(function (t) {
         // error;
     });
 ```
+You can also use `this` instead of parameter `t`:
+```javascript
+db.tx(function () {
+    return promise.all([
+        this.none("update users set active=$1 where id=$2", [true, 123]),
+        this.none("insert into audit(status, id) values($1, $2)", ['active', 123])
+    ]);
+})
+    .then(function (data) {
+        // success;
+    }, function (reason) {
+        // error;
+    });
+```
+
 #### With Results
 ```javascript
 db.tx(function (t) {
@@ -239,6 +254,8 @@ db.tx(function (t) {
         // error;
     });
 ```
+You can also just use `this` instead of parameter `t`.
+
 #### Nested
 ```javascript
 db.tx(function (t1) {
@@ -260,6 +277,7 @@ db.tx(function (t1) {
         // error;
     });
 ```
+You can also just use `this` instead of parameters `t1` and `t2`.
 
 ## Other Recipes
 
