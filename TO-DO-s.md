@@ -2,4 +2,8 @@
 
 Just some random thoughts on what else can be done to improve the library.
 
-May 23, 2015: There is nothing outstanding.
+June 1, 2015:
+
+- Every conversion function within `pgp.as` should convert a function-parameter into into its return value, as opposed to treating it just as a value.
+
+
