@@ -4,6 +4,7 @@ Just some random thoughts on what else can be done to improve the library.
 
 June 1, 2015:
 
-- Every conversion function within `pgp.as` should convert a function-parameter into into its return value, as opposed to treating it just as a value.
+- Every conversion function within `pgp.as` should convert a function-parameter into into its return value, as opposed to treating it just as a value. The resolution must be recursive, in case the function returns another function.
+
 
 
