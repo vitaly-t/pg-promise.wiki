@@ -17,6 +17,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Simple](#simple)
   - [With Results](#with-results)
   - [Nested](#nested)
+  - [Massive](#massive)
 * [Other Recipes](#other-recipes)
   - [WHERE col IN (values)](#where-col-in-values)
   - [INSERT Special Numbers](#insert-special-numbers)
@@ -282,6 +283,27 @@ db.tx(function (t1) {
     });
 ```
 You can also just use `this` instead of parameters `t1` and `t2`.
+
+#### Massive
+
+Use method `sequence` or its alias `queue` when executing massive transactions, like bulk inserts, with way over 10,000 records.
+
+```javascript
+function factory(idx) {
+    if (idx < 1000000) {
+        return this.none('insert into test(name) values($1)', 'name-' + idx)
+    }
+}
+
+db.tx(function () {
+    return this.sequence(factory);
+})
+    .then(function (data) {
+        // success;
+    }, function (reason) {
+        // error
+    });
+```
 
 ## Other Recipes
 
