@@ -290,9 +290,13 @@ Use method `sequence` or its alias `queue` when executing massive transactions, 
 
 ```javascript
 function factory(idx) {
+    // create and return a promise object dynamically,
+    // based on the index passed (parameter idx);
     if (idx < 1000000) {
         return this.none('insert into test(name) values($1)', 'name-' + idx);
     }
+    // returning null or nothing indicates the end of the sequence;
+    // throwing an error will result in a reject;
 }
 
 db.tx(function () {
