@@ -304,6 +304,7 @@ db.tx(function () {
         // error
     });
 ```
+See also: [Synchronous Transactions](https://github.com/vitaly-t/pg-promise#synchronous-transactions). 
 
 ## Other Recipes
 
