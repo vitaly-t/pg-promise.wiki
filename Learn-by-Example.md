@@ -291,7 +291,7 @@ Use method `sequence` or its alias `queue` when executing massive transactions, 
 ```javascript
 function factory(idx) {
     if (idx < 1000000) {
-        return this.none('insert into test(name) values($1)', 'name-' + idx)
+        return this.none('insert into test(name) values($1)', 'name-' + idx);
     }
 }
 
