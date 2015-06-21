@@ -4,7 +4,7 @@ Just some random thoughts on what else can be done to improve the library.
 
 June 21, 2015:
 
-- Simplify the main documentation: reduce the initial steps to (/*options*/)
+- The main documentation could be simplified and/or reorganized.
 
 For a possible version 2.0, if this ever happens:
 * Remove `queryResult` from the global scope and add `use strict` to the file;
