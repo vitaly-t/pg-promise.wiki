@@ -9,6 +9,7 @@ June 21, 2015:
 For a possible version 2.0, if this ever happens:
 * Remove `queryResult` from the global scope and add `use strict` to the file;
 * Replace `Promise` with `Bluebird` as the default promise library.
+* Consider adding support for ES6 native Promise object.
 
 
 
