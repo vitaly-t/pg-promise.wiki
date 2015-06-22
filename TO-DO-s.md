@@ -2,9 +2,10 @@
 
 Just some random thoughts on what else can be done to improve the library.
 
-June 21, 2015:
+June 22, 2015:
 
-- The main documentation could be simplified and/or reorganized.
+* Extend Named Parameters to support properties that start with a digit.
+* The main documentation could be simplified and/or reorganized.
 
 For a possible version 2.0, if this ever happens:
 * Remove `queryResult` from the global scope and add `use strict` to the file;
