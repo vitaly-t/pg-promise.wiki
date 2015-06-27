@@ -308,7 +308,7 @@ db.tx(function () {
         // error
     });
 ```
-In order to handle super-massive transactions, for 1,000,000 or more queries, see chapter [Synchronous Transactions](https://github.com/vitaly-t/pg-promise#synchronous-transactions) for details. 
+For super-massive transactions support (1,000,000 or more queries), see chapter [Synchronous Transactions](https://github.com/vitaly-t/pg-promise#synchronous-transactions). 
 
 ## Other Recipes
 
