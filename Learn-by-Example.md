@@ -84,7 +84,7 @@ db.proc('myProcName', [123, new Date()])
 
 #### Raw Result
 
-When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js) object for properties like `rowCount`, use method `queryRaw(query, values)`, or its shorter alias `raw`, to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js) object passed from [PG](https://github.com/brianc/node-postgres).
+When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L8), use method `queryRaw(query, values)`, or its shorter alias `raw`, to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object passed from [PG](https://github.com/brianc/node-postgres).
 ```javascript
 // delete all inactive users;
 db.raw("delete from users where active = $1", false)
