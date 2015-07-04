@@ -11,7 +11,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Multiple Parameters](#multiple-parameters)
   - [Named Parameters](#named-parameters)
   - [Parameters-Functions](#parameters-functions)
-  - [Raw Text](#raw-text)
+  - [Raw Result](#raw-result)
   - [Passing Arrays](#passing-arrays)
 * [Transactions](#transactions)
   - [Simple](#simple)
@@ -82,7 +82,7 @@ db.proc('myProcName', [123, new Date()])
     });
 ```
 
-#### Affected Rows
+#### Raw Result
 
 When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js) object for properties like `rowCount`, use method `queryRaw(query, values)`, or its shorter alias `raw`, to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js) object passed from [PG](https://github.com/brianc/node-postgres).
 ```javascript
