@@ -335,7 +335,7 @@ var fs = require('fs');
 fs.readFile('image.jpg', 'hex', function (err, imgData) {
     var data = '\\x' + imgData; // indicate a hex string;
     // inserting data into column 'img' of type 'bytea':
-    db.none('insert into images (img) values ($1)', data)
+    db.none('insert into images(img) values ($1)', data)
         .then(function () {
             // success;
         }, function (reason) {
