@@ -214,6 +214,7 @@ A transaction starts with calling `transact`, or its shorter alias - `tx`.
 #### Simple
 ```javascript
 db.tx(function (t) {
+    // t = this
     return promise.all([
         t.none("update users set active=$1 where id=$2",
             [true, 123]),
@@ -247,6 +248,7 @@ db.tx(function () {
 #### With Results
 ```javascript
 db.tx(function (t) {
+    // t = this
     return promise.all([
         t.one("insert into users(name) values($1) returning id", "John"),
         t.one("insert into events(code) values($1) returning id", 123)
@@ -264,10 +266,12 @@ You can also just use `this` instead of parameter `t`.
 #### Nested
 ```javascript
 db.tx(function (t1) {
+    // t1 = this
     return promise.all([
         t1.none("update users set active=$1 where id=$2", [true, 123]),
         t1.none("insert into audit(status, id) values($1, $2)", ['active', 123]),
         t1.tx(function (t2) {
+            // t2 = this != t1
             return promise.all([
                t2.one("insert into users(name) values($1) returning id", "John"),
                t2.one("insert into events(code) values($1) returning id", 123)
@@ -289,7 +293,9 @@ You can also just use `this` instead of parameters `t1` and `t2`.
 Use method `sequence` or its alias `queue` when executing massive transactions, like bulk inserts, with way over 1,000 records.
 
 ```javascript
-function factory(idx) {
+function factory(idx, t) {
+    // t = this
+    
     // create and return a promise object dynamically,
     // based on the index passed (parameter idx);
     if (idx < 1000000) {
@@ -299,7 +305,8 @@ function factory(idx) {
     // throwing an error will result in a reject;
 }
 
-db.tx(function () {
+db.tx(function (t) {
+    // t = this    
     return this.sequence(factory);
 })
     .then(function (data) {
