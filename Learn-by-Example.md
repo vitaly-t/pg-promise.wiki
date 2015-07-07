@@ -238,6 +238,7 @@ db.tx(function (t) {
         t.one("insert into events(code) values($1) returning id", 123)
     ]);
 })
+    // using .spread(function(user, event)) is best here, if supported;
     .then(function (data) {
         console.log(data[0].id); // print new user id;
         console.log(data[1].id); // print new event id;
