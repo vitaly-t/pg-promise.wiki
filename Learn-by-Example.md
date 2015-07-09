@@ -27,7 +27,7 @@ This tutorial is to be used for quick reference and to help first time users get
 
 ## Basics
 
-Query method names of the library denote the expected query result: `query` (generic), `none`, `one`, `many`, `oneOrNone` and `manyOrNone` = `any`.
+Query method names of the library denote the expected result from the query: `query` - generic, `none`, `one`, `many`, `oneOrNone` and `manyOrNone` = `any`.
 
 See [Queries and Parameters](https://github.com/vitaly-t/pg-promise#queries-and-parameters) to understand the difference between them.
 
