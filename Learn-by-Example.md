@@ -18,6 +18,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [With Results](#with-results)
   - [Nested](#nested)
   - [Massive](#massive)
+* [Streaming](#streaming)
 * [Other Recipes](#other-recipes)
   - [WHERE col IN (values)](#where-col-in-values)
   - [INSERT Special Numbers](#insert-special-numbers)
@@ -300,6 +301,26 @@ db.tx(function (t) {
     });
 ```
 For super-massive transactions support (millions of queries), see chapter [Synchronous Transactions](https://github.com/vitaly-t/pg-promise#synchronous-transactions). 
+
+## Streaming
+Query streaming, as implemented by [pg-query-stream](https://github.com/brianc/node-pg-query-stream), first added in v.1.8.0. The same example as on [pg-query-stream](https://github.com/brianc/node-pg-query-stream) but with pg-promise:
+```javascript
+var QueryStream = require('pg-query-stream');
+var JSONStream = require('JSONStream');
+
+var qs = new QueryStream('select * from users');
+
+db.stream(qs, function (stream) {
+    // initiate streaming:
+    stream.pipe(JSONStream.stringify()).pipe(process.stdout);
+})
+    .then(function (data) {
+        console.log("Total rows processed:", data.processed);
+        console.log("Duration in milliseconds:", data.duration);
+    }, function (reason) {
+        // failed;
+    });
+```
 
 ## Other Recipes
 
