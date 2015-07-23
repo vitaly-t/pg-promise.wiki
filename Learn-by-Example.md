@@ -310,15 +310,15 @@ var JSONStream = require('JSONStream');
 
 var qs = new QueryStream('select * from users');
 
-db.stream(qs, function (stream) {
+db.stream(qs, function (s) {
     // initiate streaming:
-    stream.pipe(JSONStream.stringify()).pipe(process.stdout);
+    s.pipe(JSONStream.stringify()).pipe(process.stdout);
 })
     .then(function (data) {
-        console.log("Total rows processed:", data.processed);
-        console.log("Duration in milliseconds:", data.duration);
+        console.log("Total rows processed:", data.processed,
+            "Duration in milliseconds:", data.duration);
     }, function (reason) {
-        // failed;
+        // error;
     });
 ```
 
