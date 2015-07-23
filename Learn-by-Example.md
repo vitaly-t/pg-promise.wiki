@@ -311,7 +311,7 @@ var JSONStream = require('JSONStream');
 var qs = new QueryStream('select * from users');
 
 db.stream(qs, function (s) {
-    // initiate streaming:
+    // initiate streaming into the console:
     s.pipe(JSONStream.stringify()).pipe(process.stdout);
 })
     .then(function (data) {
