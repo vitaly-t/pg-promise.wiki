@@ -303,7 +303,7 @@ db.tx(function (t) {
 For super-massive transactions support (millions of queries), see chapter [Synchronous Transactions](https://github.com/vitaly-t/pg-promise#synchronous-transactions). 
 
 ## Streaming
-Query streaming, as implemented by [pg-query-stream](https://github.com/brianc/node-pg-query-stream), was first added in version 1.8.0. The same example as on the [pg-query-stream](https://github.com/brianc/node-pg-query-stream) home page, but with **pg-promise**, can be implemented in the following way:
+High-performance query streaming, as implemented by [pg-query-stream](https://github.com/brianc/node-pg-query-stream), was first added in version 1.8.0. The same example as on the [pg-query-stream](https://github.com/brianc/node-pg-query-stream) home page, but with **pg-promise**, can be implemented in the following way:
 ```javascript
 var QueryStream = require('pg-query-stream');
 var JSONStream = require('JSONStream');
