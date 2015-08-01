@@ -142,7 +142,7 @@ Combinations of different open-close symbols are not allowed.
 #### Prepared Statements
 [Postgres Prepared Statements](http://www.postgresql.org/docs/9.4/static/sql-prepare.html) serve two purposes:
  1. Performance optimization, via cached execution plan;
- 2. SQL injection prevention, as data and queries are passed in separately.
+ 2. [SQL injection](https://en.wikipedia.org/wiki/SQL_injection) prevention, as data and queries are passed in separately.
 
 Using the [syntax supported by node-postgres](https://github.com/brianc/node-postgres/wiki/Prepared-Statements):
 
