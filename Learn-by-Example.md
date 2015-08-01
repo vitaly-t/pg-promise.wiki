@@ -5,7 +5,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Simple INSERT](#simple-insert)
   - [INSERT with Result](#insert-with-result)
   - [Functions & Procedures](#functions--procedures)
-  - [Affected Rows](#affected-rows)
+  - [Raw Result](#raw-result)
   - [Prepared Statements](#prepared-statements)
 * [Parameters](#parameters)
   - [Single Parameter](#single-parameter)
