@@ -10,6 +10,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Single Parameter](#single-parameter)
   - [Multiple Parameters](#multiple-parameters)
   - [Named Parameters](#named-parameters)
+  - [Prepared Statements](#prepared-statements)
   - [Parameters-Functions](#parameters-functions)
   - [Raw Result](#raw-result)
   - [Passing Arrays](#passing-arrays)
@@ -137,6 +138,26 @@ db.query("select * from users where name = ${name} and active = $/active/",
     });
 ```
 Combinations of different open-close symbols are not allowed.
+
+#### Prepared Statements
+[Postgres Prepared Statements](http://www.postgresql.org/docs/9.4/static/sql-prepare.html) serve two purposes:
+ 1. Performance optimization, via cached execution plan;
+ 2. SQL injection prevention, as data and queries are passed in separately.
+
+Using the [syntax supported by node-postgres](https://github.com/brianc/node-postgres/wiki/Prepared-Statements):
+
+```javascript
+db.one({
+    name: "find-user",
+    text: "select * from users where id=$1",
+    values: [1]
+})
+    .then(function (user) {
+        console.log(user);
+    }, function (reason) {
+        // error;
+    });
+```
 
 #### Parameters-Functions
 
