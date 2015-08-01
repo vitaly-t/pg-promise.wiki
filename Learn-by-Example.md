@@ -5,8 +5,8 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Simple INSERT](#simple-insert)
   - [INSERT with Result](#insert-with-result)
   - [Functions & Procedures](#functions--procedures)
-  - [Raw Result](#raw-result)
   - [Prepared Statements](#prepared-statements)
+  - [Raw Result](#raw-result)
 * [Parameters](#parameters)
   - [Single Parameter](#single-parameter)
   - [Multiple Parameters](#multiple-parameters)
@@ -83,20 +83,6 @@ db.proc('myProcName', [123, new Date()])
         console.log(reason); // print error;
     });
 ```
-
-#### Raw Result
-
-When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L8), use method `queryRaw(query, values)`, or via aliases `raw` and `result`, to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object passed from [PG](https://github.com/brianc/node-postgres).
-```javascript
-// delete all inactive users;
-db.result("delete from users where active = $1", false)
-    .then(function (result) {
-        console.log(result.rowCount); // print how many records were deleted;
-    }, function (reason) {
-        console.log(reason); // print error;
-    });
-```
-
 #### Prepared Statements
 [Postgres Prepared Statements](http://www.postgresql.org/docs/9.4/static/sql-prepare.html) serve two purposes:
  1. Performance optimization, via cached execution plan;
@@ -114,6 +100,18 @@ db.one({
         console.log(user);
     }, function (reason) {
         // error;
+    });
+```
+#### Raw Result
+
+When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L8), use method `queryRaw(query, values)`, or via aliases `raw` and `result`, to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object passed from [PG](https://github.com/brianc/node-postgres).
+```javascript
+// delete all inactive users;
+db.result("delete from users where active = $1", false)
+    .then(function (result) {
+        console.log(result.rowCount); // print how many records were deleted;
+    }, function (reason) {
+        console.log(reason); // print error;
     });
 ```
 
