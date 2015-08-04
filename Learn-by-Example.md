@@ -85,7 +85,7 @@ db.proc('myProcName', [123, new Date()])
 ```
 #### Prepared Statements
 [Postgres Prepared Statements](http://www.postgresql.org/docs/9.4/static/sql-prepare.html) serve two purposes:
- 1. Performance optimization, via cached execution plan;
+ 1. Performance optimization (for complex queries only), via cached execution plan;
  2. [SQL injection](https://en.wikipedia.org/wiki/SQL_injection) prevention, as data and queries are passed in separately.
 
 Using the [syntax supported by node-postgres](https://github.com/brianc/node-postgres/wiki/Prepared-Statements):
@@ -102,6 +102,8 @@ db.one({
         // error;
     });
 ```
+**Warning:** Use of prepared statements in simple queries will reduce their performance.
+
 #### Raw Result
 
 When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L8), use method `queryRaw(query, values)`, or via aliases `raw` and `result`, to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object passed from [PG](https://github.com/brianc/node-postgres).
