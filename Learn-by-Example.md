@@ -102,7 +102,7 @@ db.one({
         // error;
     });
 ```
-Warning: Use of prepared statements in simple queries will reduce their performance.
+Warning: Use of prepared statements in simple queries may reduce their performance.
 
 #### Raw Result
 
