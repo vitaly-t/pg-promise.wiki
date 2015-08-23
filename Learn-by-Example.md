@@ -14,6 +14,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Parameters-Functions](#parameters-functions)
   - [Raw Result](#raw-result)
   - [Passing Arrays](#passing-arrays)
+* [Tasks](#tasks)
 * [Transactions](#transactions)
   - [Simple](#simple)
   - [With Results](#with-results)
@@ -247,7 +248,7 @@ db.task(function (t) {
         // error;
     });
 ```
-A [task](https://github.com/vitaly-t/pg-promise#tasks) is very much the same as a transaction, except it doesn't wrap the task into `BEGIN`->`COMMIT`/`ROLLBACK`
+A [task](https://github.com/vitaly-t/pg-promise#tasks) is very similar to a transaction, without the `BEGIN`->`COMMIT`/`ROLLBACK` part.
 
 ## Transactions
 
