@@ -229,6 +229,26 @@ db.none("insert into data(labels) values($1)",
 ```
 You can also pass an array as the return result from a function, if the array needs to be created in-line.
 
+## Tasks
+
+[Tasks](https://github.com/vitaly-t/pg-promise#tasks) are to simplify the use of [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) when executing a chain of queries that are not part of a transaction.
+
+```javascript
+db.task(function (t) {
+    // t = this;
+    return t.one("select [name] from users where id=$1", 123)
+        .then(function (data) {
+            return t.any("select * from events where login=$1", data.name);
+        });
+})
+    .then(function (data) {
+        // success;
+    }, function (reason) {
+        // error;
+    });
+```
+A [task](https://github.com/vitaly-t/pg-promise#tasks) is very much the same as a transaction, except it doesn't wrap the task into `BEGIN`->`COMMIT`/`ROLLBACK`
+
 ## Transactions
 
 A transaction starts with calling `transact`, or its shorter alias - `tx`. Also see [Workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
