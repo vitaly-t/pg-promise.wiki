@@ -76,7 +76,7 @@ db.tx("myTransaction", function(){
     // return result - promise;
 });
 ```
-i.e. the tag is inserted just before the callback function.
+i.e. the tag is inserted just before the callback function (for better code readibility).
 
 The second priority is when your callback function has a a default tag associated with via property tag:
 
