@@ -28,10 +28,9 @@ db.task(myTask)
     .then(function (data) {
         // success;
     }, function (reason) {
-        // error
+        // error;
     });
 ```
-
 
 In terms of this library, a transaction is just a task wrapped in additional queries:
 
