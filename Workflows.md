@@ -15,6 +15,24 @@ When you want to execute a sequence of queries (dependent or independent), you w
 * Manuall mode implies that you use `connect()` in the beginning, then execute the chain of queries, and call `done()` when finished.
 * Automatic mode implies the use of [Tasks](https://github.com/vitaly-t/pg-promise#tasks), which manage the connection automatically.
 
+```javascript
+function MyTask(t) {
+    // t = this;
+    return t.one("select [name] from users where id=$1", 123)
+        .then(function (data) {
+            return t.any("select * from events where login=$1", data.name);
+        });
+}
+
+db.task(myTask)
+    .then(function (data) {
+        // success;
+    }, function (reason) {
+        // error
+    });
+```
+
+
 In terms of this library, a transaction is just a task wrapped in additional queries:
 
 * Execute `BEGIN`
