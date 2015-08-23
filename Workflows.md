@@ -11,12 +11,13 @@ db.one("select * from users where id=$1", 123)
     });
 ```
 
-When you want to execute a sequence of queries (dependent or independent), you would use [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) either manually, by calling `connect()` and `done()` when finished, or automatically - through [tasks](https://github.com/vitaly-t/pg-promise#tasks).
+When you want to execute a sequence of queries (dependent or independent), you would use [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) either manually or automatically:
+* Manuall mode implies that you use `connect()` in the beginning, then execute the chain of queries, and call `done()` when finished.
+* Automatic mode implies the use of [Tasks](https://github.com/vitaly-t/pg-promise#tasks), which manage the connection automatically.
 
 In terms of this library, a transaction is just a task wrapped in additional queries:
 
 * Execute `BEGIN`
 * Execute the task
 * Execute `COMMIT`, if the task resolved, or `ROLLBACK`, if the task rejected.
-
 
