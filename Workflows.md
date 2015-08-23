@@ -13,7 +13,7 @@ db.one("select * from users where id=$1", 123)
 
 When you want to execute a sequence of queries (dependent or independent), you would use [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) either manually or automatically:
 * Manual mode implies that you use `connect()` in the beginning, then execute the chain of queries, and call `done()` when finished.
-* Automatic mode us via [Tasks](https://github.com/vitaly-t/pg-promise#tasks) that manage the connection for you:
+* Automatic mode is via [Tasks](https://github.com/vitaly-t/pg-promise#tasks) that manage the connection for you:
 
 ```javascript
 function MyTask(t) {
