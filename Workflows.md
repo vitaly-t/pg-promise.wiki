@@ -92,8 +92,8 @@ When no tag is provided via the previous methods, the library will attempt to us
 When handling events [task](https://github.com/vitaly-t/pg-promise#task), [transact](https://github.com/vitaly-t/pg-promise#transact) and [query](https://github.com/vitaly-t/pg-promise#query) you are given the complete context, including the tag, to allow detailed, context-bound logging.
 
 Example:
-// Initialization Options;
 ```javascript
+// Initialization Options;
 var options = {
     query: function (e) {
         if (e.ctx) {
