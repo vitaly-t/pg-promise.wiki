@@ -248,7 +248,7 @@ db.task(function (t) {
         // error;
     });
 ```
-A [task](https://github.com/vitaly-t/pg-promise#tasks) is very similar to a transaction, without the `BEGIN`->`COMMIT`/`ROLLBACK` part.
+A [task](https://github.com/vitaly-t/pg-promise#tasks) is very similar to a transaction, without the `BEGIN`->`COMMIT`/`ROLLBACK` part. Also see [Workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
 
 ## Transactions
 
