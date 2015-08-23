@@ -34,7 +34,7 @@ db.task(myTask)
 
 #### Transactions
 
-Transactions in this library are just tasks with extra queries around them:
+Transactions in this library are just [Tasks](https://github.com/vitaly-t/pg-promise#tasks) with extra queries around them:
 
 * Execute `BEGIN`
 * Execute the task
