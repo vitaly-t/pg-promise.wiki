@@ -89,3 +89,4 @@ myTask.tag = "MyTaskFunction";
 
 When no tag is provided via the previous methods, the library will attempt to use the name of the task function as the tag. In the example above, if we skip `myTask.tag = "MyTaskFunction";`, then it is the same as having `myTask.tag = "myTask";` instead. And if the function is nameless, only then there will be no tag provided.
 
+When handling events [task](https://github.com/vitaly-t/pg-promise#task), [transact](https://github.com/vitaly-t/pg-promise#transact) and [query](https://github.com/vitaly-t/pg-promise#query) you are given the complete context, including the tag, to allow detailed, context-bound logging.
