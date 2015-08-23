@@ -78,7 +78,7 @@ db.tx("myTransaction", function(){
 ```
 i.e. the tag is inserted just before the callback function (for better code readability).
 
-The second priority is when your callback function has a default `tag` set:
+The second priority is when your callback function has its default `tag` set:
 
 ```javascript
 function myTask(t){
