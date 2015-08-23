@@ -65,9 +65,7 @@ Everything in the library is exposed via a flexible system of events, each provi
 
 Tags can be provided in 3 different ways, with a certain priority.
 
-The top priority is when the tag is provided in-line during task or transaction execution.
-
-Example:
+The top priority is when the tag is provided in-line during task or transaction execution:
 
 ```javascript
 db.task("myTask", function(){
@@ -88,4 +86,6 @@ function myTask(t){
 }
 myTask.tag = "myTaskTag";
 ```
+
+When no tag is provided via the previous methods, the library will attempt to use name of the task function as the tag. In the example above, if we skip `myTask.tag = "myTaskTag";`, then it is the same as having `myTask.tag = "myTask";` instead.
 
