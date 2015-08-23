@@ -231,7 +231,7 @@ You can also pass an array as the return result from a function, if the array ne
 
 ## Transactions
 
-A transaction starts with calling `transact`, or its shorter alias - `tx`.
+A transaction starts with calling `transact`, or its shorter alias - `tx`. Also see [Workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows)
 
 #### Simple
 ```javascript
