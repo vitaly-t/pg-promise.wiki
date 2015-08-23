@@ -84,8 +84,8 @@ The second priority is when your callback function has a a default tag associate
 function myTask(t){
     // return promise-result;
 }
-myTask.tag = "myTaskTag";
+myTask.tag = "MyTaskFunction";
 ```
 
-When no tag is provided via the previous methods, the library will attempt to use name of the task function as the tag. In the example above, if we skip `myTask.tag = "myTaskTag";`, then it is the same as having `myTask.tag = "myTask";` instead.
+When no tag is provided via the previous methods, the library will attempt to use the name of the task function as the tag. In the example above, if we skip `myTask.tag = "MyTaskFunction";`, then it is the same as having `myTask.tag = "myTask";` instead.
 
