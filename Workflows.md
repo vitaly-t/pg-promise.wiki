@@ -97,6 +97,7 @@ Example:
 var options = {
     query: function (e) {
         if (e.ctx) {
+            // e.ctx.tag - is the tag set;
             // the query is part of a task or transaction;
             if (e.ctx.isTX) {
                 // log the transaction details;
