@@ -32,9 +32,27 @@ db.task(myTask)
     });
 ```
 
-In terms of this library, a transaction is just a task wrapped in additional queries:
+Transactions in this library are just tasks with extra queries around them:
 
 * Execute `BEGIN`
 * Execute the task
 * Execute `COMMIT`, if the task resolved, or `ROLLBACK`, if the task rejected.
 
+Other than that, they are treated exactly as tasks:
+
+```javascript
+function MyTask(t) {
+    // t = this;
+    return t.one("select [name] from users where id=$1", 123)
+        .then(function (data) {
+            return t.any("select * from events where login=$1", data.name);
+        });
+}
+
+db.tx(myTask)
+    .then(function (data) {
+        // success;
+    }, function (reason) {
+        // error;
+    });
+```
