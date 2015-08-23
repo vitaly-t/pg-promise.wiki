@@ -123,4 +123,4 @@ var options = {
 };
 ```
 
-**NOTE:** While in most cases for your `tag` you would use just a text string, the tag can in fact be of any type, the library doesn't control it at all.
+**NOTE:** While in most cases for your `tag` you would use just a text string for logging, the tag can in fact be of any type, the library doesn't control it at all.
