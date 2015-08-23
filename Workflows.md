@@ -65,7 +65,7 @@ Everything in the library is exposed via a flexible system of events, each provi
 
 Tags can be provided in 3 different ways, with a certain priority.
 
-The top priority is when the tag is provided in-line during task or transaction execution:
+The top priority is when the `tag` is provided in-line during task or transaction execution:
 
 ```javascript
 db.task("myTask", function(){
@@ -76,7 +76,7 @@ db.tx("myTransaction", function(){
     // return result - promise;
 });
 ```
-i.e. the tag is inserted just before the callback function (for better code readability).
+i.e. the `tag` is inserted just before the callback function (for better code readability).
 
 The second priority is when your callback function has its default `tag` set:
 
@@ -87,9 +87,9 @@ function myTask(t){
 myTask.tag = "MyTaskFunction"; // default tag for the task;
 ```
 
-When no tag is provided via the previous methods, the library will attempt to use the name of the task function as the tag. In the example above, if we skip `myTask.tag = "MyTaskFunction";`, then it is the same as having `myTask.tag = "myTask";` instead. And if the function is nameless, only then there will be no tag provided.
+When no `tag` is provided via the previous methods, the library will attempt to use the name of the task function as the `tag`. In the example above, if we skip `myTask.tag = "MyTaskFunction";`, then it is the same as having `myTask.tag = "myTask";` instead. And if the function is nameless, only then there will be no tag provided.
 
-When handling events [task](https://github.com/vitaly-t/pg-promise#task), [transact](https://github.com/vitaly-t/pg-promise#transact) and [query](https://github.com/vitaly-t/pg-promise#query) you are given the complete context, including the tag, to allow detailed, context-bound logging.
+When handling events [task](https://github.com/vitaly-t/pg-promise#task), [transact](https://github.com/vitaly-t/pg-promise#transact) and [query](https://github.com/vitaly-t/pg-promise#query) you are given the complete context, including the `tag`, to allow detailed, context-bound logging.
 
 Example:
 ```javascript
@@ -122,3 +122,5 @@ var options = {
     }
 };
 ```
+
+**NOTE:** While in most cases for your `tag` you would use just a text string, the tag can in fact be of any type, the library doesn't control it at all.
