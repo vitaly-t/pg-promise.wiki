@@ -41,7 +41,7 @@ Transactions in this library are just tasks with extra queries around them:
 Other than that, they are treated exactly as tasks:
 
 ```javascript
-function MyTask(t) {
+function MyTransaction(t) {
     // t = this;
     return t.one("select [name] from users where id=$1", 123)
         .then(function (data) {
@@ -49,7 +49,7 @@ function MyTask(t) {
         });
 }
 
-db.tx(myTask)
+db.tx(MyTransaction)
     .then(function (data) {
         // success;
     }, function (reason) {
