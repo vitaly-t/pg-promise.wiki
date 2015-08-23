@@ -65,6 +65,22 @@ Both tasks and transactions support tags, to allow easy tracking and logging eve
 
 Everything in the library is exposed via a flexible system of events, each providing a complete context. Tags extend such context for tasks and transactions, so they can be easily tracked and logged.
 
+Tags can be provided in 3 different ways, with a certain priority.
+
+The first priority is when the tag is provided in-line during task or transaction execution.
+
+Example:
+
+```javascript
+db.task("myTask", function(){
+    // return result - promise;
+});
+
+db.tx("myTransaction", function(){
+    // return result - promise;
+});
+```
+i.e. the tag is inserted just before the callback function.
 
 
 
