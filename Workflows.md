@@ -61,13 +61,11 @@ db.tx(MyTransaction)
 
 #### Tags
 
-Both tasks and transactions support tags, to allow easy tracking and logging events in the system in a well-structured manner.
-
-Everything in the library is exposed via a flexible system of events, each providing a complete context. Tags extend such context for tasks and transactions, so they can be easily tracked and logged.
+Everything in the library is exposed via a flexible system of events, each providing a complete context. Tags extend such context for tasks and transactions, so they can be easily tracked and logged with complete detail.
 
 Tags can be provided in 3 different ways, with a certain priority.
 
-The first priority is when the tag is provided in-line during task or transaction execution.
+The top priority is when the tag is provided in-line during task or transaction execution.
 
 Example:
 
@@ -82,5 +80,12 @@ db.tx("myTransaction", function(){
 ```
 i.e. the tag is inserted just before the callback function.
 
+The second priority is when your callback function has a a default tag associated with via property tag:
 
+```javascript
+function myTask(t){
+    // return promise-result;
+}
+myTask.tag = "myTaskTag";
+```
 
