@@ -84,7 +84,7 @@ The second priority is when your callback function has its default `tag` set:
 function myTask(t){
     // return promise-result;
 }
-myTask.tag = "MyTaskFunction";
+myTask.tag = "MyTaskFunction"; // default tag for the task;
 ```
 
 When no tag is provided via the previous methods, the library will attempt to use the name of the task function as the tag. In the example above, if we skip `myTask.tag = "MyTaskFunction";`, then it is the same as having `myTask.tag = "myTask";` instead. And if the function is nameless, only then there will be no tag provided.
