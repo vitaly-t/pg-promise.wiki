@@ -4,5 +4,6 @@ Just some random thoughts on what else can be done to improve the library.
 
 Updated: Aug 30, 2015;
 
-Nothing pending.
+Custom Type Formatting is to be improved, to support basic types also, not just objects.
+
 
