@@ -257,7 +257,7 @@ A transaction starts with `transact` (or its shorter alias - `tx`), and consider
 #### Simple
 ```javascript
 db.tx(function (t) {
-    // t = this
+    // t = this;
     return promise.all([
         t.none("update users set active=$1 where id=$2",
             [true, 123]),
@@ -275,7 +275,7 @@ db.tx(function (t) {
 #### With Results
 ```javascript
 db.tx(function (t) {
-    // t = this
+    // t = this;
     return promise.all([
         t.one("insert into users(name) values($1) returning id", "John"),
         t.one("insert into events(code) values($1) returning id", 123)
@@ -321,7 +321,7 @@ Use method `sequence` or its alias `queue` when executing massive transactions, 
 
 ```javascript
 function factory(idx, t) {
-    // t = this
+    // t = this;
     
     // create and return a promise object dynamically,
     // based on the index passed (parameter idx);
@@ -333,7 +333,7 @@ function factory(idx, t) {
 }
 
 db.tx(function (t) {
-    // t = this    
+    // t = this;
     return this.sequence(factory);
 })
     .then(function (data) {
