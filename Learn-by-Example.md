@@ -258,7 +258,7 @@ A transaction starts with `transact` (or its shorter alias - `tx`), and consider
 ```javascript
 db.tx(function (t) {
     // t = this;
-    return promise.all([
+    return this.batch([
         t.none("update users set active=$1 where id=$2",
             [true, 123]),
         t.none("insert into audit(status, id) values($1, $2)",
@@ -276,7 +276,7 @@ db.tx(function (t) {
 ```javascript
 db.tx(function (t) {
     // t = this;
-    return promise.all([
+    return this.batch([
         t.one("insert into users(name) values($1) returning id", "John"),
         t.one("insert into events(code) values($1) returning id", 123)
     ]);
@@ -294,12 +294,12 @@ db.tx(function (t) {
 ```javascript
 db.tx(function (t1) {
     // t1 = this
-    return promise.all([
+    return this.batch([
         t1.none("update users set active=$1 where id=$2", [true, 123]),
         t1.none("insert into audit(status, id) values($1, $2)", ['active', 123]),
         t1.tx(function (t2) {
             // t2 = this != t1
-            return promise.all([
+            return this.batch([
                t2.one("insert into users(name) values($1) returning id", "John"),
                t2.one("insert into events(code) values($1) returning id", 123)
             ]);
