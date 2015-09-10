@@ -12,7 +12,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Multiple Parameters](#multiple-parameters)
   - [Named Parameters](#named-parameters)
   - [Parameters-Functions](#parameters-functions)
-  - [Raw Result](#raw-result)
+  - [Raw Text](#raw-text)
   - [Passing Arrays](#passing-arrays)
 * [Tasks](#tasks)
 * [Transactions](#transactions)
