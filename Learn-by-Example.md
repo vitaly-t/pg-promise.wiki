@@ -258,7 +258,7 @@ A transaction starts with `transact` (or its shorter alias - `tx`), and consider
 ```javascript
 db.tx(function (t) {
     // t = this;
-    return this.batch([
+    return t.batch([
         t.none("update users set active=$1 where id=$2",
             [true, 123]),
         t.none("insert into audit(status, id) values($1, $2)",
@@ -276,7 +276,7 @@ db.tx(function (t) {
 ```javascript
 db.tx(function (t) {
     // t = this;
-    return this.batch([
+    return t.batch([
         t.one("insert into users(name) values($1) returning id", "John"),
         t.one("insert into events(code) values($1) returning id", 123)
     ]);
