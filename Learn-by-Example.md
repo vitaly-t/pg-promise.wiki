@@ -259,10 +259,8 @@ A transaction starts with `transact` (or its shorter alias - `tx`), and consider
 db.tx(function (t) {
     // t = this;
     return t.batch([
-        t.none("update users set active=$1 where id=$2",
-            [true, 123]),
-        t.none("insert into audit(status, id) values($1, $2)",
-            ['active', 123])
+        t.none("update users set active=$1 where id=$2", [true, 123]),
+        t.none("insert into audit(status, id) values($1, $2)", ['active', 123])
     ]);
 })
     .then(function (data) {
