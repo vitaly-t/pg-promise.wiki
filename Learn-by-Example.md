@@ -315,7 +315,7 @@ You can also use `this` instead of parameters `t1` and `t2`.
 
 #### Massive
 
-Use method `sequence` or its alias `queue` when executing massive transactions, like bulk inserts, with way over 1,000 records.
+Use method `sequence` when executing massive transactions, like bulk inserts, with way over 1,000 records.
 
 ```javascript
 function factory(idx, t) {
