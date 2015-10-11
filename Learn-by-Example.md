@@ -318,15 +318,14 @@ You can also use `this` instead of parameters `t1` and `t2`.
 Use method `sequence` when executing massive transactions, like bulk inserts, with way over 1,000 records.
 
 ```javascript
-function factory(idx, t) {
-    // t = this;
+function factory(index) {
     
     // create and return a promise object dynamically,
-    // based on the index passed (parameter idx);
-    if (idx < 1000000) {
-        return this.none('insert into test(name) values($1)', 'name-' + idx);
+    // based on the index passed;
+    if (index < 1000000) {
+        return this.none('insert into test(name) values($1)', 'name-' + index);
     }
-    // returning nothing or null indicates the end of the sequence;
+    // returning nothing/undefined indicates the end of the sequence;
     // throwing an error will result in a reject;
 }
 
