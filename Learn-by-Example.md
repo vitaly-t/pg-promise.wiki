@@ -252,7 +252,7 @@ A [task](https://github.com/vitaly-t/pg-promise#tasks) is very similar to a tran
 
 ## Transactions
 
-A transaction starts with `transact` (or its shorter alias - `tx`), and considered a [task](https://github.com/vitaly-t/pg-promise#tasks) surrounded by `BEGIN` and `COMMIT`/`ROLLBACK` queries. Also see [batch](https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Task+batch), [workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
+A transaction starts with `tx`, and considered a [task](https://github.com/vitaly-t/pg-promise#tasks) surrounded by `BEGIN` and `COMMIT`/`ROLLBACK` queries. Also see [batch](https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Task+batch), [workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
 
 #### Simple
 ```javascript
