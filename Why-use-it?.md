@@ -1,3 +1,5 @@
+**NOTE:** This document is quite outdated now, screaming for a rewrite.
+
 Like most libraries published on Github, this one was created as part of a project, before it was redesigned into a separate reusable module it is now.
 
 However, its purpose never strayed from the original – allow use of [node-postgres](https://github.com/brianc/node-postgres) without the complexity associated with connections + transactions management, with the help of promises as the well-known and robust standard.
