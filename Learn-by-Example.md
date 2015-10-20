@@ -362,7 +362,7 @@ db.stream(qs, function (s) {
 ```
 This can be very useful for large data outputs, like table exports.
 
-And if you want to stream data into the database, have a look at [stream](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) support within [spex](https://github.com/vitaly-t/spex).
+And if you want to stream data into the database, have a look at [stream](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) support within the [spex](https://github.com/vitaly-t/spex) library. Here's an example:
 
 ```javascript
 var spex = require('spex')(Promise);
