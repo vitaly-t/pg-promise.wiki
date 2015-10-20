@@ -360,7 +360,40 @@ db.stream(qs, function (s) {
         // error;
     });
 ```
-This can be very useful for large data outputs, like table exports. And if you want to stream data into the database, have a look at [stream](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) support with [spex](https://github.com/vitaly-t/spex).
+This can be very useful for large data outputs, like table exports.
+
+And if you want to stream data into the database, have a look at [stream](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) support within [spex](https://github.com/vitaly-t/spex).
+
+```javascript
+var spex = require('spex')(Promise);
+var fs = require('fs');
+
+var rs = fs.createReadStream('primes.txt');
+
+function receiver(_, data) {
+    
+    function source(index) {
+        if (index < data.length) {
+            return data[index];
+        }
+    }
+
+    function dest(index, data) {
+        return this.none('insert into primes values($1)', data);
+    }
+
+    return this.sequence(source, dest);
+}
+
+db.task(function () {
+    return spex.stream.read.call(this, rs, receiver);
+})
+    .then(function (data) {
+        console.log("DATA:", data);
+    }, function (reason) {
+        console.log("REASON:", reason);
+    });
+```
 
 ## Other Recipes
 
