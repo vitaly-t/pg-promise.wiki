@@ -360,7 +360,7 @@ db.stream(qs, function (s) {
         // error;
     });
 ```
-This can be very useful for large data outputs, like table exports.
+This can be very useful for large data outputs, like table exports. And if you want to stream data into the database, have a look at [stream](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) support with [spex](https://github.com/vitaly-t/spex).
 
 ## Other Recipes
 
