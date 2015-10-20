@@ -385,7 +385,7 @@ function receiver(_, data) {
     return this.sequence(source, dest);
 }
 
-db.task(function () {
+db.tx(function () {
     return spex.stream.read.call(this, rs, receiver);
 })
     .then(function (data) {
