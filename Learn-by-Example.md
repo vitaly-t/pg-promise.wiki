@@ -232,7 +232,7 @@ You can also pass an array as the return result from a function, if the array ne
 
 ## Tasks
 
-[Tasks](https://github.com/vitaly-t/pg-promise#tasks) are to simplify the use of [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) when executing a chain of queries that are not part of a transaction. Also see [batch](https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Task+batch), [workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
+[Tasks](https://github.com/vitaly-t/pg-promise#tasks) are to simplify the use of [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) when executing a chain of queries that are not part of a transaction. Also see [workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
 
 ```javascript
 db.task(function (t) {
