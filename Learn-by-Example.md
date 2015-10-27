@@ -51,8 +51,9 @@ db.query("select * from users where active=$1", true)
 db.none("insert into users(name, active) values($1, $2)", ['John', true])
     .then(function () {
         // success;
-    }, function (reason) {
-        console.log(reason); // print error;
+    })
+    .catch(function (error) {
+        // error;
     });
 ```
 
@@ -62,8 +63,9 @@ db.one("insert into users(name, active) values($1, $2) returning id",
     ['John', true])
     .then(function (data) {
         console.log(data.id); // print new user id;
-    }, function (reason) {
-        console.log(reason); // print error;
+    })
+    .catch(function (error) {
+        console.log("ERROR:", error); // print error;
     });
 ```
 
@@ -71,17 +73,19 @@ db.one("insert into users(name, active) values($1, $2) returning id",
 ```javascript
 db.func('myFuncName', [123, new Date()])
     .then(function (data) {
-        console.log(data); // print data;
-    }, function (reason) {
-        console.log(reason); // print error;
+        console.log("DATA:", data); // print data;
+    })
+    .catch(function (error) {
+        console.log("ERROR:", error); // print the error;
     });
 ```
 ```javascript
 db.proc('myProcName', [123, new Date()])
     .then(function (data) {
-        console.log(data); // print data, if any;
-    }, function (reason) {
-        console.log(reason); // print error;
+        console.log("DATA:", data); // print data, if any;
+    })
+    .catch(function (error) {
+        console.log("ERROR:", error); // print the error;
     });
 ```
 #### Prepared Statements
