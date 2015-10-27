@@ -329,7 +329,15 @@ db.tx(function (t1) {
         // error;    
     });
 ```
-You can also use `this` instead of parameters `t1` and `t2`.
+And if [Bluebird](https://github.com/petkaantonov/bluebird) is your promise library, you can replace the last `then` section with:
+```javascript
+    .get(2)
+    .spread(function (user, event) {
+        console.log(user.id); // print new user id;
+        console.log(event.id); // print new event id;
+    })
+```
+NOTE: You can use `this` instead of parameters `t1` and `t2`.
 
 #### Massive
 
