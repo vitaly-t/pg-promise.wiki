@@ -104,8 +104,9 @@ db.one({
 })
     .then(function (user) {
         console.log(user);
-    }, function (reason) {
-        // error;
+    })
+    .catch(function (error) {
+        // error;    
     });
 ```
 Warning: Use of prepared statements in simple queries may reduce their performance.
@@ -118,8 +119,9 @@ When you want to access the original [Result](https://github.com/brianc/node-pos
 db.result("delete from users where active = $1", false)
     .then(function (result) {
         console.log(result.rowCount); // print how many records were deleted;
-    }, function (reason) {
-        console.log(reason); // print error;
+    })
+    .catch(function (error) {
+        console.log("ERROR:", reason); // print error;
     });
 ```
 
