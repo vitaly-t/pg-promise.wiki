@@ -6,7 +6,8 @@ When you want to execute a single query, you rely on [Detached Connections](http
 db.one("select * from users where id=$1", 123)
     .then(function (data) {
         // success;
-    }, function (reason) {
+    })
+    .catch(function (error) {
         // error;
     });
 ```
@@ -27,7 +28,8 @@ function MyTask(t) {
 db.task(myTask)
     .then(function (data) {
         // success;
-    }, function (reason) {
+    })
+    .catch(function (error) {
         // error;
     });
 ```
@@ -54,7 +56,8 @@ function MyTransaction(t) {
 db.tx(MyTransaction)
     .then(function (data) {
         // success;
-    }, function (reason) {
+    })
+    .catch(function (error) {
         // error;
     });
 ```
