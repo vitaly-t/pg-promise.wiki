@@ -280,7 +280,8 @@ db.tx(function (t) {
 })
     .then(function (data) {
         // success;
-    }, function (reason) {
+    })
+    .catch(function (error) {
         // error;
     });
 ```
@@ -298,8 +299,9 @@ db.tx(function (t) {
     .then(function (data) {
         console.log(data[0].id); // print new user id;
         console.log(data[1].id); // print new event id;
-    }, function (reason) {
-        // error;
+    })
+    .catch(function (error) {
+        // error;    
     });
 ```
 
@@ -313,8 +315,8 @@ db.tx(function (t1) {
         t1.tx(function (t2) {
             // t2 = this != t1
             return this.batch([
-               t2.one("insert into users(name) values($1) returning id", "John"),
-               t2.one("insert into events(code) values($1) returning id", 123)
+                t2.one("insert into users(name) values($1) returning id", "John"),
+                t2.one("insert into events(code) values($1) returning id", 123)
             ]);
         })
     ]);
@@ -322,8 +324,9 @@ db.tx(function (t1) {
     .then(function (data) {
         console.log(data[2][0].id); // print new user id;
         console.log(data[2][1].id); // print new event id;
-    }, function (reason) {
-        // error;
+    })
+    .catch(function (error) {
+        // error;    
     });
 ```
 You can also use `this` instead of parameters `t1` and `t2`.
@@ -350,8 +353,9 @@ db.tx(function (t) {
 })
     .then(function (data) {
         // success;
-    }, function (reason) {
-        // error
+    })
+    .catch(function (error) {
+        // error;
     });
 ```
 For super-massive transactions support (millions of queries), see chapter [Synchronous Transactions](https://github.com/vitaly-t/pg-promise#synchronous-transactions). 
@@ -371,7 +375,8 @@ db.stream(qs, function (s) {
     .then(function (data) {
         console.log("Total rows processed:", data.processed,
             "Duration in milliseconds:", data.duration);
-    }, function (reason) {
+    })
+    .catch(function (error) {
         // error;
     });
 ```
@@ -405,8 +410,9 @@ db.tx(function () {
 })
     .then(function (data) {
         console.log("DATA:", data);
-    }, function (reason) {
-        console.log("REASON:", reason);
+    })
+    .catch(function (error) {
+        console.log("ERROR:", error);
     });
 ```
 
