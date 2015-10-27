@@ -342,7 +342,7 @@ And if [Bluebird](https://github.com/petkaantonov/bluebird) is your promise libr
 
 #### Massive
 
-Use method `sequence` when executing massive transactions, like bulk inserts, with way over 1,000 records.
+Use method `sequence` when executing massive transactions, like bulk inserts, with way over 1,000 records. See also: [sequence](https://github.com/vitaly-t/spex/blob/master/docs/code/sequence.md)
 
 ```javascript
 function factory(index) {
