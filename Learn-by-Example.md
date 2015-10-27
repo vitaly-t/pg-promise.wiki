@@ -40,10 +40,10 @@ You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/
 ```javascript
 db.query("select * from users where active=$1", true)
     .then(function (data) {
-        console.log("DATA:", data); // print data;
+        // success;
     })
     .catch(function (error) {
-        console.log("ERROR:", error); // print the error;
+        // error;
     });
 ```
 
