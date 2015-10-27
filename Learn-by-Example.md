@@ -258,8 +258,9 @@ db.task(function (t) {
 })
     .then(function (data) {
         // success;
-    }, function (reason) {
-        // error;
+    })
+    .catch(function (error) {
+        // error;    
     });
 ```
 A [task](https://github.com/vitaly-t/pg-promise#tasks) is very similar to a transaction, without the `BEGIN`->`COMMIT`/`ROLLBACK` part.
