@@ -4,5 +4,4 @@
 
 [Workflows](/vitaly-t/pg-promise/wiki/workflows) - modulating and executing queries.
 
-[2.0 Roadmap](/vitaly-t/pg-promise/wiki/2.0) - possible changes for version 2.0
 
