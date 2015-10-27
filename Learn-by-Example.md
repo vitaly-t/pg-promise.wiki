@@ -199,9 +199,10 @@ Raw (pre-formatted) text is injected by appending symbol `^` to the variable nam
 ```javascript
 db.query("select * from users where name like '%$1^%'", "John")
     .then(function (data) {
-        console.log(data); // print data;
-    }, function (reason) {
-        console.log(reason); // print error;
+        // success;
+    })
+    .catch(function (error) {
+        // error;
     });
 ```
 Unlike a regular variable, the value for a raw-text variable:
@@ -221,8 +222,9 @@ db.none("insert into data(point) values(${vector})",
     })
     .then(function () {
         // success;
-    }, function (reason) {
-        console.log(reason); // print error;
+    })
+    .catch(function (error) {
+        // error;
     });
 ```
 
@@ -235,8 +237,9 @@ db.none("insert into data(labels) values($1)",
     ])
     .then(function () {
         // success;
-    }, function (reason) {
-        console.log(reason); // print error;
+    })
+    .catch(function (error) {
+        // error;    
     });
 ```
 You can also pass an array as the return result from a function, if the array needs to be created in-line.
