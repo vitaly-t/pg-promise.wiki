@@ -133,8 +133,9 @@ db.result("delete from users where active = $1", false)
 db.one("select * from users where id=$1", 123)
     .then(function (user) {
         console.log(user); // print user object;
-    }, function (reason) {
-        console.log(reason); // print error;
+    })
+    .catch(function (error) {
+        // error;    
     });
 ```
 
@@ -143,9 +144,10 @@ db.one("select * from users where id=$1", 123)
 db.query("select * from users where created < $1 and active = $2",
     [new Date(), true])
     .then(function (data) {
-        console.log(data); // print data;
-    }, function (reason) {
-        console.log(reason); // print error;
+        console.log("DATA:", data); // print data;
+    })
+    .catch(function (error) {
+        console.log("ERROR:", error); // print the error;
     });
 ```
 
@@ -160,9 +162,10 @@ db.query("select * from users where name = ${name} and active = $/active/",
         active: true
     })
     .then(function (data) {
-        console.log(data); // print data;
-    }, function (reason) {
-        console.log(reason); // print error;
+        console.log("DATA:", data); // print data;
+    })
+    .catch(function (error) {
+        console.log("ERROR", error); // print the error;
     });
 ```
 Combinations of different open-close symbols are not allowed.
@@ -183,8 +186,9 @@ var account = {
 db.none("insert into activity values(${balance},${total})", account)
     .then(function () {
         // success;
-    }, function (reason) {
-        // failed;
+    })
+    .catch(function (error) {
+        // error;
     });
 ```
 Functions are good for returning any type of value that needs to be created in-line.
