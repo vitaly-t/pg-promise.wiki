@@ -315,8 +315,8 @@ db.tx(function (t1) {
         t1.tx(function (t2) {
             // t2 = this != t1
             return this.batch([
-                t2.one("insert into users(name) values($1) returning id", "John"),
-                t2.one("insert into events(code) values($1) returning id", 123)
+               t2.one("insert into users(name) values($1) returning id", "John"),
+               t2.one("insert into events(code) values($1) returning id", 123)
             ]);
         })
     ]);
@@ -329,6 +329,8 @@ db.tx(function (t1) {
         // error;    
     });
 ```
+NOTE: You can use `this` instead of parameters `t1` and `t2`.
+
 And if [Bluebird](https://github.com/petkaantonov/bluebird) is your promise library, you can replace the last `then` section with:
 ```javascript
     .get(2)
@@ -337,7 +339,6 @@ And if [Bluebird](https://github.com/petkaantonov/bluebird) is your promise libr
         console.log(event.id); // print new event id;
     })
 ```
-NOTE: You can use `this` instead of parameters `t1` and `t2`.
 
 #### Massive
 
