@@ -423,9 +423,10 @@ db.tx(function () {
 var data = [1, 2, 3, 4];
 db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
     .then(function (data) {
-        console.log(data); // print data;
-    }, function (reason) {
-        console.log(reason); // print error;
+        // success;
+    })
+    .catch(function (error) {
+        // error;
     });
 ```
 
@@ -435,8 +436,9 @@ Floating-point types can accept special strings: `NaN`, `+Infinity` and `-Infini
 db.none("insert into test values($1, $2, $3, $4)", [123, NaN, 1/0, -1/0])
     .then(function () {
         // success;
-    }, function (reason) {
-        console.log(reason); // print error;
+    })
+    .catch(function (error) {
+        // error;
     });
 // This will execute the following query:
 // insert into test values(123, 'NaN', '+Infinity', '-Infinity')
@@ -451,11 +453,12 @@ fs.readFile('image.jpg', 'hex', function (err, imgData) {
     var data = '\\x' + imgData; // indicate a hex string;
     // inserting data into column 'img' of type 'bytea':
     db.none('insert into images(img) values ($1)', data)
-        .then(function () {
-            // success;
-        }, function (reason) {
-            console.log(reason); // print error;
-        });
+    .then(function () {
+        // success;
+    })
+    .catch(function (error) {
+        // error;
+    });
 });
 ```
 
@@ -473,8 +476,9 @@ var user = {
 db.none("insert into users(info) values($1)", [user])
     .then(function () {
         // success;
-    }, function (reason) {
-        console.log(reason); // print error;
+    })
+    .catch(function (error) {
+        // error;
     });
 ```
 * as an object property:
@@ -484,8 +488,9 @@ db.none("insert into users(info) values(${obj})", {
 })
     .then(function () {
         // success;
-    }, function (reason) {
-        console.log(reason); // print error;
+    })
+    .catch(function (error) {
+        // error;
     });
 ```
 * through manual serialization:
@@ -493,8 +498,9 @@ db.none("insert into users(info) values(${obj})", {
 db.none("insert into users(info) values($1)", JSON.stringify(user))
     .then(function () {
         // success;
-    }, function (reason) {
-        console.log(reason); // print error;
+    })
+    .catch(function (error) {
+        // error;
     });
 ```
 
