@@ -23,7 +23,7 @@ This tutorial is to be used for quick reference and to help first time users get
 * [Streaming](#streaming)
   - [From Database](#from-database)
   - [Into Database](#into-database)
-  - [Mixing](#mixing)
+  - [Mixing](#mixing-up)
 * [Other Recipes](#other-recipes)
   - [WHERE col IN (values)](#where-col-in-values)
   - [INSERT Special Numbers](#insert-special-numbers)
@@ -434,7 +434,7 @@ db.tx(function () {
     });
 ```
 
-#### Mixing
+#### Mixing Up
 
 Let's throw in together pg-promise streaming + stream reading within [spex](https://github.com/vitaly-t/spex) and output the list of users into the console. The code example will look like this:
 
