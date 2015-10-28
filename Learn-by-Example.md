@@ -444,7 +444,7 @@ var QueryStream = require('pg-query-stream');
 
 var qs = new QueryStream('select * from users');
 
-function receiver(index, data) {
+function receiver(_, data) {
     console.log("USER:", data[0]);
 }
 
@@ -452,8 +452,10 @@ db.stream(qs, function (s) {
     return spex.stream.read(s, receiver);
 })
     .then(function (data) {
-        console.log("DATA:", data);
-        pgp.end();
+        // success;
+    })
+    .catch(function (error) {
+        // error;
     });
 ```
 
