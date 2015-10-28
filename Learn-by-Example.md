@@ -21,6 +21,8 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Nested](#nested)
   - [Massive](#massive)
 * [Streaming](#streaming)
+  - [From Database](#from-database)
+  - [Into Database](#into-database)
 * [Other Recipes](#other-recipes)
   - [WHERE col IN (values)](#where-col-in-values)
   - [INSERT Special Numbers](#insert-special-numbers)
@@ -370,6 +372,8 @@ db.tx(function (t) {
 For super-massive transactions support (millions of queries), see chapter [Synchronous Transactions](https://github.com/vitaly-t/pg-promise#synchronous-transactions). 
 
 ## Streaming
+
+#### From database
 High-performance, read-only query streaming, via cursor, with the help of [pg-query-stream](https://github.com/brianc/node-pg-query-stream), and its [code example](https://github.com/brianc/node-pg-query-stream#use) re-implemented with **pg-promise** as follows:
 ```javascript
 var QueryStream = require('pg-query-stream');
@@ -391,7 +395,8 @@ db.stream(qs, function (s) {
 ```
 This can be very useful for large data outputs, like table exports.
 
-And if you want to stream data into the database, have a look at [stream](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) support within the [spex](https://github.com/vitaly-t/spex) library. Here's an example:
+#### From database
+If you want to stream data into the database, have a look at [stream](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) support within the [spex](https://github.com/vitaly-t/spex) library. Here's an example:
 
 ```javascript
 var spex = require('spex')(Promise);
