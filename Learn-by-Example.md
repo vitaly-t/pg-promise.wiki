@@ -439,8 +439,8 @@ db.tx(function () {
 Let's throw in together pg-promise streaming + stream reading within [spex](https://github.com/vitaly-t/spex) and output the list of users into the console. The code example will look like this:
 
 ```javascript
-var QueryStream = require('pg-query-stream');
 var spex = require('spex')(Promise);
+var QueryStream = require('pg-query-stream');
 
 var qs = new QueryStream('select * from users');
 
