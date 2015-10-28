@@ -374,7 +374,9 @@ For super-massive transactions support (millions of queries), see chapter [Synch
 ## Streaming
 
 #### From Database
-High-performance, read-only query streaming, via cursor, with the help of [pg-query-stream](https://github.com/brianc/node-pg-query-stream), and its [code example](https://github.com/brianc/node-pg-query-stream#use) re-implemented with **pg-promise** as follows:
+
+You can use [pg-query-stream](https://github.com/brianc/node-pg-query-stream) - high-performance, read-only query streaming via cursor. Its [code example](https://github.com/brianc/node-pg-query-stream#use) can be re-implemented via **pg-promise** as follows:
+
 ```javascript
 var QueryStream = require('pg-query-stream');
 var JSONStream = require('JSONStream');
@@ -396,6 +398,7 @@ db.stream(qs, function (s) {
 This can be very useful for large data outputs, like table exports.
 
 #### Into Database
+
 If you want to stream data into the database, have a look at [stream](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) support within the [spex](https://github.com/vitaly-t/spex) library. Here's an example:
 
 ```javascript
