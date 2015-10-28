@@ -23,7 +23,7 @@ This tutorial is to be used for quick reference and to help first time users get
 * [Streaming](#streaming)
   - [From Database](#from-database)
   - [Into Database](#into-database)
-  - [Mixing](#mixing-up)
+  - [Mixing Up](#mixing-up)
 * [Other Recipes](#other-recipes)
   - [WHERE col IN (values)](#where-col-in-values)
   - [INSERT Special Numbers](#insert-special-numbers)
