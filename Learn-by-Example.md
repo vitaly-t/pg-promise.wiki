@@ -436,7 +436,7 @@ db.tx(function () {
 
 #### Mixing Up
 
-Let's throw in together pg-promise streaming + stream reading within [spex](https://github.com/vitaly-t/spex) and output the list of users into the console. The code example will look like this:
+Let's throw in together pg-promise streaming + [stream reading](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) within [spex](https://github.com/vitaly-t/spex) and output the list of users into the console. The code example will look like this:
 
 ```javascript
 var spex = require('spex')(Promise);
