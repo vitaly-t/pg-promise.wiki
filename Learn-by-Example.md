@@ -348,12 +348,12 @@ And if [Bluebird](https://github.com/petkaantonov/bluebird) is your promise libr
 Use method [sequence](https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Task+sequence) when executing massive transactions, like bulk inserts, with way over 1,000 records.
 
 ```javascript
-function factory(index) {
+function source(index) {
     
     // create and return a promise object dynamically,
     // based on the index passed;
     if (index < 1000000) {
-        return this.none('insert into test(name) values($1)', 'name-' + index);
+        return this.query('insert into test(name) values($1)', 'name-' + index);
     }
     // returning nothing/undefined indicates the end of the sequence;
     // throwing an error will result in a reject;
@@ -370,6 +370,8 @@ db.tx(function (t) {
         // error;
     });
 ```
+Note that we use `this.query` as opposed to `this.none` only because `this.none` resolves with `nothing`, which in this case terminates the sequence.
+
 For super-massive transactions support (millions of queries), see chapter [Synchronous Transactions](https://github.com/vitaly-t/pg-promise#synchronous-transactions). 
 
 ## Streaming
