@@ -171,6 +171,8 @@ db.query("select * from users where name = ${name} and active = $/active/",
         console.log("ERROR", error); // print the error;
     });
 ```
+Property with name `this` refers to the formatting object itself, to be injected as a JSON string.
+
 Combinations of different open-close symbols are not allowed.
 
 #### Parameters-Functions
