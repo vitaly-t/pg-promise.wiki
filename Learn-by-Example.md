@@ -540,6 +540,16 @@ db.none("insert into users(info) values(${obj})", {
         // error;
     });
 ```
+* via [`this` reference](https://github.com/vitaly-t/pg-promise#this-reference):
+```javascript
+db.none("insert into users(info) values(${this})", user)
+    .then(function () {
+        // success;
+    })
+    .catch(function (error) {
+        // error;
+    });
+```
 * through manual serialization:
 ```javascript
 db.none("insert into users(info) values($1)", JSON.stringify(user))
