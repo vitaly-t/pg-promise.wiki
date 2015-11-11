@@ -200,7 +200,7 @@ Functions are good for returning any type of value that needs to be created in-l
 
 #### Raw Text
 
-Raw (pre-formatted) text is injected by appending symbol `^` to the variable name: `$1^,$2^,...` or `$*propName^*` , where `*` is any of: `{}`, `()`, `[]`, `<>`, `//`.
+[Raw (pre-formatted) text](https://github.com/vitaly-t/pg-promise#raw-text) is injected by appending symbol `^` to the variable name: `$1^,$2^,...` or `$*propName^*` , where `*` is any of: `{}`, `()`, `[]`, `<>`, `//`.
 ```javascript
 db.query("select * from users where name like '%$1^%'", "John")
     .then(function (data) {
