@@ -33,7 +33,7 @@ This tutorial is to be used for quick reference and to help first time users get
 
 ## Basics
 
-Query method names of the library denote the expected result from the query: `query` - generic, `none`, `one`, `many`, `oneOrNone`, `manyOrNone` = `any` and `result`.
+Query method names of the library denote the expected result from the query: [query] - generic, [none], [one], [many], [oneOrNone], [manyOrNone] = [any] and [result].
 
 See [Queries and Parameters](https://github.com/vitaly-t/pg-promise#queries-and-parameters) to understand the difference between them.
 
@@ -573,3 +573,12 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 [![matrix](http://s2.postimg.org/4hgqhkzih/matrix.gif)](https://github.com/vitaly-t/pg-monitor)
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
+
+[none]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+none
+[one]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+one
+[many]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+many
+[oneOrNone]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+oneOrNone
+[manyOrNone]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+manyOrNone
+[any]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+any
+[result]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+result
+[stream]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+stream
