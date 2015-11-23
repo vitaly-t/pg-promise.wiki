@@ -574,12 +574,12 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
-[query]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+query
-[none]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+none
-[one]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+one
-[many]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+many
-[oneOrNone]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+oneOrNone
-[manyOrNone]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+manyOrNone
-[any]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+any
-[result]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+result
-[stream]:https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Database+stream
+[query]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+query
+[none]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+none
+[one]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+one
+[many]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+many
+[oneOrNone]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+oneOrNone
+[manyOrNone]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+manyOrNone
+[any]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+any
+[result]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+result
+[stream]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+stream
