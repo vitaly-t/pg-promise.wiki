@@ -33,9 +33,11 @@ This tutorial is to be used for quick reference and to help first time users get
 
 ## Basics
 
-Query method names of the library denote the expected result from the query: [query] - generic, [none], [one], [many], [oneOrNone], [manyOrNone] = [any] and [result]. Also see: [Usage](https://github.com/vitaly-t/pg-promise#usage).
+Query method names of the library denote the expected result from the query: [query] - generic, [none], [one], [many], [oneOrNone], [manyOrNone] = [any] and [result].
 
 You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/master/examples) for a quick copy'n paste of the code snippets provided here.
+
+Other recommended reads: [Usage](https://github.com/vitaly-t/pg-promise#usage) and [Workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
 
 #### Simple SELECT
 ```javascript
