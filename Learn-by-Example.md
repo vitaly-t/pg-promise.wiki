@@ -272,7 +272,7 @@ A [task](https://github.com/vitaly-t/pg-promise#tasks) is very similar to a tran
 
 ## Transactions
 
-A transaction starts with `tx`, and considered a [task](https://github.com/vitaly-t/pg-promise#tasks) surrounded by `BEGIN` and `COMMIT`/`ROLLBACK` queries. Also see [batch](https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Task+batch), [workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
+A transaction starts with `tx`, and considered a [task](https://github.com/vitaly-t/pg-promise#tasks) surrounded by `BEGIN` and `COMMIT`/`ROLLBACK` queries. Also see [batch], [workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
 
 #### Simple
 ```javascript
@@ -347,7 +347,7 @@ And if [Bluebird](https://github.com/petkaantonov/bluebird) is your promise libr
 
 #### Massive
 
-Use method [sequence](https://github.com/vitaly-t/pg-promise/blob/master/API.md#module_pg-promise.Task+sequence) when executing massive transactions, like bulk inserts, with way over 1,000 records.
+Use method [sequence] when executing massive transactions, like bulk inserts, with way over 1,000 records.
 
 ```javascript
 function source(index) {
@@ -583,3 +583,6 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [any]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+any
 [result]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+result
 [stream]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+stream
+[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+batch
+[sequence]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+sequence
+[page]:[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+page
