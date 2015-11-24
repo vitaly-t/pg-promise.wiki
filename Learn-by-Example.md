@@ -351,14 +351,13 @@ Please be aware of the [limitations](https://github.com/vitaly-t/pg-promise#limi
 Use method [sequence] when executing massive transactions, like bulk inserts, with way over 1,000 records.
 
 ```javascript
-function source(index) {
-    
+function source(index) {   
     // create and return a promise object dynamically,
     // based on the index passed;
     if (index < 1000000) {
         return this.query('insert into test(name) values($1)', 'name-' + index);
     }
-    // returning nothing/undefined indicates the end of the sequence;
+    // returning or resolving with undefined ends the sequence;
     // throwing an error will result in a reject;
 }
 
