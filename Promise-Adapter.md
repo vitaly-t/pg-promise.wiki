@@ -27,7 +27,7 @@ var options = {
 var pgp = pgpLib(options);
 ```
 
-See also: [promiseLib](https://github.com/vitaly-t/pg-promise#promiselib) documentation.
+See also: [promiseLib](https://github.com/vitaly-t/pg-promise#promiselib) property.
 
 [PromiseAdapter]:https://github.com/vitaly-t/pg-promise/blob/master/API/adapter.md
 [adapter's documentation]:https://github.com/vitaly-t/pg-promise/blob/master/API/adapter.md
