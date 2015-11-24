@@ -344,6 +344,7 @@ And if [Bluebird](https://github.com/petkaantonov/bluebird) is your promise libr
         console.log(event.id); // print new event id;
     })
 ```
+Please be aware of the [limitations](https://github.com/vitaly-t/pg-promise#limitations) in the nested transactions support.
 
 #### Massive
 
