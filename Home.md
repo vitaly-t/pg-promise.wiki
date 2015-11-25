@@ -2,4 +2,5 @@
 
 [Workflows](/vitaly-t/pg-promise/wiki/workflows) - modulating and executing queries.
 
+[2.0 Migration](https://github.com/vitaly-t/pg-promise/wiki/2.0-Migration) - moving from 1.x to 2.x
 
