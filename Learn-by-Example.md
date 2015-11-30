@@ -268,7 +268,7 @@ db.task(function (t) {
         // error;    
     });
 ```
-The same example, using [generators]:
+The same example, using [ES6 generators]:
 ```js
 db.task(function * (t) {
         // t = this;
@@ -601,4 +601,4 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [sequence]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+sequence
 [page]:[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+page
 [Generators]:https://github.com/vitaly-t/pg-promise#generators
-[generators]:https://github.com/vitaly-t/pg-promise#generators
+[ES6 generators]:https://github.com/vitaly-t/pg-promise#generators
