@@ -253,7 +253,7 @@ You can also pass an array as the return result from a function, if the array ne
 
 [Tasks](https://github.com/vitaly-t/pg-promise#tasks) are to simplify the use of [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) when executing a chain of queries that are not part of a transaction. Also see [workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
 
-```javascript
+```js
 db.task(function (t) {
     // t = this;
     return t.one("select [name] from users where id=$1", 123)
@@ -266,6 +266,20 @@ db.task(function (t) {
     })
     .catch(function (error) {
         // error;    
+    });
+```
+The same example, using [generators]:
+```js
+db.task(function * (t) {
+        // t = this;
+        let row = yield t.one("select [name] from users where id=$1", 123);
+        return yield t.any("select * from events where login=$1", row.name);
+    })
+    .then(function (data) {
+        // success;
+    })
+    .catch(function (error) {
+        // error;
     });
 ```
 A [task](https://github.com/vitaly-t/pg-promise#tasks) is very similar to a transaction, without the `BEGIN`->`COMMIT`/`ROLLBACK` part.
@@ -586,3 +600,5 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+batch
 [sequence]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+sequence
 [page]:[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+page
+[Generators]:https://github.com/vitaly-t/pg-promise#generators
+[generators]:https://github.com/vitaly-t/pg-promise#generators
