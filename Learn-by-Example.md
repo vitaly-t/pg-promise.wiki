@@ -256,12 +256,12 @@ You can also pass an array as the return result from a function, if the array ne
 ```js
 db.task(function (t) {
     // t = this;
-    return t.one("select [name] from users where id=$1", 123)
-        .then(function (data) {
-            return t.any("select * from events where login=$1", data.name);
+    return t.one("select * from users where id=$1", 123)
+        .then(function (user) {
+            return t.any("select * from events where login=$1", user.name);
         });
 })
-    .then(function (data) {
+    .then(function (events) {
         // success;
     })
     .catch(function (error) {
@@ -272,10 +272,10 @@ The same example, using [ES6 generators]:
 ```js
 db.task(function * (t) {
         // t = this;
-        let row = yield t.one("select [name] from users where id=$1", 123);
-        return yield t.any("select * from events where login=$1", row.name);
+        let user = yield t.one("select * from users where id=$1", 123);
+        return yield t.any("select * from events where login=$1", user.name);
     })
-    .then(function (data) {
+    .then(function (events) {
         // success;
     })
     .catch(function (error) {
