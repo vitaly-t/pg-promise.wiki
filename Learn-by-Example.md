@@ -386,7 +386,7 @@ db.tx(function (t) {
         // error;
     });
 ```
-The same, but with preset `limit`, and using ES6 generators:
+The same example, but with preset `limit`, and using ES6 generators:
 ```js
 function * source(index) {
     return yield this.query('insert into test(name) values($1)', 'name-' + index);
