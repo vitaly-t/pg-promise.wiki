@@ -368,7 +368,7 @@ Use method [sequence] when executing massive transactions, like bulk inserts, wi
 function source(index) {   
     // create and return a promise object dynamically,
     // based on the index passed;
-    if (index < 1000000) {
+    if (index < 100000) {
         return this.query('insert into test(name) values($1)', 'name-' + index);
     }
     // returning or resolving with undefined ends the sequence;
@@ -394,7 +394,7 @@ function * source(index) {
 
 db.tx(function (t) {
         // t = this;
-        return this.sequence(source, {limit: 1000});
+        return this.sequence(source, {limit: 100000});
     })
     .then(function (data) {
         // success;
