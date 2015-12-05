@@ -377,7 +377,7 @@ function source(index) {
 
 db.tx(function (t) {
     // t = this;
-    return this.sequence(factory);
+    return this.sequence(source);
 })
     .then(function (data) {
         // success;
@@ -386,6 +386,24 @@ db.tx(function (t) {
         // error;
     });
 ```
+The same, but with preset `limit`, and using ES6 generators:
+```js
+function * source(index) {
+    return yield this.query('insert into test(name) values($1)', 'name-' + index);
+}
+
+db.tx(function (t) {
+        // t = this;
+        return this.sequence(source, {limit: 1000});
+    })
+    .then(function (data) {
+        // success;
+    })
+    .catch(function (error) {
+        // error;
+    });
+```
+
 Note that we use `this.query` as opposed to `this.none` only because `this.none` resolves with `nothing`, which in this case terminates the sequence.
 
 For super-massive transactions support (millions of queries), see chapter [Synchronous Transactions](https://github.com/vitaly-t/pg-promise#synchronous-transactions). 
