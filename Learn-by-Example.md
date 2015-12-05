@@ -394,7 +394,7 @@ function * source(index) {
     return yield this.query('insert into test(name) values($1)', 'name-' + index);
 }
 
-db.tx(function (t) {
+db.tx(t=> {
         // t = this;
         return this.sequence(source, {limit: 100000});
     })
