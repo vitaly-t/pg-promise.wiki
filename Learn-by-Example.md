@@ -333,7 +333,7 @@ db.tx(function (t) {
 #### Nested
 ```javascript
 db.tx(function (t1) {
-        // this = t = transaction protocol context;
+        // this = t1 = transaction protocol context;
         // this.ctx = transaction config + state context;
         return this.batch([
             t1.none("update users set active=$1 where id=$2", [true, 123]),
