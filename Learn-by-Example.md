@@ -255,12 +255,13 @@ You can also pass an array as the return result from a function, if the array ne
 
 ```js
 db.task(function (t) {
-    // t = this;
-    return t.one("select * from users where id=$1", 123)
-        .then(function (user) {
-            return t.any("select * from events where login=$1", user.name);
-        });
-})
+        // this = t = task protocol context;
+        // this.ctx = task config + state context;
+        return t.one("select * from users where id=$1", 123)
+            .then(function (user) {
+                return t.any("select * from events where login=$1", user.name);
+            });
+    })
     .then(function (events) {
         // success;
     })
@@ -271,7 +272,8 @@ db.task(function (t) {
 The same example, using [ES6 generators]:
 ```js
 db.task(function * (t) {
-        // t = this;
+        // this = t = task protocol context;
+        // this.ctx = task config + state context;
         let user = yield t.one("select * from users where id=$1", 123);
         return yield t.any("select * from events where login=$1", user.name);
     })
@@ -293,12 +295,13 @@ Same as for tasks, the callback can be either a simple function or an ES6 genera
 #### Simple
 ```javascript
 db.tx(function (t) {
-    // t = this;
-    return t.batch([
-        t.none("update users set active=$1 where id=$2", [true, 123]),
-        t.none("insert into audit(status, id) values($1, $2)", ['active', 123])
-    ]);
-})
+        // this = t = transaction protocol context;
+        // this.ctx = transaction config + state context;
+        return t.batch([
+            t.none("update users set active=$1 where id=$2", [true, 123]),
+            t.none("insert into audit(status, id) values($1, $2)", ['active', 123])
+        ]);
+    })
     .then(function (data) {
         // success;
     })
@@ -310,12 +313,13 @@ db.tx(function (t) {
 #### With Results
 ```javascript
 db.tx(function (t) {
-    // t = this;
-    return t.batch([
-        t.one("insert into users(name) values($1) returning id", "John"),
-        t.one("insert into events(code) values($1) returning id", 123)
-    ]);
-})
+        // this = t = transaction protocol context;
+        // this.ctx = transaction config + state context;
+        return t.batch([
+            t.one("insert into users(name) values($1) returning id", "John"),
+            t.one("insert into events(code) values($1) returning id", 123)
+        ]);
+    })
     // using .spread(function(user, event)) is best here, if supported;
     .then(function (data) {
         console.log(data[0].id); // print new user id;
@@ -329,19 +333,20 @@ db.tx(function (t) {
 #### Nested
 ```javascript
 db.tx(function (t1) {
-    // t1 = this
-    return this.batch([
-        t1.none("update users set active=$1 where id=$2", [true, 123]),
-        t1.none("insert into audit(status, id) values($1, $2)", ['active', 123]),
-        t1.tx(function (t2) {
-            // t2 = this != t1
-            return this.batch([
-               t2.one("insert into users(name) values($1) returning id", "John"),
-               t2.one("insert into events(code) values($1) returning id", 123)
-            ]);
-        })
-    ]);
-})
+        // this = t = transaction protocol context;
+        // this.ctx = transaction config + state context;
+        return this.batch([
+            t1.none("update users set active=$1 where id=$2", [true, 123]),
+            t1.none("insert into audit(status, id) values($1, $2)", ['active', 123]),
+            t1.tx(function (t2) {
+                // t2 = this != t1
+                return this.batch([
+                    t2.one("insert into users(name) values($1) returning id", "John"),
+                    t2.one("insert into events(code) values($1) returning id", 123)
+                ]);
+            })
+        ]);
+    })
     .then(function (data) {
         console.log(data[2][0].id); // print new user id;
         console.log(data[2][1].id); // print new event id;
