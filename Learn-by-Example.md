@@ -188,7 +188,7 @@ var account = {
     }
 };
 
-db.none("insert into activity values(${balance},${total})", account)
+db.none("insert into activity values(${balance}, ${total})", account)
     .then(function () {
         // success;
     })
