@@ -171,7 +171,7 @@ db.query("select * from users where name = ${name} and active = $/active/",
         console.log("ERROR", error); // print the error;
     });
 ```
-Property with name `this` refers to the formatting object itself, to be injected as a JSON-formatted string.
+Property with name `this` refers to the formatting object itself, to be injected as a JSON-formatted string (see [this reference](https://github.com/vitaly-t/pg-promise#this-reference)).
 
 Combinations of different open-close symbols are not allowed.
 
