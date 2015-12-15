@@ -2,11 +2,11 @@
 * [How to format queries without executing them?](user-content-q1)
 * [Can I use only the query formatting from pg-promise, and nothing else?](user-content-q1)
 
-<h4 name="q1">How to access the instance of node-postgres that's used?</h4>
+<h4 name="q1">How to access the instance of [node-postgres] that's used?</h4>
 
-The library exposes the instance of node-postgres via property `pgp.pg`.
+The library exposes the instance of [node-postgres] via property `pgp.pg`.
 
-For example, if you want to add your custom parser via pg-types, you can do:
+For example, if you want to add your custom parser via [pg-types], you can do:
 
 ```js
 var pgp = require('pg-promise');
@@ -35,7 +35,7 @@ Output:
 SELECT * FROM table WHERE field1 = 123
 ```
 
-<h4 name="q3">Can I use only the query formatting from pg-promise, and nothing else?</h4>
+<h4 name="q3">Can I use only the query formatting from [pg-promise], and nothing else?</h4>
 
 Yes. You can load the formatting module from the library directly:
 
@@ -48,3 +48,7 @@ Output:
 ```
 SELECT * FROM table WHERE field1 = 'one' AND field2 = 123
 ```
+
+[node-postgres]:https://github.com/brianc/node-postgres
+[pg-types]:https://github.com/brianc/node-pg-types
+[pg-promise]:https://github.com/vitaly-t/pg-promise
