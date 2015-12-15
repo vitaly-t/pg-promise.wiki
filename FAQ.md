@@ -1,6 +1,6 @@
-* [How to access the instance of node-postgres that's used?](user-content-q1)
-* [How to format queries without executing them?](user-content-q1)
-* [Can I use only the query formatting from pg-promise, and nothing else?](user-content-q1)
+* [How to access the instance of node-postgres that's used?](#user-content-q1)
+* [How to format queries without executing them?](#user-content-q1)
+* [Can I use only the query formatting from pg-promise, and nothing else?](#user-content-q1)
 
 <h4 name="q1">How to access the instance of node-postgres that's used?</h4>
 
