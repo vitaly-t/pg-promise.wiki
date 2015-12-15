@@ -4,10 +4,24 @@
 
 <h4 name="q1">How to access the instance of node-postgres that's used?</h4>
 
+The library exposes the instance of node-postgres via property `pgp.pg`.
+
+For example, if you want to add your custom parser via pg-types, you can do:
+
+```js
+var pgp = require('pg-promise');
+var types = pgp.pg.types;
+types.setTypeParser(...);
+```
+
+or to change the default size of the connection pool:
+
+var pgp = require('pg-promise');
+pgp.pg.defaults.poolSize = 100;
 
 <h4 name="q2">How to format queries without executing them?</h4>
 
-The library exposes to the client all the methods it uses for query formatting, via namespace `pgp.as`.
+The library exposes to the client all the methods it uses for query formatting, via namespace `pgp.as`:
 
 ```js
 var pgp = require('pg-promise');
