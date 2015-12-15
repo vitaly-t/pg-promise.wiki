@@ -1,8 +1,8 @@
-* [How to access the instance of node-postgres that's used?](#user-content-q1)
+* [How to access the instance of node-postgres that's used?](#how-to-access-the-instance-of-node-postgres-thats-used)
 * [How to format queries without executing them?](#user-content-q2)
 * [Can I use only the query formatting from pg-promise, and nothing else?](#user-content-q3)
 
-<h4 name="q1">How to access the instance of node-postgres that's used?</h4>
+<h4>How to access the instance of node-postgres that's used?</h4>
 
 The library exposes the instance of [node-postgres] via property `pgp.pg`.
 
@@ -21,7 +21,7 @@ var pgp = require('pg-promise');
 pgp.pg.defaults.poolSize = 100;
 ```
 
-<h4 name="q2">How to format queries without executing them?</h4>
+<h4>How to format queries without executing them?</h4>
 
 The library exposes to the client all the methods it uses for query formatting, via namespace `pgp.as`:
 
@@ -35,7 +35,7 @@ Output:
 SELECT * FROM table WHERE field1 = 123
 ```
 
-<h4 name="q3">Can I use only the query formatting from pg-promise, and nothing else?</h4>
+<h4>Can I use only the query formatting from pg-promise, and nothing else?</h4>
 
 Yes. You can load the formatting module from the library directly:
 
