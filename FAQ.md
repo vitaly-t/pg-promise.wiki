@@ -35,7 +35,7 @@ Output:
 SELECT * FROM table WHERE field1 = 123
 ```
 
-<h4 name="q3">Can I use only the query formatting from [pg-promise], and nothing else?</h4>
+<h4 name="q3">Can I use only the query formatting from pg-promise, and nothing else?</h4>
 
 Yes. You can load the formatting module from the library directly:
 
