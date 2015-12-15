@@ -16,8 +16,10 @@ types.setTypeParser(...);
 
 or to change the default size of the connection pool:
 
+```js
 var pgp = require('pg-promise');
 pgp.pg.defaults.poolSize = 100;
+```
 
 <h4 name="q2">How to format queries without executing them?</h4>
 
