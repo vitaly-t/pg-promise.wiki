@@ -23,7 +23,7 @@ pgp.pg.defaults.poolSize = 100;
 
 <h4>How to format queries without executing them?</h4>
 
-The library exposes to the client all the methods it uses for query formatting, via namespace `pgp.as`:
+The library exposes all its query formatting methods to the client via namespace `pgp.as`:
 
 ```js
 var pgp = require('pg-promise');
