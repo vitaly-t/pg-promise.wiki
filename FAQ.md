@@ -3,7 +3,18 @@
 * [Can I use only the query formatting from pg-promise, and nothing else?](user-content-q1)
 
 <h4 name="q1">How to access the instance of node-postgres that's used?</h4>
+
+
 <h4 name="q2">How to format queries without executing them?</h4>
+
+The library exposes to the client all the methods it uses for query formatting, via namespace `pgp.as`.
+
+```js
+var pgp = require('pg-promise');
+var s = pgp.as.format("SELECT * FROM table WHERE field1 = $1 AND field2 = $2", ['one', 123]);
+console.log(s);
+```
+
 <h4 name="q3">Can I use only the query formatting from pg-promise, and nothing else?</h4>
 
 Yes. You can load the formatting module from the library directly:
