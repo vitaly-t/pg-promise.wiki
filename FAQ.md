@@ -11,8 +11,12 @@ The library exposes to the client all the methods it uses for query formatting, 
 
 ```js
 var pgp = require('pg-promise');
-var s = pgp.as.format("SELECT * FROM table WHERE field1 = $1 AND field2 = $2", ['one', 123]);
+var s = pgp.as.format("SELECT * FROM table WHERE field1 = $1", 123);
 console.log(s);
+```
+Output:
+```
+SELECT * FROM table WHERE field1 = 123
 ```
 
 <h4 name="q3">Can I use only the query formatting from pg-promise, and nothing else?</h4>
