@@ -56,7 +56,7 @@ SELECT * FROM table WHERE field1 = 'one' AND field2 = 123
 ---
 #### Why use method `batch` instead of `promise.all`?
 
-When executing an array of queries inside a task or transaction, it is done against the connection those methods automatically manage.
+When executing queries inside a task or transaction, it is done against the connection those methods automatically manage.
 
 If your call into `promise.all` rejects, the containing method ([task] or [tx]) closes the connection. Any query request that hasn't been settled yet will continue executing against the closed connection, resulting in errors.
 
