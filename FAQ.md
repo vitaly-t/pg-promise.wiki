@@ -1,8 +1,11 @@
 * [How to access the instance of node-postgres that's used?](#how-to-access-the-instance-of-node-postgres-thats-used)
 * [How to format queries without executing them?](#how-to-format-queries-without-executing-them)
-* [Can I use only the query formatting from pg-promise, and nothing else?](#can-i-use-only-the-query-formatting-from-pg-promise-and-nothing-else)
+* [Can I use only the query formatting from pg-promise, and nothing else?](#can-i-use-only-the-query-formatting-from-pg-
+promise-and-nothing-else)
+* [Why use method `batch` instead of `promise.all`?](#why-use-method-batch-instead-of-promiseall)
 
-<h4>How to access the instance of node-postgres that's used?</h4>
+---
+#### How to access the instance of [node-postgres] that's used?
 
 The library exposes the instance of [node-postgres] via property `pgp.pg`.
 
@@ -21,7 +24,8 @@ var pgp = require('pg-promise');
 pgp.pg.defaults.poolSize = 100;
 ```
 
-<h4>How to format queries without executing them?</h4>
+---
+#### How to format queries without executing them?
 
 The library exposes all its query formatting methods to the client via namespace `pgp.as`:
 
@@ -35,7 +39,8 @@ Output:
 SELECT * FROM table WHERE field1 = 123
 ```
 
-<h4>Can I use only the query formatting from pg-promise, and nothing else?</h4>
+---
+#### Can I use only the query formatting from [pg-promise], and nothing else?
 
 Yes. You can load the formatting module from the library directly:
 
@@ -48,6 +53,9 @@ Output:
 ```
 SELECT * FROM table WHERE field1 = 'one' AND field2 = 123
 ```
+---
+#### Why use method `batch` instead of `promise.all`?
+
 
 [node-postgres]:https://github.com/brianc/node-postgres
 [pg-types]:https://github.com/brianc/node-pg-types
