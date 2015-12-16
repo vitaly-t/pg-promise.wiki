@@ -60,7 +60,7 @@ When executing queries inside a task or transaction, it is done against the conn
 
 If your call into `promise.all` rejects, the containing method ([task] or [tx]) closes the connection. Any query request that hasn't been settled yet will continue executing against the closed connection, resulting in errors.
 
-It is quintessential to settle all the queries created within your task or transaction, which is exactly what method [batch] provides for an array of independent queries.
+It is quintessential to settle all the queries created within your task or transaction, which is exactly what method [batch] provides for an array of promises.
 
 
 [node-postgres]:https://github.com/brianc/node-postgres
