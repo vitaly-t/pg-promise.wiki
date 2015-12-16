@@ -56,7 +56,16 @@ SELECT * FROM table WHERE field1 = 'one' AND field2 = 123
 ---
 #### Why use method `batch` instead of `promise.all`?
 
+When executing an array of promises-queries inside a task or transaction, it is done against the connection those methods automatically allocate in the beginning and release in the end.
+
+If your call into `promise.all` rejects, the containing method ([task] or [tx]) closes the connection. Any query request that hasn't been settled yet will continue executing against the closed connection, resulting in errors.
+
+It is quintessential to settle all the promises-queries created within your task or transaction, which is exactly what method [batch]() provides for an array of independent queries.
+
 
 [node-postgres]:https://github.com/brianc/node-postgres
 [pg-types]:https://github.com/brianc/node-pg-types
 [pg-promise]:https://github.com/vitaly-t/pg-promise
+[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+batch
+[task]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+task
+[tx]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+tx
