@@ -52,7 +52,7 @@ function goodCode(someData) {
 ```
 Also, making multiple changes in one operation is typically done via a transaction (method [tx] instead of [task]).
 
-#### Object misuse during query formatting
+#### [Named Parameter] formatting is not used where it should be
 
 Constant use of the following query formatting:
 ```js
