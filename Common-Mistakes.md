@@ -33,7 +33,7 @@ function badCode(someData) {
         // querying against root database protocol:
         queries.push(db.none('insert into...', data));
     });
-    return Promise.all(queries);
+    return Promise.all(queries); // doesn't settle queries;
 }
 ```
 And the right way to do it:
@@ -46,7 +46,7 @@ function goodCode(someData) {
             // querying against the task protocol:
             queries.push(t.none('insert into...', data));
         });
-        return t.batch(queries);
+        return t.batch(queries); // settles all queries;
     });
 }
 ```
