@@ -52,5 +52,13 @@ function goodCode(someData) {
 ```
 Also, making multiple changes in one operation is typically done via a transaction (method [tx] instead of [task]).
 
+#### Inclusion and use of the pg package ([node-postgres]) independently
+
+This library already references and uses the latest version of [node-postgres], and this is how it should be used in cases when it is needed, as explained in the [FAQ] section.
+
+Instead, I see it all over the place when [node-postgres] is referenced to from `package.json` in addition to `pg-promise`. You really should avoid this.
+
 [tx]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+tx
 [task]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+task
+[node-postgres]:https://github.com/brianc/node-postgres
+[FAQ]:https://github.com/vitaly-t/pg-promise/wiki/FAQ
