@@ -30,6 +30,7 @@ function badCode(someData) {
     // someData = your array of objects for inserts;
     var queries = [];
     someData.forEach(function (data) {
+        // querying against root database protocol:
         queries.push(db.none('insert into...', data));
     });
     return Promise.all(queries);
@@ -42,6 +43,7 @@ function goodCode(someData) {
     return db.task(function (t) {
         var queries = [];
         someData.forEach(function (data) {
+            // querying against the task protocol:
             queries.push(t.none('insert into...', data));
         });
         return t.batch(queries);
