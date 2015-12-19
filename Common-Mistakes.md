@@ -21,7 +21,7 @@ How this message gets lost I don't know, but what I'm seeing a lot instead:
 * use of multiple queries (dependent or not) without using tasks;
 * use of tasks with just one query in them.
 
-None of the above make sense, and both are bad patterns. The first one is bad because you effectively allocate and release connection for every single call, instead of doing it once, on the task level. And the second is pointless in most cases, unless there is a reason you want a single query to be considered a task and track it independently (didn't look like from the code I saw).
+None of the above make sense, and both are bad patterns. The first one is bad because you effectively allocate and release connection for every single call, instead of doing it once, on the task level. And the second one is pointless in most cases, unless there is a reason you want a single query to be considered a task and track it independently (didn't look like from the code I saw).
 
 Below is the worst example of them all (avoid such coding like a plague):
 
