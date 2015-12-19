@@ -62,7 +62,7 @@ instead of this one:
 ```js
 db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})", obj);
 ```
-If you are using just one object, why not use its properties explicitly instead of the nameless indexes?
+If you are using just one object to format the query, why not make explicit use of its property names, rather than the nameless indexes? [Named Parameter] formatting is so much nicer in this case.
 
 #### Inclusion and use of the pg package ([node-postgres]) independently
 
@@ -81,3 +81,4 @@ Too many developers do not get as far as going through the [Initialization Optio
 [FAQ]:https://github.com/vitaly-t/pg-promise/wiki/FAQ
 [Initialization Options]:https://github.com/vitaly-t/pg-promise#advanced
 [pg-monitor]:https://github.com/vitaly-t/pg-monitor
+[Named Parameter]:https://github.com/vitaly-t/pg-promise#named-parameters
