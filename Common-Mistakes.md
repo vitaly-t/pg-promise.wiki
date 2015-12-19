@@ -50,7 +50,7 @@ function goodCode(someData) {
     });
 }
 ```
-Also, making multiple changes in one operation is typically done via transaction ([tx] instead of [task]).
+Also, making multiple changes in one operation is typically done via a transaction (method [tx] instead of [task]).
 
 [tx]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+tx
 [task]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+task
