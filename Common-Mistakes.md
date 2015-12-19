@@ -72,7 +72,7 @@ Instead, I see it all over the place when [node-postgres] is referenced to from 
 
 #### Skipped Initialization and Monitoring
 
-Too many developers do not get as far as going through the [Initialization Options] of the library, not to mention the use of [pg-monitor]. Those two things however are the best parts of this library that make it so powerful and flexible.
+Too many developers do not get as far as going through the [Initialization Options] of the library, not to mention the use of [pg-monitor], even though those are the best parts of this library, ones that help you customize it, diagnose and log everything about your database.
 
 
 [tx]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+tx
