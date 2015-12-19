@@ -25,5 +25,27 @@ None of the above make sense, and both are bad patterns. The first one is bad be
 
 Below is the worst example of them all:
 
-
+```js
+function badCode(someData) {
+    // someData = your array of objects for inserts;
+    var queries = [];
+    someData.forEach(function (data) {
+        queries.push(db.none('insert into...', data));
+    });
+    return Promise.all(queries);
+}
+```
+And the right way to do it:
+```js
+function goodCode(someData) {
+    // someData = your array of objects for inserts;
+    return db.task(function (t) {
+        var queries = [];
+        someData.forEach(function (data) {
+            queries.push(t.none('insert into...', data));
+        });
+        return t.batch(queries);
+    });
+}
+```
 
