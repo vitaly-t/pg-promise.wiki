@@ -58,7 +58,14 @@ This library already references and uses the latest version of [node-postgres], 
 
 Instead, I see it all over the place when [node-postgres] is referenced to from `package.json` in addition to `pg-promise`. You really should avoid this.
 
+#### Skipped Initialization and Monitoring
+
+Too many developers do not get as far as going through the [Initialization Options] of the library, not to mention the use of [pg-monitor]. Those two things however are the best parts of this library that make it so powerful and flexible.
+
+
 [tx]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+tx
 [task]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+task
 [node-postgres]:https://github.com/brianc/node-postgres
 [FAQ]:https://github.com/vitaly-t/pg-promise/wiki/FAQ
+[Initialization Options]:https://github.com/vitaly-t/pg-promise#advanced
+[pg-monitor]:https://github.com/vitaly-t/pg-monitor
