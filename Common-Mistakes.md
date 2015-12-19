@@ -52,6 +52,18 @@ function goodCode(someData) {
 ```
 Also, making multiple changes in one operation is typically done via a transaction (method [tx] instead of [task]).
 
+#### Object misuse during query formatting
+
+Constant use of the following query formatting:
+```js
+db.query("INSERT INTO table VALUES($1, $2, $3)", [obj.name, obj.title, obj.code]);
+```
+instead of this one:
+```js
+db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})", obj);
+```
+If you are using just one object, why not use its properties explicitly instead of the nameless indexes?
+
 #### Inclusion and use of the pg package ([node-postgres]) independently
 
 This library already references and uses the latest version of [node-postgres], and this is how it should be used in cases when it is needed, as explained in the [FAQ] section.
