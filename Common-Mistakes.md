@@ -64,18 +64,20 @@ db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})", obj);
 ```
 If you are using just one object to format the query, why not make explicit use of its property names, rather than the nameless indexes? [Named Parameter] formatting is so much nicer in this case.
 
-#### Redundant [Named Parameter] formatting is everywhere
+#### Redundant [Named Parameter] formatting
 
-I don't know why, but I see so many places people use something like this:
+I don't know why I can see so much code written like this:
 
 ```js
-db.query("INSERT INTO table VALUES(${name}, ${title})", {name: obj.name, title: obj.title});
+db.query("INSERT INTO table VALUES(${name}, ${title})",
+    {name: obj.name, title: obj.title});
 ```
 
-The result of such formatting is exactly the same as writing this:
+The result of such formatting is exactly of this one:
 ```js
 db.query("INSERT INTO table VALUES(${name}, ${title})", obj);
 ```
+i.e. named parameters are re-referenced needlessly.
 
 #### Inclusion and use of the pg package ([node-postgres]) independently
 
