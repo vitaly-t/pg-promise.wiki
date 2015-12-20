@@ -10,3 +10,6 @@
 
 [2.0 Migration](https://github.com/vitaly-t/pg-promise/wiki/2.0-Migration) - moving from 1.x to 2.x
 
+---
+
+[My PostgreSQL blog](http://blog.vitalytomilov.com/).
