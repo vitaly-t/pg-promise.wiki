@@ -1,5 +1,3 @@
-This library builds on the concept of scalable workflows, as explained below.
-
 When you want to execute a single query, you rely on [Detached Connections](https://github.com/vitaly-t/pg-promise#detached-connections) provided automatically with every call on the database object.
 
 ```javascript
