@@ -12,4 +12,4 @@
 
 ---
 
-[My PostgreSQL blog](http://blog.vitalytomilov.com/).
+[PostgreSQL & Node.js](http://blog.vitalytomilov.com/) - my PostgreSQL blog.
