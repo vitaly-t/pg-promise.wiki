@@ -64,7 +64,7 @@ db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})", obj);
 ```
 If you are using just one object to format the query, why not make explicit use of its property names, rather than the nameless indexes? [Named Parameter] formatting is so much nicer in this case.
 
-#### Redundant [Named Parameter] formatting
+#### Redundant [Named Parameter] re-referencing
 
 I don't know why I can see so much code written like this:
 
