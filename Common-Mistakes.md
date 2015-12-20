@@ -6,6 +6,15 @@ Happy coding into 2016 everyone! :)
 
 ---
 
+* [Away from callbacks, into promises, and back into callbacks?](#away-from-callbacks-into-promises-and-back-into-callbacks)
+* [Tasks versus root/direct queries](#tasks-versus-rootdirect-queries)
+* [Named Parameter formatting is not used where it should be](#named-parameter-formatting-is-not-used-where-it-should-be)
+* [Redundant Named Parameter re-referencing](#redundant-named-parameter-re-referencing)
+* [Inclusion and use of the pg package (node-postgres) independently](#inclusion-and-use-of-the-pg-package-node-postgres-independently)
+* [Skipped Initialization and Monitoring](#skipped-initialization-and-monitoring)
+
+---
+
 #### Away from callbacks, into promises, and back into callbacks?
 
 I know it can be challenging to break away from the callback pattern, but promises do make it worthwhile, turning your otherwise unreadable nested callbacks into a nice, streamlined logic that anyone can read and understand. And if you haven't invested enough time into understanding promises better, switching to pg-promise is really a good time to do that.
