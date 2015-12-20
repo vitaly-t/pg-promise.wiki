@@ -42,7 +42,7 @@ SELECT * FROM table WHERE field1 = 123
 ---
 #### Can I use only the query formatting from [pg-promise], and nothing else?
 
-Yes. You can load the formatting module from the library independently:
+Yes. You can load and use the formatting module from the library independently:
 
 ```js
 var format = require('pg-promise/lib/formatting').as.format;
