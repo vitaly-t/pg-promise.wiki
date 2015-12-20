@@ -69,13 +69,13 @@ If you are using just one object to format the query, why not make explicit use 
 I don't know why I can see so much code written like this:
 
 ```js
-db.query("INSERT INTO table VALUES(${name}, ${title})",
-    {name: obj.name, title: obj.title});
+db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})",
+    {name: obj.name, title: obj.title, code: obj.code});
 ```
 
 The result of such formatting is exactly of this one:
 ```js
-db.query("INSERT INTO table VALUES(${name}, ${title})", obj);
+db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})", obj);
 ```
 i.e. named parameters are re-referenced needlessly.
 
