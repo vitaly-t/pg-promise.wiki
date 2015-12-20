@@ -6,7 +6,7 @@ Happy coding into 2016 everyone! :)
 
 ---
 
-#### From callbacks, into promises, back into callbacks
+#### Away from callbacks, into promises, and back into callbacks?
 
 I know it can be challenging to break away from the callback pattern, but promises do make it worthwhile, turning your otherwise unreadable nested callbacks into a nice, streamlined logic that anyone can read and understand. And if you haven't invested enough time into understanding promises better, switching to pg-promise is really a good time to do that.
 
