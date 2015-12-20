@@ -88,9 +88,9 @@ function myTask(t){
 myTask.tag = "MyTaskFunction"; // default tag for the task;
 ```
 
-When no `tag` is provided via the previous methods, the library will attempt to use the name of the task function as the `tag`. In the example above, if we skip `myTask.tag = "MyTaskFunction";`, then it is the same as having `myTask.tag = "myTask";` instead. And if the function is nameless, only then there will be no tag provided.
+When no `tag` is provided via the previous methods, the library will attempt to use the name of the callback function. In the example above, if we skip `myTask.tag = "MyTaskFunction";`, then it is the same as having `myTask.tag = "myTask";` instead. And if the callback function is nameless, only then there will be no tag provided.
 
-When handling events [task](https://github.com/vitaly-t/pg-promise#task), [transact](https://github.com/vitaly-t/pg-promise#transact) and [query](https://github.com/vitaly-t/pg-promise#query) you are given the complete context, including the `tag`, to allow detailed, context-linked logging.
+When handling events [task](https://github.com/vitaly-t/pg-promise#task), [transact](https://github.com/vitaly-t/pg-promise#transact), [query](https://github.com/vitaly-t/pg-promise#query) and [receive](https://github.com/vitaly-t/pg-promise#receive) you are given the complete context, including the `tag`, to allow detailed, context-linked logging.
 
 Example:
 ```javascript
@@ -129,6 +129,6 @@ While in most cases for your `tag` you would use just a text string for logging,
 
 Handling and formatting all the query-related events can become a daunting task, and therefore it is very recommended that you use [pg-monitor] for that.
 
-And if you want to use a custom `tag` object, while allowing [pg-monitor] to log it as a text string, simply have your custom object implement function `toString` that would return the tag's name for the logging.
+And if you want to use a custom `tag` object, while allowing [pg-monitor] to log it as a text string, simply have that object implement function `toString` that would return the tag's name for the logging.
 
 [pg-monitor]:https://github.com/vitaly-t/pg-monitor
