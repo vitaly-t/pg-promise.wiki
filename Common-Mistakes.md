@@ -82,7 +82,7 @@ db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})",
     {name: obj.name, title: obj.title, code: obj.code});
 ```
 
-The result of such formatting is exactly of this one:
+The result of such formatting is exactly as of this one:
 ```js
 db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})", obj);
 ```
