@@ -483,10 +483,7 @@ Let's throw in together pg-promise streaming + [stream reading](https://github.c
 
 ```javascript
 var spex = require('spex')(Promise);
-
 var QueryStream = require('pg-query-stream');
-// For pg-promise 3.x:
-// var QueryStream = pgp.pg.stream;
 
 var qs = new QueryStream('select * from users');
 
