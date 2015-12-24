@@ -21,6 +21,8 @@ I know it can be challenging to break away from the callback pattern, but promis
 
 Unfortunately, I see a lot of examples where people convert promise results back into callbacks, effectively taking the perfect result-processing pattern and crippling it back where it came from - the callbacks nightmare.
 
+---
+
 #### Tasks versus root/direct queries
 
 As explained in the [Workflows](https://github.com/vitaly-t/pg-promise/wiki/workflows), tasks are here when you need to execute more than 1 query. They allocate the connection to execute all your queries and then release the connection.
@@ -61,6 +63,8 @@ function goodCode(someData) {
 ```
 Also, making multiple changes in one operation is typically done via a transaction (method [tx] instead of [task]).
 
+---
+
 #### [Named Parameter] formatting is not used where it should be
 
 Constant use of the following query formatting:
@@ -72,6 +76,8 @@ instead of this one:
 db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})", obj);
 ```
 If you are using just one object to format the query, why not make explicit use of its property names, rather than the nameless indexes? [Named Parameter] formatting is so much nicer in this case.
+
+---
 
 #### Redundant [Named Parameter] re-referencing
 
@@ -88,12 +94,14 @@ db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})", obj);
 ```
 i.e. named parameters are re-referenced needlessly.
 
+---
 #### Inclusion and use of the pg package ([node-postgres]) independently
 
 This library already references and uses the latest version of [node-postgres], and this is how it should be used in cases when it is needed, as explained in the [FAQ] section.
 
 Instead, I see it all over the place when [node-postgres] is referenced to from `package.json` in addition to `pg-promise`. You really should avoid this.
 
+---
 #### Skipped Initialization and Monitoring
 
 Too many developers do not get as far as going through the [Initialization Options] of the library, not to mention the use of [pg-monitor], even though those are the best parts of this library, ones that help you customize it, diagnose and log everything about your database.
