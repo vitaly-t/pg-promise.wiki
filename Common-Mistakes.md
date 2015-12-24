@@ -5,7 +5,6 @@ Based on what I saw, I have compiled a list of the most common mistakes develope
 Happy coding into 2016 everyone! :)
 
 ---
-
 * [Away from callbacks, into promises, and back into callbacks?](#away-from-callbacks-into-promises-and-back-into-callbacks)
 * [Tasks versus root/direct queries](#tasks-versus-rootdirect-queries)
 * [Named Parameter formatting is not used where it should be](#named-parameter-formatting-is-not-used-where-it-should-be)
@@ -14,7 +13,6 @@ Happy coding into 2016 everyone! :)
 * [Skipped Initialization and Monitoring](#skipped-initialization-and-monitoring)
 
 ---
-
 #### Away from callbacks, into promises, and back into callbacks?
 
 I know it can be challenging to break away from the callback pattern, but promises do make it worthwhile, turning your otherwise unreadable nested callbacks into a nice, streamlined logic that anyone can read and understand. And if you haven't invested enough time into understanding promises better, switching to pg-promise is really a good time to do that.
@@ -22,7 +20,6 @@ I know it can be challenging to break away from the callback pattern, but promis
 Unfortunately, I see a lot of examples where people convert promise results back into callbacks, effectively taking the perfect result-processing pattern and crippling it back where it came from - the callbacks nightmare.
 
 ---
-
 #### Tasks versus root/direct queries
 
 As explained in the [Workflows](https://github.com/vitaly-t/pg-promise/wiki/workflows), tasks are here when you need to execute more than 1 query. They allocate the connection to execute all your queries and then release the connection.
@@ -64,7 +61,6 @@ function goodCode(someData) {
 Also, making multiple changes in one operation is typically done via a transaction (method [tx] instead of [task]).
 
 ---
-
 #### [Named Parameter] formatting is not used where it should be
 
 Constant use of the following query formatting:
@@ -78,7 +74,6 @@ db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})", obj);
 If you are using just one object to format the query, why not make explicit use of its property names, rather than the nameless indexes? [Named Parameter] formatting is so much nicer in this case.
 
 ---
-
 #### Redundant [Named Parameter] re-referencing
 
 I don't know why I can see so much code written like this:
