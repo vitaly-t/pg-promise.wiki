@@ -61,8 +61,8 @@ function goodCode(someData) {
 
 which can be simplified into this:
 ```js
-function goodCode(someData) {
-    return db.task(t=>t.batch(someData.map(d=>t.none('insert into...', d))));
+function goodCode(data) {
+    return db.task(t=>t.batch(data.map(d=>t.none('insert into...', d))));
 }
 ```
 
