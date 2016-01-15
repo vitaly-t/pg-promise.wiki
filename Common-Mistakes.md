@@ -58,6 +58,14 @@ function goodCode(someData) {
     });
 }
 ```
+
+which can be simplified into this:
+```js
+function goodCode(someData) {
+    return db.task(t=>t.batch(someData.map(d=>t.none('insert into...', d))));
+}
+```
+
 Also, making multiple changes in one operation is typically done via a transaction (method [tx] instead of [task]).
 
 ---
