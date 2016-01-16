@@ -59,7 +59,7 @@ function goodCode(someData) {
 }
 ```
 
-which can be simplified into this:
+which can be further simplified into this:
 ```js
 function goodCode(data) {
     return db.task(t=>t.batch(data.map(d=>t.none('insert into...', d))));
