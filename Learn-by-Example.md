@@ -607,17 +607,17 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
-[query]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+query
-[none]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+none
-[one]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+one
-[many]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+many
-[oneOrNone]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+oneOrNone
-[manyOrNone]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+manyOrNone
-[any]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+any
-[result]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+result
-[stream]:https://github.com/vitaly-t/pg-promise/blob/master/API#module_pg-promise.Database+stream
-[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+batch
-[sequence]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+sequence
-[page]:[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+page
+[query]:https://github.com/vitaly-t/pg-promise/tree/master/API#Database.query
+[none]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.none
+[one]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.one
+[many]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.many
+[oneOrNone]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.oneOrNone
+[manyOrNone]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.manyOrNone
+[any]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.any
+[result]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.result
+[stream]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.stream
+[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#Task.batch
+[sequence]:https://github.com/vitaly-t/pg-promise/tree/master/API#Task.sequence
+[page]:[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#Task.page
 [Generators]:https://github.com/vitaly-t/pg-promise#generators
 [ES6 generators]:https://github.com/vitaly-t/pg-promise#generators
