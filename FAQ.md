@@ -66,6 +66,6 @@ It is quintessential to settle all the queries created within your task or trans
 [node-postgres]:https://github.com/brianc/node-postgres
 [pg-types]:https://github.com/brianc/node-pg-types
 [pg-promise]:https://github.com/vitaly-t/pg-promise
-[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Task+batch
-[task]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+task
-[tx]:https://github.com/vitaly-t/pg-promise/tree/master/API#module_pg-promise.Database+tx
+[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#Task.batch
+[task]:https://github.com/vitaly-t/pg-promise/tree/master/API#Database.task
+[tx]:https://github.com/vitaly-t/pg-promise/tree/master/API#Database.tx
