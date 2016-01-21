@@ -607,17 +607,17 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
-[query]:https://github.com/vitaly-t/pg-promise/tree/master/API#Database.query
-[none]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.none
-[one]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.one
-[many]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.many
-[oneOrNone]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.oneOrNone
-[manyOrNone]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.manyOrNone
-[any]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.any
-[result]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.result
-[stream]:https://github.com/vitaly-t/pg-promise/blob/master/API#Database.stream
-[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#Task.batch
-[sequence]:https://github.com/vitaly-t/pg-promise/tree/master/API#Task.sequence
-[page]:[batch]:https://github.com/vitaly-t/pg-promise/tree/master/API#Task.page
+[query]:http://vitaly-t.github.io/pg-promise/Database.html#.query
+[none]:http://vitaly-t.github.io/pg-promise/Database.html#.none
+[one]:http://vitaly-t.github.io/pg-promise/Database.html#.one
+[many]:http://vitaly-t.github.io/pg-promise/Database.html#.many
+[oneOrNone]:http://vitaly-t.github.io/pg-promise/Database.html#.oneOrNone
+[manyOrNone]:http://vitaly-t.github.io/pg-promise/Database.html#.manyOrNone
+[any]:http://vitaly-t.github.io/pg-promise/Database.html#.any
+[result]:http://vitaly-t.github.io/pg-promise/Database.html#.result
+[stream]:http://vitaly-t.github.io/pg-promise/Database.html#.stream
+[batch]:http://vitaly-t.github.io/pg-promise/Task.html#.batch
+[sequence]:http://vitaly-t.github.io/pg-promise/Task.html#.sequence
+[page]:[batch]:http://vitaly-t.github.io/pg-promise/Task.html#.page
 [Generators]:https://github.com/vitaly-t/pg-promise#generators
 [ES6 generators]:https://github.com/vitaly-t/pg-promise#generators
