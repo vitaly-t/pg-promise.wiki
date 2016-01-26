@@ -58,10 +58,6 @@ This library implements a very flexible query formatting, and with the help of [
 function InsertValues(template, data, format) {
     this._rawDBType = true;
     this.formatDBType = function () {
-        if (format instanceof Function) {
-            return data.map((d, i)=>'(' + pgp.as.format(template, format(d, i)) + ')')
-                .join(',');
-        }
         return data.map(d=>'(' + pgp.as.format(template, d) + ')').join(',');
     };
 }
