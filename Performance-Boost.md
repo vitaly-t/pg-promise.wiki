@@ -62,3 +62,4 @@ function Inserts(template, data) {
     };
 }
 ``` 
+With the help of such a simple custom type we can automatically generate inserts using either regular formatting variables `$1`, `$2`, etc., or Named Parameters. Below is the examples of both.
