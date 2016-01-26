@@ -55,7 +55,7 @@ This library implements a very flexible query formatting, and with the help of [
 //
 // template = formatting template string
 // data = array of either objects or arrays of values
-function InsertValues(template, data, format) {
+function InsertValues(template, data) {
     this._rawDBType = true;
     this.formatDBType = function () {
         return data.map(d=>'(' + pgp.as.format(template, d) + ')').join(',');
