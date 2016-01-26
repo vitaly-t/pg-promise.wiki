@@ -102,35 +102,49 @@ It is important to note that when executing an insert like this, you do not need
 
 The lesson taught here doesn't end up with insert queries. This optimization approach is just as valid when it comes to all types of queries that need to be executed as a single step: the fewer requests to the server you make, the faster it will perform, and in a busy system - much faster.
 
-Let's consider a simple transaction with two queries:
+Let's consider a simple transaction with three queries:
 
 ```js
 db.tx(t=> {
         return t.batch([
             t.none("INSERT INTO Users(name, age) VALUES($1, $2)", ['John', 23]),
-            t.none("DELETE FROM Log WHERE userName = $1", 'John')
+            t.none("DELETE FROM Log WHERE userName = $1", 'John'),
+            t.one("SELECT count(*) FROM Users")
         ]);
     })
     .then(data=> {
-        // OK
+        // data[2].count = number of users
     })
     .catch(error=> {
         // Error
     });
 ```
+NOTE: In most cases you would execute the last `SELECT count(*)` query chained to the batch, not inside the batch, but we did it this way here just for simplicity.
 
-A simple helper for concatenating query strings:
+A reusable helper for concatenating query strings:
 
 ```js
 // Formats and joins query strings into one;
-// queries - an object with keys as queries,
-//    and values as formatting parameters;
+//
+// queries - a mixed array, with two types of elements:
+// - a text string for a query without formatting parameters;
+// - an object with one or more properties where each property name
+//   is the query, and the property value is the formatting parameters.
+//   Note that using a single object with more than one property will
+//   execute the corresponding queries in no particular order.
 function JoinQueries(queries) {
-    var result = [];
-    for (var q in queries) {
-        result.push(pgp.as.format(q, queries[q]));
-    }
-    return result.join(';');
+    return queries.map(m=> {
+        if (typeof m === 'string') {
+            // a query string without parameters:
+            return m;
+        }
+        if (m && typeof m === 'object') {
+            // one key=query with value=parameters, or multiple ones,
+            // if the order of executing such queries is unimportant:
+            return Object.keys(m).map(k=>pgp.as.format(k, m[k])).join(';');
+        }
+        throw new TypeError('Invalid set of queries passed.');
+    }).join(';');
 }
 ```
 
@@ -138,13 +152,14 @@ Now we can re-implement our transaction like this:
 
 ```js
 db.tx(t=> {
-        return t.none(JoinQueries({
-            "INSERT INTO Users(name, age) VALUES($1, $2)": ['John', 23],
-            "DELETE FROM Log WHERE userName = $1": ['AddUser']
-        }));
+        return t.query(JoinQueries([
+            {"INSERT INTO Users(name, age) VALUES($1, $2)": ['John', 23]},
+            {"DELETE FROM Log WHERE userName = $1": 'AddUser'},
+            "SELECT count(*) FROM Users"
+        ]));
     })
     .then(data=> {
-        // OK
+        // data[2].count = number of users;
     })
     .catch(error=> {
         // Error
