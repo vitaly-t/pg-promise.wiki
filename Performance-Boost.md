@@ -17,6 +17,8 @@ And as you typically have to do this inside a transaction, everything is going t
 Here's what this usually looks like:
 
 ```js
+var users = []; // 10 to 10,000 of {name, age} objects
+
 db.tx(t=> {
         var queries = users.map(u=> {
             return t.none('INSERT INTO Users(name, age) VALUES(${name}, ${age})', u);
