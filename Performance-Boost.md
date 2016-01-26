@@ -174,7 +174,7 @@ What you may not realize yet, but when it comes to building large scalable syste
 
 As for the numbers, you might wonder, how many queries does it take for this kind of optimization to bring real efficiency. My tests show that starting from as many as just 2 queries can yield an immediate positive result. But you would need to be working on a very demanding application to consider such a tight optimization.
 
-With all said and done, it is so nice to know that when you suddenly need to improve performance of your database service, you now know the exact kind of change that will make a real impact.
+With all said and done, it is so nice to know that when you suddenly need to improve performance of your database service, you now know one kind of change that will make a real impact.
 
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
