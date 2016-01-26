@@ -17,7 +17,7 @@ And as you typically have to do this inside a transaction, everything has to go 
 Here's what this kind of transaction usually looks like:
 
 ```js
-// Suppose you have some 10,000 objects like these:
+// You can easily have some 10,000 objects like these:
 var users = [{name: 'John', age:23}, {name: 'Mike', age: 30}, {name: 'David', age: 18}];
 
 db.tx(t=> {
