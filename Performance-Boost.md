@@ -100,7 +100,7 @@ It is important to note that when executing an insert like this, you do not need
 
 ## Other Queries
 
-The lesson taught here doesn't end up with insert queries. This optimization approach is just as valid when it comes to all types of queries that need to be executed as a single step: the less requests to the server you make, the faster it will perform, and in a large system - noticeably faster.
+The lesson taught here doesn't end up with insert queries. This optimization approach is just as valid when it comes to all types of queries that need to be executed as a single step: the fewer requests to the server you make, the faster it will perform, and in a large system - noticeably faster.
 
 Let's consider a simple transaction with two queries:
 
