@@ -19,7 +19,8 @@ And as you typically have to do this inside a transaction, everything has to go 
 Here's what this kind of transaction usually looks like:
 
 ```js
-var users = []; // 10 to 10,000 of {name, age} objects
+// Suppose you have some 10,000 objects like these:
+var users = [{name: 'John', age:23}, {name: 'Mike', age: 30}, {name: 'David', age: 18}];
 
 db.tx(t=> {
         var queries = users.map(u=> {
