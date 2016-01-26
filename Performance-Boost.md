@@ -98,7 +98,7 @@ db.none('INSERT INTO Users(name, age) VALUES $1', values)
     });
 ```
 
-It is important to note that when executing an insert like this, you do not need a transaction: if one set of insert values fails, no records will be inserted.
+It is important to note that when executing an insert like this, you do not need a transaction, because if one set of insert values fails, no records will be inserted.
 
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
