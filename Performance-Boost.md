@@ -97,7 +97,18 @@ db.tx(t=> {
     });
 ```
 
-Strictly speaking, you don't have to use a transaction here, and can execute the query alone.
+Strictly speaking, you don't have to use a transaction here, and can execute the query alone:
+
+```js
+var values = new InsertValues('$1, $2', users);
+db.none('INSERT INTO Users(name, age) VALUES $1', values)
+    .then(data=> {
+        // OK
+    })
+    .catch(error=> {
+        // Error
+    });
+```
 
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
