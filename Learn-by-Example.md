@@ -40,9 +40,9 @@ You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/
 Recommended reads:
 
 * [Performance Boost](https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost) - improving performance of your queries.
+* [Common Mistakes](https://github.com/vitaly-t/pg-promise/wiki/Common-Mistakes) - bad coding to avoid.
 * [Workflows](/vitaly-t/pg-promise/wiki/workflows) - modulating and executing queries.
 * [FAQ](/vitaly-t/pg-promise/wiki/FAQ) - Frequently Asked Questions.
-* [Common Mistakes](https://github.com/vitaly-t/pg-promise/wiki/Common-Mistakes) - bad coding to avoid.
 * [WiKi](https://github.com/vitaly-t/pg-promise/wiki) - all Wiki resources.
 
 #### Simple SELECT
