@@ -6,7 +6,7 @@ If so, this article is definitely for you. Forget anything you know about speed 
 
 In at least 99% of all cases you will find the following to be true:
 
-* Your query formatting is mighty fast
+* Your query formatting is feather-like, mighty fast
 * Your database server is very capable
 * Your Node.js IO sucks big time
 
