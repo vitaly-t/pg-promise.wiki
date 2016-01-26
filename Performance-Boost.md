@@ -20,15 +20,15 @@ Here's what this usually looks like:
 var users = []; // 10 to 10,000 of {name, age} objects  
 
 db.tx(t=> {
-        var queries = users.map(u=> {
-            return pgp.as.format('INSERT INTO Users(name, age) VALUES(${name}, ${age})', u);
-        });
-        return t.batch(queries);
-    })
-    .then(data=> {
-        // OK
-    })
-    .catch(error=> {
-        // Error
-    });
+      var queries = users.map(u=> {
+          return pgp.as.format('INSERT INTO Users(name, age) VALUES(${name}, ${age})', u);
+      });
+      return t.batch(queries);
+  })
+  .then(data=> {
+      // OK
+  })
+  .catch(error=> {
+      // Error
+  });
 ```
