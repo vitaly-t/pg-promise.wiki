@@ -67,7 +67,7 @@ function InsertValues(template, data) {
 ``` 
 With the help of this custom type we can automatically generate inserts using either [Named Parameters] or regular formatting variables `$1`, `$2`, etc. See the examples below.
 
-##### using a template with [Named Parameters]
+##### Using a template with [Named Parameters]
 ```js
 var users = [{name: 'John', age:23}, {name: 'Mike', age: 30}, {name: 'David', age: 18}];
 
@@ -83,7 +83,7 @@ db.tx(t=> {
     });
 ```
 
-##### using a template with regular variables
+##### Using a template with regular variables
 
 ```js
 var users = [['John', 23], ['Mike', 30], ['David', 18]];
