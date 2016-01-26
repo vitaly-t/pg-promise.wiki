@@ -50,6 +50,9 @@ How many records you can concatenate like this - depends on the size of the reco
 This library implements a very flexible query formatting, and with the help of [Custom Type Formatting](https://github.com/vitaly-t/pg-promise#custom-type-formatting) we can easily automate this process of concatenating inserts.
 
 ```js
+// concatenates an array of objects or values, according to the template;
+// template - formatting template string
+// data - array of objects or values
 function Inserts(template, data) {
     this._rawDBType = true;
     this.formatDBType = function () {
