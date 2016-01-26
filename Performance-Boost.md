@@ -121,7 +121,7 @@ db.tx(t=> {
 ```
 Note that normally you would execute the last `SELECT count(*)` query chained to the batch, not inside the batch, but we did it this way here just for simplicity.
 
-A reusable helper for concatenating query strings:
+Below is a reusable helper for concatenating query strings:
 
 ```js
 // Formats and joins query strings into one;
