@@ -69,12 +69,11 @@ With the help of this custom type we can automatically generate inserts using ei
 
 ##### Using a template with [Named Parameters]
 ```js
-var users = [{name: 'John', age:23}, {name: 'Mike', age: 30}, {name: 'David', age: 18}];
+var users = [{name: 'John', age: 23}, {name: 'Mike', age: 30}, {name: 'David', age: 18}];
 
-db.tx(t=> {
-        var values = new InsertValues('${name}, ${age}', users);
-        return t.none('INSERT INTO Users(name, age) VALUES $1', values);
-    })
+var values = new InsertValues('${name}, ${age}', users);
+
+db.none('INSERT INTO Users(name, age) VALUES $1', values)
     .then(data=> {
         // OK
     })
@@ -88,10 +87,9 @@ db.tx(t=> {
 ```js
 var users = [['John', 23], ['Mike', 30], ['David', 18]];
 
-db.tx(t=> {
-        var values = new InsertValues('$1, $2', users);
-        return t.none('INSERT INTO Users(name, age) VALUES $1', values);
-    })
+var values = new InsertValues('$1, $2', users);
+
+db.none('INSERT INTO Users(name, age) VALUES $1', values)
     .then(data=> {
         // OK
     })
