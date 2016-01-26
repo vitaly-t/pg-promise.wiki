@@ -166,7 +166,7 @@ db.tx(t=> {
     });
 ```
 
-Note that now we cannot throw away the transaction logic as before, because even though we execute just one command, it contains two independent queries.
+Note that now we cannot throw away the transaction logic as before, because even though we execute just one command, it contains three independent queries.
 
 ## Conclusion
 
