@@ -8,9 +8,9 @@ At least in 99% of all cases you will find the following to be true:
 
 * Your query formatting is feather-like, mighty fast
 * Your database server is reasonably capable
-* Delivering inserts into the database server sucks
+* Delivering queries into the database server sucks
 
-Run an insert batch, anywhere from 10 inserts to 100,000 inserts, and you will find that more than 90% of time your app spends trying to pump all those queries into the server through Node.js IO.
+For example, run an insert batch, anywhere from 10 inserts to 100,000 inserts, and you will find that more than 90% of time your app spends trying to pump all those queries into the server through Node.js IO.
 
 And as you typically have to do this inside a transaction, everything has to go through a single IO channel, and this is where you end up losing most of time. That, plus the fact that your database is trying to handle each insert separately.
 
