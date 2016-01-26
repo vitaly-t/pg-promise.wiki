@@ -119,7 +119,7 @@ db.tx(t=> {
         // Error
     });
 ```
-NOTE: In most cases you would execute the last `SELECT count(*)` query chained to the batch, not inside the batch, but we did it this way here just for simplicity.
+Note that normally you would execute the last `SELECT count(*)` query chained to the batch, not inside the batch, but we did it this way here just for simplicity.
 
 A reusable helper for concatenating query strings:
 
