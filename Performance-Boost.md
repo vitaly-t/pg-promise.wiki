@@ -50,7 +50,7 @@ INSERT INTO Users(name, age) VALUES ('John', 23), ('Mike', 30), ('David', 18)
 ```
 How many records you can concatenate like this - depends on the size of the records, but I would never go over 10,000 records with this approach. So if you have to insert many more records, you would want to split them into such concatenated batches and then execute them one by one.
 
-This library has a very flexible query formatting, and with the help of [Custom Type Formatting] we can easily automate this process of concatenating inserts:
+This library has a very flexible query formatting, and with the help of [Custom Type Formatting] we can easily automate the process of concatenating inserts:
 
 ```js
 // Concatenates an array of objects or arrays of values,
