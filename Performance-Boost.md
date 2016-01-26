@@ -140,7 +140,7 @@ Now we can re-implement our transaction like this:
 db.tx(t=> {
         return t.none(JoinQueries({
             "INSERT INTO Users(name, age) VALUES($1, $2)": ['John', 23],
-            "DELETE FROM Log WHERE userName = $1": 'AddUser'
+            "DELETE FROM Log WHERE userName = $1": ['AddUser']
         }));
     })
     .then(data=> {
