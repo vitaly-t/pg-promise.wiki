@@ -64,6 +64,7 @@ function InsertValues(template, data) {
 ``` 
 With the help of such a simple custom type we can automatically generate inserts using either regular formatting variables `$1`, `$2`, etc., or [Named Parameters]. Below is the examples of both.
 
+#### using a template with [Named Parameters]
 ```js
 var users = []; // 10 to 10,000 of {name, age} objects
 
@@ -78,6 +79,10 @@ db.tx(t=> {
         // Error
     });
 ```
+
+#### using a template with regular variables
+
+
 
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
