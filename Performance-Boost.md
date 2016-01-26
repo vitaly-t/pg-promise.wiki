@@ -45,5 +45,7 @@ We need to minimize the number of interactions between your app and the database
 ```sql
 INSERT INTO Users(name, age) VALUES ('John', 23), ('Mike', 30), ('David', 18)
 ```
+How many records you can concatenate like this - depends on the size of the records, but I would never go over 10,000 records with this approach. So if you have to insert many more records, you would want to split them into such concatenated batches and then execute them one by one.
+
 
  
