@@ -149,8 +149,9 @@ db.tx(t=> {
     .catch(error=> {
         // Error
     });
-
 ```
+
+Note that now we cannot throw away the transaction logic as before, because even though we execute just one command, it contains two independent queries.
 
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
