@@ -8,7 +8,7 @@ In at least 99% of all cases you will find the following to be true:
 
 * Your query formatting is mighty fast
 * Your database server is very capable
-* Your Node.JS IO sucks
+* Your Node.js IO sucks big time
 
 Run an insert batch, anywhere from 10 inserts to 100,000 inserts, and you will find that more than 90% of time your app spends trying to pump those queries into the server.
 
