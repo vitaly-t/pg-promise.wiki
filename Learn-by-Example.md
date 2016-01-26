@@ -37,7 +37,13 @@ Query method names of the library denote the expected result from the query: [qu
 
 You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/master/examples) for a quick copy'n paste of the code snippets provided here.
 
-See also: [Usage](https://github.com/vitaly-t/pg-promise#usage), [Workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows), [FAQ](https://github.com/vitaly-t/pg-promise/wiki/FAQ), [Common Mistakes](https://github.com/vitaly-t/pg-promise/wiki/Common-Mistakes).
+Recommended reads:
+
+* [Performance Boost](https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost) - improving performance of your queries.
+* [Workflows](/vitaly-t/pg-promise/wiki/workflows) - modulating and executing queries.
+* [FAQ](/vitaly-t/pg-promise/wiki/FAQ) - Frequently Asked Questions.
+* [Common Mistakes](https://github.com/vitaly-t/pg-promise/wiki/Common-Mistakes) - bad coding to avoid.
+* [WiKi](https://github.com/vitaly-t/pg-promise/wiki) - all Wiki resources.
 
 #### Simple SELECT
 ```javascript
