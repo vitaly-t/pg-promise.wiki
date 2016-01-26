@@ -1,6 +1,7 @@
 [Learn by Example](/vitaly-t/pg-promise/wiki/Learn-by-Example) - quick-start tutorial, based on examples.
 
 [Performance Boost](https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost) - improving performance of your insert queries
+
 [Workflows](/vitaly-t/pg-promise/wiki/workflows) - modulating and executing queries.
 
 [FAQ](/vitaly-t/pg-promise/wiki/FAQ) - Frequently Asked Questions.
