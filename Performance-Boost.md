@@ -124,7 +124,7 @@ A simple helper for concatenating query strings:
 ```js
 // Formats and joins query strings into one;
 // queries - an object with keys as queries,
-//      and values as formatting parameters.
+//    and values as formatting parameters;
 function JoinQueries(queries) {
     var result = [];
     for (var q in queries) {
