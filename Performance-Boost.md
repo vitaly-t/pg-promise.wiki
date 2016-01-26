@@ -102,6 +102,55 @@ It is important to note that when executing an insert like this, you do not need
 
 The lesson taught here doesn't end up with insert queries. This optimization approach is just as valid when it comes to all types of queries that need to be executed as a single step: the less requests to the server you make, the faster it will perform, and in a large system - noticeably faster.
 
+Let's consider a simple transaction with two queries:
+
+```js
+db.tx(t=> {
+        return t.batch([
+            t.none("INSERT INTO Users(name, age) VALUES($1, $2)", ['John', 23]),
+            t.none("DELETE FROM Log WHERE userName = $1", 'John')
+        ]);
+    })
+    .then(data=> {
+        // OK
+    })
+    .catch(error=> {
+        // Error
+    });
+```
+
+Now let's create a very simple helper for concatenating query strings:
+
+```js
+// Formats and joins query strings into one;
+// queries - an object with keys as queries,
+//      and values as formatting parameters.
+function JoinQueries(queries) {
+    var result = [];
+    for (var q in queries) {
+        result.push(pgp.as.format(q, queries[q]));
+    }
+    return result.join(';');
+}
+```
+
+Now we can re-implement our transaction like this:
+
+```js
+db.tx(t=> {
+        return t.none(JoinQueries({
+            "INSERT INTO Users(name, age) VALUES($1, $2)": ['John', 23],
+            "DELETE FROM Log WHERE userName = $1": 'AddUser'
+        }));
+    })
+    .then(data=> {
+        // OK
+    })
+    .catch(error=> {
+        // Error
+    });
+
+```
 
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
