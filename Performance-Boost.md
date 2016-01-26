@@ -9,14 +9,14 @@ If so, this article is definitely for you. I used the word boost in the title, b
 In at least 99% of all cases you will find the following to be true:
 
 * Your query formatting is feather-like, mighty fast
-* Your database server is very capable
-* Delivering inserts into the database server through Node.js IO sucks
+* Your database server is reasonably capable
+* Delivering inserts into the database server sucks
 
-Run an insert batch, anywhere from 10 inserts to 100,000 inserts, and you will find that more than 90% of time your app spends trying to pump all those queries into the server.
+Run an insert batch, anywhere from 10 inserts to 100,000 inserts, and you will find that more than 90% of time your app spends trying to pump all those queries into the server through Node.js IO.
 
 And as you typically have to do this inside a transaction, everything is going through a single IO channel, and this is where you end up paying a stupendous premium. That, plus the fact that your database is trying to handle each insert separately.
 
-Here's what this usually looks like:
+Here's what this kind of transaction usually looks like:
 
 ```js
 var users = []; // 10 to 10,000 of {name, age} objects
