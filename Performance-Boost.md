@@ -1,6 +1,6 @@
-Does your app have to frequently insert more than one record of the same type?
+Does your app have to frequently insert more than one record of the same type? Or do you execute frequent sequences of independent queries?
 
-If so, this article is definitely for you. I used the word boost in the title, because the approach suggested here can improve your app interaction with the database by more than 10 times.
+If so, this article is definitely for you. I used the word boost in the title, because the approach suggested here can improve your app's interaction with the database by more than 10 times, depending on the situation.
 
 ## The Problem
 
