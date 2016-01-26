@@ -152,7 +152,7 @@ Now we can re-implement our transaction like this:
 
 ```js
 db.tx(t=> {
-        return t.query(JoinQueries([
+        return t.any(JoinQueries([
             {"INSERT INTO Users(name, age) VALUES($1, $2)": ['John', 23]},
             {"DELETE FROM Log WHERE userName = $1": 'AddUser'},
             "SELECT count(*) FROM Users"
