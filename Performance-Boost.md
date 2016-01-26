@@ -48,4 +48,12 @@ INSERT INTO Users(name, age) VALUES ('John', 23), ('Mike', 30), ('David', 18)
 How many records you can concatenate like this - depends on the size of the records, but I would never go over 10,000 records with this approach. So if you have to insert many more records, you would want to split them into such concatenated batches and then execute them one by one.
 
 This library implements a very flexible query formatting, and with the help of [Custom Type Formatting](https://github.com/vitaly-t/pg-promise#custom-type-formatting) we can easily automate this process of concatenating inserts.
- 
+
+```js
+function Inserts(template, data) {
+    this._rawDBType = true;
+    this.formatDBType = function () {
+        return data.map(d=>'(' + pgp.as.format(template, d) + ')').join(',');
+    };
+}
+``` 
