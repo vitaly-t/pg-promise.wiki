@@ -55,7 +55,7 @@ This library implements a very flexible query formatting, and with the help of [
 //
 // template - formatting template string
 // data - array of objects or values
-function Inserts(template, data) {
+function InsertValues(template, data) {
     this._rawDBType = true;
     this.formatDBType = function () {
         return data.map(d=>'(' + pgp.as.format(template, d) + ')').join(',');
@@ -64,6 +64,20 @@ function Inserts(template, data) {
 ``` 
 With the help of such a simple custom type we can automatically generate inserts using either regular formatting variables `$1`, `$2`, etc., or [Named Parameters]. Below is the examples of both.
 
+```js
+var users = []; // 10 to 10,000 of {name, age} objects
+
+db.tx(t=> {
+        var values = new InsertValues('${name}, ${age}', users);
+        return t.none('INSERT INTO Users(name, age) VALUES $1', values);
+    })
+    .then(data=> {
+        // OK
+    })
+    .catch(error=> {
+        // Error
+    });
+```
 
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
