@@ -50,23 +50,26 @@ How many records you can concatenate like this - depends on the size of the reco
 This library implements a very flexible query formatting, and with the help of [Custom Type Formatting] we can easily automate this process of concatenating inserts.
 
 ```js
-// Concatenates an array of objects or values, according
-// to the template, to be used with insert queries.
+// Concatenates an array of objects or arrays of values,
+// according to the template, to use with insert queries.
 //
-// template - formatting template string
-// data - array of objects or values
-function InsertValues(template, data) {
+// template = formatting template string
+// data = array of either objects or arrays values
+function InsertValues(template, data, format) {
     this._rawDBType = true;
     this.formatDBType = function () {
+        if (format instanceof Function) {
+            return data.map((d, i)=>'(' + pgp.as.format(template, format(d, i)) + ')').join(',');
+        }
         return data.map(d=>'(' + pgp.as.format(template, d) + ')').join(',');
     };
 }
 ``` 
-With the help of such a simple custom type we can automatically generate inserts using either regular formatting variables `$1`, `$2`, etc., or [Named Parameters]. Below is the examples of both.
+With the help of this custom type we can automatically generate inserts using either [Named Parameters] or regular formatting variables `$1`, `$2`, etc. See the examples below.
 
 ##### using a template with [Named Parameters]
 ```js
-var users = []; // 10 to 10,000 of {name, age} objects
+var users = [{name: 'John', age:30}, {name: 'Mike', age: 25}];
 
 db.tx(t=> {
         var values = new InsertValues('${name}, ${age}', users);
