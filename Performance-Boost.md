@@ -1,6 +1,7 @@
+** This article is being written right now **
 Does your app have to frequently insert many records of the same type?
 
-If so, this article is definitely for you. Forget anything you know about speed optimization, this is one and only approach to boost your inserts to 10-100 times the performance.
+If so, this article is definitely for you. I used the word boost in the title, because the approach suggested can improve the increase performance of your queries by more than 10 times.
 
 ## The Problem
 
