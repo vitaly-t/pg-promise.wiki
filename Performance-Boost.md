@@ -143,7 +143,7 @@ function JoinQueries(queries) {
             // if the order of executing such queries is unimportant:
             return Object.keys(m).map(k=>pgp.as.format(k, m[k])).join(';');
         }
-        throw new TypeError('Invalid set of joint queries passed.');
+        throw new TypeError('Invalid set of joined queries passed.');
     }).join(';');
 }
 ```
