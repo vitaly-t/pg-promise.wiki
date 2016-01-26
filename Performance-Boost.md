@@ -1,4 +1,4 @@
-Does your app have to frequently insert many records of the same type?
+Does your app have to frequently insert more than one record of the same type?
 
 If so, this article is definitely for you. I used the word boost in the title, because the approach suggested here can improve your app interaction with the database by more than 10 times.
 
