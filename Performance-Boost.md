@@ -119,7 +119,7 @@ db.tx(t=> {
     });
 ```
 
-Let's create a very simple helper for concatenating query strings:
+A simple helper for concatenating query strings:
 
 ```js
 // Formats and joins query strings into one;
