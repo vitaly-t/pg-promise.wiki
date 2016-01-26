@@ -47,7 +47,7 @@ INSERT INTO Users(name, age) VALUES ('John', 23), ('Mike', 30), ('David', 18)
 ```
 How many records you can concatenate like this - depends on the size of the records, but I would never go over 10,000 records with this approach. So if you have to insert many more records, you would want to split them into such concatenated batches and then execute them one by one.
 
-This library implements a very flexible query formatting, and with the help of [Custom Type Formatting](https://github.com/vitaly-t/pg-promise#custom-type-formatting) we can easily automate this process of concatenating inserts.
+This library implements a very flexible query formatting, and with the help of [Custom Type Formatting] we can easily automate this process of concatenating inserts.
 
 ```js
 // Concatenates an array of objects or values, according
@@ -62,4 +62,8 @@ function Inserts(template, data) {
     };
 }
 ``` 
-With the help of such a simple custom type we can automatically generate inserts using either regular formatting variables `$1`, `$2`, etc., or Named Parameters. Below is the examples of both.
+With the help of such a simple custom type we can automatically generate inserts using either regular formatting variables `$1`, `$2`, etc., or [Named Parameters]. Below is the examples of both.
+
+
+[Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
+[Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
