@@ -1,4 +1,4 @@
-**This article is being written right now**
+**NOTE: This article is being written right now**
 
 Does your app have to frequently insert many records of the same type?
 
