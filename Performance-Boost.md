@@ -97,6 +97,7 @@ db.tx(t=> {
     });
 ```
 
+Strictly speaking, you don't have to use a transaction here, and can execute just the query alone.
 
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
