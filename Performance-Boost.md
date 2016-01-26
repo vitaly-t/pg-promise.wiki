@@ -2,7 +2,7 @@
 
 Does your app have to frequently insert many records of the same type?
 
-If so, this article is definitely for you. I used the word boost in the title, because the approach suggested can improve the increase performance of your queries by more than 10 times.
+If so, this article is definitely for you. I used the word boost in the title, because the approach suggested here can improve your app interaction with the database by more than 10 times.
 
 ## The Problem
 
