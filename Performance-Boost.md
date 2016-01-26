@@ -35,4 +35,9 @@ db.tx(t=> {
 Depending on how large your records are, and performance of your system, you are likely to expect for 10,000 records to be inserted in 1-3 seconds. But those figures are beside the point here. The important thing is that more than 90% of time this thing is simply trying to push the inserts through the Node.js IO and into your database server.
 
 Most importantly, you don't have to insert 10,000 records to see the problem here. Inserting, 10-100 records frequently will create 10 or more times the load than it should. And if you are building a scalable system, this is a point of concern.
+
+## The Solution
+
+>It's simple, we kill the Batman... :) :) :)
+
  
