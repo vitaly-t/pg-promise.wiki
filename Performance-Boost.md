@@ -75,10 +75,10 @@ var values = new InsertValues('${name}, ${age}', users);
 
 db.none('INSERT INTO Users(name, age) VALUES $1', values)
     .then(data=> {
-        // OK
+        // OK, all records have been inserted
     })
     .catch(error=> {
-        // Error
+        // Error, no records inserted
     });
 ```
 
@@ -91,25 +91,14 @@ var values = new InsertValues('$1, $2', users);
 
 db.none('INSERT INTO Users(name, age) VALUES $1', values)
     .then(data=> {
-        // OK
+        // OK, all records have been inserted
     })
     .catch(error=> {
-        // Error
+        // Error, no records inserted
     });
 ```
 
-Strictly speaking, you don't have to use a transaction here, and can execute the query alone:
-
-```js
-var values = new InsertValues('$1, $2', users);
-db.none('INSERT INTO Users(name, age) VALUES $1', values)
-    .then(data=> {
-        // OK
-    })
-    .catch(error=> {
-        // Error
-    });
-```
+It is important to note that when inserting all records like this, you do not even need to use a transaction, because it is treated as a single query: if one set of insert values fails, no records will be inserted.
 
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
