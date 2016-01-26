@@ -4,7 +4,7 @@ If so, this article is definitely for you. I used the word boost in the title, b
 
 ## The Problem
 
-In at least 99% of all cases you will find the following to be true:
+At least in 99% of all cases you will find the following to be true:
 
 * Your query formatting is feather-like, mighty fast
 * Your database server is reasonably capable
