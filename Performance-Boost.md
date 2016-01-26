@@ -8,11 +8,11 @@ In at least 99% of all cases you will find the following to be true:
 
 * Your query formatting is feather-like, mighty fast
 * Your database server is very capable
-* Your Node.js IO sucks big time
+* Delivering inserts into the database server through Node.js IO sucks
 
 Run an insert batch, anywhere from 10 inserts to 100,000 inserts, and you will find that more than 90% of time your app spends trying to pump all those queries into the server.
 
-And as you typically have to do this inside a transaction, everything is going through a single IO channel, and this is where you end up paying a stupendous premium.
+And as you typically have to do this inside a transaction, everything is going through a single IO channel, and this is where you end up paying a stupendous premium. That, plus the fact that your database is trying to handle each insert separately.
 
 Here's what this usually looks like:
 
@@ -32,3 +32,5 @@ db.tx(t=> {
         // Error
     });
 ```
+Depending on how large your records are, and performance of your system, you are likely to expect for 10,000 records to be inserted in 1-3 seconds. But those figures are beside the point here. The important thing is that more than 90% of time this thing is simply trying to push the inserts through the Node.js IO and into your database server.
+
