@@ -54,7 +54,7 @@ This library implements a very flexible query formatting, and with the help of [
 // according to the template, to use with insert queries.
 //
 // template = formatting template string
-// data = array of either objects or arrays values
+// data = array of either objects or arrays of values
 function InsertValues(template, data, format) {
     this._rawDBType = true;
     this.formatDBType = function () {
