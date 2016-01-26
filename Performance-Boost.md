@@ -153,5 +153,9 @@ db.tx(t=> {
 
 Note that now we cannot throw away the transaction logic as before, because even though we execute just one command, it contains two independent queries.
 
+## Conclusion
+
+What you may not realize yet, but when it comes to building large scalable systems, and you start with some ORM-s out there, not only they perform much worse than a query-based framework such as this, but you will shoot yourself in the foot, because an optimization as highly effective as this one will simply be not available to you.
+
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
