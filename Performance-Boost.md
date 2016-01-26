@@ -40,4 +40,10 @@ Most importantly, you don't have to insert 10,000 records to see the problem her
 
 >It's simple, we kill the Batman... :) :) :)
 
+We need to minimize the number of interactions between your app and the database server, by concatenating insert values like this:
+
+```sql
+INSERT INTO Users(name, age) VALUES ('John', 23), ('Mike', 30), ('David', 18)
+```
+
  
