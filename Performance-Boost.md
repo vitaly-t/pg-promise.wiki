@@ -39,8 +39,6 @@ Most importantly, you don't have to insert 10,000 records to see the problem her
 
 ## The Solution
 
->It's simple, we kill the Batman... :)
-
 What we really need is to minimize the number of interactions between your app and the database server, by concatenating insert values:
 
 ```sql
