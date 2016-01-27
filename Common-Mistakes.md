@@ -24,7 +24,7 @@ Unfortunately, I see a lot of examples where people convert promise results back
 
 As explained in the [Workflows](https://github.com/vitaly-t/pg-promise/wiki/workflows), tasks are here when you need to execute more than 1 query. They allocate the connection to execute all your queries and then release the connection.
 
-How this message gets lost I don't know, but what I'm seeing a lot instead:
+Somehow this message gets lost, and what I'm seeing a lot instead:
 
 * use of multiple queries (dependent or not) without using tasks;
 * use of tasks with just one query in them.
