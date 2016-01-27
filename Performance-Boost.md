@@ -51,8 +51,8 @@ How many records you can concatenate like this - depends on the size of the reco
 This library has a very flexible query formatting, and with the help of [Custom Type Formatting] we can easily automate the process of concatenating inserts:
 
 ```js
-// Concatenates an array of objects or arrays of values,
-// according to the template, to use with insert queries.
+// Concatenates an array of objects or arrays of values, according to the template,
+// to use with insert queries. Can be used either as a class type or as a function.
 //
 // template = formatting template string
 // data = array of either objects or arrays of values
