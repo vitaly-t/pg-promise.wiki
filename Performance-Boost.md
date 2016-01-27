@@ -54,9 +54,9 @@ This library has a very flexible query formatting, and with the help of [Custom 
 //
 // template = formatting template string
 // data = array of either objects or arrays of values
-function InsertValues(template, data) {
-    if (!(this instanceof InsertValues)) {
-        return new InsertValues(template, data);
+function Inserts(template, data) {
+    if (!(this instanceof Inserts)) {
+        return new Inserts(template, data);
     }
     this._rawDBType = true;
     this.formatDBType = function () {
@@ -71,7 +71,7 @@ With the help of this custom type we can automatically generate inserts using ei
 ```js
 var users = [{name: 'John', age: 23}, {name: 'Mike', age: 30}, {name: 'David', age: 18}];
 
-var values = new InsertValues('${name}, ${age}', users); // using InsertValues as a type;
+var values = new Inserts('${name}, ${age}', users); // using Inserts as a type;
 
 db.none('INSERT INTO Users(name, age) VALUES $1', values)
     .then(data=> {
@@ -87,9 +87,9 @@ db.none('INSERT INTO Users(name, age) VALUES $1', values)
 ```js
 var users = [['John', 23], ['Mike', 30], ['David', 18]];
 
-// We can use InsertValues as an inline function also:
+// We can use Inserts as an inline function also:
 
-db.none('INSERT INTO Users(name, age) VALUES $1', InsertValues('$1, $2', users))
+db.none('INSERT INTO Users(name, age) VALUES $1', Inserts('$1, $2', users))
     .then(data=> {
         // OK, all records have been inserted
     })
