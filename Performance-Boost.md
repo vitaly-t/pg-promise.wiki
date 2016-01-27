@@ -132,7 +132,7 @@ Below is a reusable helper for concatenating query strings:
 //   is the query, and the property value is the formatting parameters.
 //   Note that using a single object with more than one property will
 //   execute the corresponding queries in no particular order.
-function JoinQueries(queries) {
+function joinQueries(queries) {
     return queries.map(m=> {
         if (typeof m === 'string') {
             // a query string without parameters:
@@ -152,7 +152,7 @@ Now we can re-implement our transaction like this:
 
 ```js
 db.tx(t=> {
-        return t.any(JoinQueries([
+        return t.any(joinQueries([
             {"INSERT INTO Users(name, age) VALUES($1, $2)": ['John', 23]},
             {"DELETE FROM Log WHERE userName = $1": 'AddUser'},
             "SELECT count(*) FROM Users"
