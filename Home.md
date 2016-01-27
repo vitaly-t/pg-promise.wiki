@@ -2,7 +2,7 @@
 
 [Performance Boost](https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost) - query performance optimization.
 
-[Protocol API](http://vitaly-t.github.io/pg-promise) - API documentation of the library
+[Protocol API](http://vitaly-t.github.io/pg-promise) - API documentation of the library.
 
 [Workflows](/vitaly-t/pg-promise/wiki/workflows) - modulating and executing queries.
 
