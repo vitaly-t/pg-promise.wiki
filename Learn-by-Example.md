@@ -13,6 +13,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Named Parameters](#named-parameters)
   - [Parameters-Functions](#parameters-functions)
   - [Raw Text](#raw-text)
+  - [SQL Names](#sql-names)
   - [Passing Arrays](#passing-arrays)
 * [Tasks](#tasks)
 * [Transactions](#transactions)
@@ -221,6 +222,21 @@ Unlike a regular variable, the value for a raw-text variable:
 * isn't wrapped in single quotes;
 * cannot be `null`;
 * cannot be `undefined` inside array of parameters or as an object property.
+
+#### SQL Names
+
+[SQL Names] and identifiers can be formatted via the tilde extension for variables: `$1~`, `$2~`, or `${propName~}`.
+
+```js
+db.query('INSERT INTO $1~($2~) VALUES(...)', ['Table Name', 'Column Name']);
+// => INSERT INTO "Table Name"("Column Name") VALUES(...)
+
+db.query('SELECT ${column~} FROM ${table~}', {
+    column: 'Column Name',
+    table: 'Table Name'
+});
+// => SELECT "Column Name" FROM "Table Name"
+```
 
 #### Passing Arrays
 
@@ -613,6 +629,7 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
+[SQL Names]:https://github.com/vitaly-t/pg-promise#sql-names
 [query]:http://vitaly-t.github.io/pg-promise/Database.html#.query
 [none]:http://vitaly-t.github.io/pg-promise/Database.html#.none
 [one]:http://vitaly-t.github.io/pg-promise/Database.html#.one
