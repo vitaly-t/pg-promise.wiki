@@ -104,20 +104,11 @@ It is important to note that when executing an insert like this, you do not need
 
 Below are some performance results that I got on my local PC. All numbers are given in milliseconds.
 
-<table>
-<tr>
-   <th>Number of inserts</th><th>Regular Task</th><th>Regular TX</th><th>Optimized</th><th>Difference</th>
-</tr>
-<tr>
-   <td>10,000</td><td>1600</td><td>850</td><td>50 &lt;</td><td>32x - 17x</t>
-</tr>
-<tr>
-   <td>1,000</td><td>185</td><td>115</td><td>15 &lt;</td><td>12x - 8x</td>
-</tr>
-<tr>
-   <td>100</td><td>30</td><td>20</td><td>3 &lt;</td><td>10x - 7x</td>
-</tr>
-</table>
+|Number of inserts|Regular Task|Regular TX|Optimized|Difference|
+|:---------------:|:---------:|:--------:|:-------:|:--------:|
+|10,000|1600|850|50 &lt;|32x - 17x|
+|1,000|185|115|15 &lt;|12x - 8x|
+|100|30|20|3 &lt;|10x - 7x|
 
 NOTE: When using the optimized approach (via a single insert), the result didn't change whether it was executed inside a task or transaction.
 
