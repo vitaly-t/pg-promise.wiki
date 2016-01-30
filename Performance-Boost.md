@@ -100,6 +100,27 @@ db.none('INSERT INTO Users(name, age) VALUES $1', Inserts('$1, $2', users))
 
 It is important to note that when executing an insert like this, you do not need a transaction, because if one set of insert values fails, no records will be inserted.
 
+Below are some performance results that I got on my local PC. All numbers are given in milliseconds.
+
+<table>
+<tr>
+   <th>Number of inserts</th><th>Regular Task</th><th>Regular TX</th><th>Optimized</th><th>Difference</th>
+</tr>
+<tr>
+   <td>10,000</td><td>1600</td><td>850</td><td>50 &lt;</td><td>32x - 17x</t>
+</tr>
+<tr>
+   <td>1,000</td><td>185</td><td>115</td><td>15 &lt;</td><td>12x - 8x</td>
+</tr>
+<tr>
+   <td>100</td><td>30</td><td>20</td><td>3 &lt;</td><td>10x - 7x</td>
+</tr>
+</table>
+
+NOTE: When using the optimized approach (via a single insert), the result didn't change whether it was executed inside a task or transaction.
+
+Even with as few as 10 inserts you would be able to get a significant performance difference that matters a lot in a large system. I didn't provide the numbers for 10 inserts here because they are much more difficult to measure accurately.
+
 ## Other Queries
 
 The lesson taught here doesn't end with insert queries. This optimization approach is just as valid when it comes to all types of queries that need to be executed as a single step: the fewer requests to the server you make, the faster it will perform, and in a busy system - much faster.
