@@ -100,7 +100,7 @@ db.none('INSERT INTO Users(name, age) VALUES $1', Inserts('$1, $2', users))
 
 It is important to note that when executing an insert like this, you do not need a transaction, because if one set of insert values fails, no records will be inserted.
 
-##### results
+##### Results
 
 Below are some performance results that I got on my local PC. All numbers are given in milliseconds.
 
