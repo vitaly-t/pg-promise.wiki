@@ -225,7 +225,7 @@ Unlike a regular variable, the value for a raw-text variable:
 
 #### SQL Names
 
-[SQL Names] and identifiers can be formatted using the tilde syntax: `$1~`, `$2~`, or `${propName~}`.
+[SQL Names] and identifiers can be formatted using the tilde syntax: `$1~`, `$2~`, or `${propName~}`
 
 ```js
 db.query('INSERT INTO $1~($2~) VALUES(...)', ['Table Name', 'Column Name']);
