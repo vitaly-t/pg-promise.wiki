@@ -56,6 +56,7 @@ db.any("select * from users where active=$1", true)
         // error;
     });
 ```
+See: [any]
 
 #### Simple INSERT
 ```javascript
@@ -67,6 +68,7 @@ db.none("insert into users(name, active) values($1, $2)", ['John', true])
         // error;
     });
 ```
+See: [none]
 
 #### INSERT with result
 ```javascript
@@ -79,6 +81,7 @@ db.one("insert into users(name, active) values($1, $2) returning id",
         console.log("ERROR:", error); // print error;
     });
 ```
+See [none]
 
 #### Functions & Procedures
 ```javascript
@@ -90,6 +93,8 @@ db.func('myFuncName', [123, new Date()])
         console.log("ERROR:", error); // print the error;
     });
 ```
+See: [func]
+
 ```javascript
 db.proc('myProcName', [123, new Date()])
     .then(function (data) {
@@ -99,6 +104,8 @@ db.proc('myProcName', [123, new Date()])
         console.log("ERROR:", error); // print the error;
     });
 ```
+See: [proc]
+
 #### Prepared Statements
 [Postgres Prepared Statements](http://www.postgresql.org/docs/9.4/static/sql-prepare.html) serve two purposes:
  1. Performance optimization (for complex queries only), via cached execution plan;
@@ -134,6 +141,7 @@ db.result("delete from users where active = $1", false)
         console.log("ERROR:", reason); // print error;
     });
 ```
+See: [result]
 
 ## Parameters
 
