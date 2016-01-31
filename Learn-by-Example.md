@@ -81,7 +81,7 @@ db.one("insert into users(name, active) values($1, $2) returning id",
         console.log("ERROR:", error); // print error;
     });
 ```
-See [none]
+See: [none]
 
 #### Functions & Procedures
 ```javascript
@@ -638,6 +638,8 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
 [SQL Names]:https://github.com/vitaly-t/pg-promise#sql-names
+[func]:http://vitaly-t.github.io/pg-promise/Database.html#.func
+[proc]:http://vitaly-t.github.io/pg-promise/Database.html#.proc
 [query]:http://vitaly-t.github.io/pg-promise/Database.html#.query
 [none]:http://vitaly-t.github.io/pg-promise/Database.html#.none
 [one]:http://vitaly-t.github.io/pg-promise/Database.html#.one
