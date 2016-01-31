@@ -318,7 +318,7 @@ A [task](https://github.com/vitaly-t/pg-promise#tasks) is very similar to a tran
 
 ## Transactions
 
-A transaction starts with `tx`, and considered a [task](https://github.com/vitaly-t/pg-promise#tasks) surrounded by `BEGIN` and `COMMIT`/`ROLLBACK` queries. Also see [batch], [workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
+A transaction starts with [tx], and considered a [task](https://github.com/vitaly-t/pg-promise#tasks) surrounded by `BEGIN` and `COMMIT`/`ROLLBACK` queries. Also see [batch], [workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
 
 Same as for tasks, the callback can be either a simple function or an ES6 generator.
 
@@ -638,6 +638,7 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
 [SQL Names]:https://github.com/vitaly-t/pg-promise#sql-names
+[tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
 [func]:http://vitaly-t.github.io/pg-promise/Database.html#.func
 [proc]:http://vitaly-t.github.io/pg-promise/Database.html#.proc
 [query]:http://vitaly-t.github.io/pg-promise/Database.html#.query
