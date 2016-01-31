@@ -48,7 +48,7 @@ Recommended reads:
 
 #### Simple SELECT
 ```javascript
-db.query("select * from users where active=$1", true)
+db.any("select * from users where active=$1", true)
     .then(function (data) {
         // success;
     })
@@ -151,7 +151,7 @@ db.one("select * from users where id=$1", 123)
 
 #### Multiple Parameters
 ```javascript
-db.query("select * from users where created < $1 and active = $2",
+db.any("select * from users where created < $1 and active = $2",
     [new Date(), true])
     .then(function (data) {
         console.log("DATA:", data); // print data;
@@ -166,7 +166,7 @@ db.query("select * from users where created < $1 and active = $2",
 [Named Parameters](https://github.com/vitaly-t/pg-promise#named-parameters) are defined using syntax `$*propName*`, where `*` is any of the following open-close pairs: `{}`, `()`, `[]`, `<>`, `//`, so you can use one to your liking, but remember that `{}` are also used for expressions within ES6 template strings.
 
 ```javascript
-db.query("select * from users where name = ${name} and active = $/active/",
+db.any("select * from users where name = ${name} and active = $/active/",
     {
         name: 'John',
         active: true
@@ -209,7 +209,7 @@ Functions are good for returning any type of value that needs to be created in-l
 
 [Raw (pre-formatted) text](https://github.com/vitaly-t/pg-promise#raw-text) is injected by appending symbol `^` to the variable name: `$1^,$2^,...` or `$*propName^*` , where `*` is any of: `{}`, `()`, `[]`, `<>`, `//`.
 ```javascript
-db.query("select * from users where name like '%$1^%'", "John")
+db.any("select * from users where name like '%$1^%'", "John")
     .then(function (data) {
         // success;
     })
@@ -228,10 +228,10 @@ Unlike a regular variable, the value for a raw-text variable:
 [SQL Names] and identifiers should be formatted using the tilde: `$1~`, `$2~`, or `${propName~}`
 
 ```js
-db.query('INSERT INTO $1~($2~) VALUES(...)', ['Table Name', 'Column Name']);
+db.any('INSERT INTO $1~($2~) VALUES(...)', ['Table Name', 'Column Name']);
 // => INSERT INTO "Table Name"("Column Name") VALUES(...)
 
-db.query('SELECT ${column~} FROM ${table~}', {
+db.any('SELECT ${column~} FROM ${table~}', {
     column: 'Column Name',
     table: 'Table Name'
 });
@@ -398,7 +398,7 @@ function source(index) {
     // create and return a promise object dynamically,
     // based on the index passed;
     if (index < 100000) {
-        return this.query('insert into test(name) values($1)', 'name-' + index);
+        return this.any('insert into test(name) values($1)', 'name-' + index);
     }
     // returning or resolving with undefined ends the sequence;
     // throwing an error will result in a reject;
@@ -418,7 +418,7 @@ db.tx(function (t) {
 The same example, but using ES6 generators, and with preset `limit`:
 ```js
 function * source(index) {
-    return yield this.query('insert into test(name) values($1)', 'name-' + index);
+    return yield this.any('insert into test(name) values($1)', 'name-' + index);
 }
 
 db.tx(t=> {
@@ -433,7 +433,7 @@ db.tx(t=> {
     });
 ```
 
-Note that we use `this.query` as opposed to `this.none` only because `this.none` resolves with `nothing`, which in this case terminates the sequence.
+Note that we use `this.any` as opposed to `this.none` only because `this.none` resolves with `nothing`, which in this case terminates the sequence.
 
 For super-massive transactions support (millions of queries), see chapter [Synchronous Transactions](https://github.com/vitaly-t/pg-promise#synchronous-transactions). 
 
@@ -529,7 +529,7 @@ db.stream(qs, function (s) {
 #### WHERE col IN (values)
 ```javascript
 var data = [1, 2, 3, 4];
-db.query("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
+db.any("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
     .then(function (data) {
         // success;
     })
