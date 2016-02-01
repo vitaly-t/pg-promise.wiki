@@ -40,7 +40,7 @@ You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/
 
 Recommended reads:
 
-* [Performance Boost](https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost) - query performance optimization.
+* [Performance Boost] - query performance optimization.
 * [Common Mistakes](https://github.com/vitaly-t/pg-promise/wiki/Common-Mistakes) - bad coding to avoid.
 * [Workflows](/vitaly-t/pg-promise/wiki/workflows) - modulating and executing queries.
 * [FAQ](/vitaly-t/pg-promise/wiki/FAQ) - Frequently Asked Questions.
@@ -657,3 +657,4 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [page]:[batch]:http://vitaly-t.github.io/pg-promise/Task.html#.page
 [Generators]:https://github.com/vitaly-t/pg-promise#generators
 [ES6 generators]:https://github.com/vitaly-t/pg-promise#generators
+[Performance Boost]:https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost
