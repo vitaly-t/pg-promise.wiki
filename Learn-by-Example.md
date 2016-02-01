@@ -469,7 +469,7 @@ db.stream(qs, function (s) {
         // error;
     });
 ```
-This can be very useful for large data outputs, like table exports.
+This can be very useful for large data outputs, like table exports. See [stream].
 
 #### Into Database
 
