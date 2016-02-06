@@ -171,7 +171,7 @@ db.any("select * from users where created < $1 and active = $2",
 
 #### Named Parameters
 
-[Named Parameters](https://github.com/vitaly-t/pg-promise#named-parameters) are defined using syntax `$*propName*`, where `*` is any of the following open-close pairs: `{}`, `()`, `[]`, `<>`, `//`, so you can use one to your liking, but remember that `${}` is reserved within ES6 template strings.
+[Named Parameters](https://github.com/vitaly-t/pg-promise#named-parameters) are defined using syntax `$*propName*`, where `*` is any of the following open-close pairs: `{}`, `()`, `[]`, `<>`, `//`, so you can use one to your liking, but remember that `${}` is reserved by ES6 template strings.
 
 ```javascript
 db.any("select * from users where name = ${name} and active = $/active/",
