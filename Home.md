@@ -6,6 +6,8 @@
 
 [Workflows](/vitaly-t/pg-promise/wiki/workflows) - modulating and executing queries.
 
+[PG-Promise Demo](https://github.com/vitaly-t/pg-promise-demo) - an advanced demo app.
+
 [FAQ](/vitaly-t/pg-promise/wiki/FAQ) - Frequently Asked Questions.
 
 [Common Mistakes](https://github.com/vitaly-t/pg-promise/wiki/Common-Mistakes) - bad coding to avoid.
