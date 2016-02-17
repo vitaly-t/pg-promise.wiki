@@ -21,7 +21,7 @@ or to change the default size of the connection pool:
 
 ```js
 var pgp = require('pg-promise');
-pgp.pg.defaults.poolSize = 100;
+pgp.pg.defaults.poolSize = 20;
 ```
 
 ---
