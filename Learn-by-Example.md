@@ -209,7 +209,13 @@ Functions are good for returning any type of value that needs to be created in-l
 
 #### Raw Text
 
-[Raw (pre-formatted) text](https://github.com/vitaly-t/pg-promise#raw-text) is injected by appending symbol `^` to the variable name: `$1^,$2^,...` or `$*propName^*` , where `*` is any of: `{}`, `()`, `[]`, `<>`, `//`.
+[Raw (pre-formatted) text](https://github.com/vitaly-t/pg-promise#raw-text) is injected by adding either `:raw` or symbol `^` to the end of the variable name:
+
+* `$1:raw, $2:raw,...` or `$*propName:raw*`
+* `$1^,$2^,...` or `$*propName^*`
+
+where `*` is any of: `{}`, `()`, `[]`, `<>`, `//`.
+
 ```javascript
 db.any("select * from users where name like '%$1^%'", "John")
     .then(function (data) {
@@ -227,7 +233,10 @@ Unlike a regular variable, the value for a raw-text variable:
 
 #### SQL Names
 
-[SQL Names] and identifiers should be formatted using the tilde: `$1~`, `$2~`, or `${propName~}`
+[SQL Names] and identifiers should be formatted using either `:name` or the tilde:
+
+* `$1:name`, `$2:name`, or `${propName:name}`
+* `$1~`, `$2~`, or `${propName~}`
 
 ```js
 db.any('INSERT INTO $1~($2~) VALUES(...)', ['Table Name', 'Column Name']);
@@ -608,16 +617,6 @@ db.none("insert into users(info) values(${obj})", {
 * via [`this` reference](https://github.com/vitaly-t/pg-promise#this-reference):
 ```javascript
 db.none("insert into users(info) values(${this})", user)
-    .then(function () {
-        // success;
-    })
-    .catch(function (error) {
-        // error;
-    });
-```
-* through manual serialization:
-```javascript
-db.none("insert into users(info) values($1)", JSON.stringify(user))
     .then(function () {
         // success;
     })
