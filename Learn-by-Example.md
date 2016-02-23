@@ -541,7 +541,7 @@ db.stream(qs, function (s) {
 
 #### WHERE col IN (values)
 ```js
-var data = [1, 2, 3, 4];
+var data = [1, 'two', 3, 'four'];
 ```
 * through direct conversion:
 ```js
