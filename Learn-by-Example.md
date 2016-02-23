@@ -553,7 +553,7 @@ db.any("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
         // error;
     });
 ```
-* by overriding the type:
+* by overriding the type (v.3.2.1 and later):
 ```js
 db.any("SELECT * FROM table WHERE id IN ($1:csv)", [data])
     .then(function (data) {
