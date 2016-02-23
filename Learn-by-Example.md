@@ -212,7 +212,7 @@ Functions are good for returning any type of value that needs to be created in-l
 [Raw (pre-formatted) text](https://github.com/vitaly-t/pg-promise#raw-text) is injected by adding either `:raw` or symbol `^` to the end of the variable name:
 
 * `$1:raw, $2:raw,...` or `$*propName:raw*`
-* `$1^,$2^,...` or `$*propName^*`
+* `$1^, $2^,...` or `$*propName^*`
 
 where `*` is any of: `{}`, `()`, `[]`, `<>`, `//`.
 
@@ -233,7 +233,7 @@ Unlike a regular variable, the value for a raw-text variable:
 
 #### SQL Names
 
-[SQL Names] and identifiers should be formatted using either `:name` or the tilde:
+[SQL Names] and identifiers should be formatted using either `:name` or the `~` (tilde):
 
 * `$1:name`, `$2:name`, or `${propName:name}`
 * `$1~`, `$2~`, or `${propName~}`
@@ -540,9 +540,22 @@ db.stream(qs, function (s) {
 ## Other Recipes
 
 #### WHERE col IN (values)
-```javascript
+```js
 var data = [1, 2, 3, 4];
+```
+* through direct conversion:
+```js
 db.any("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
+    .then(function (data) {
+        // success;
+    })
+    .catch(function (error) {
+        // error;
+    });
+```
+* by overriding the type:
+```js
+db.any("SELECT * FROM table WHERE id IN ($1:csv)", [data])
     .then(function (data) {
         // success;
     })
