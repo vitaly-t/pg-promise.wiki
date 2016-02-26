@@ -190,7 +190,7 @@ Note that now we cannot throw away the transaction logic like with the inserts e
 
 ## Conclusion
 
-What you may not realize yet, but when it comes to building large scalable systems, and you start with some ORM-s out there, not only they perform worse than a query-based framework such as this, but you will shoot yourself in the foot, because an optimization as highly effective as this one will not even be available to you.
+When it comes to building large scalable systems, and you start with some ORM-s out there, not only they are naturally slower than a query-based framework, but an optimization as highly effective as this one will not even be available to you.
 
 As for the numbers, you might wonder, how many queries does it take for this kind of optimization to bring real efficiency. My tests show that starting from as few as just 2 queries can yield an immediate positive result. But you would need to be working on a very demanding application to consider such a tight optimization.
 
