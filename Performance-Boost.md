@@ -175,6 +175,8 @@ db.tx(t=> {
         ]));
     })
     .then(data=> {
+        // data[0] = undefined;
+        // data[1] = undefined;
         // data[2].count = number of users;
     })
     .catch(error=> {
