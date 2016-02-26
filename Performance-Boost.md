@@ -116,7 +116,7 @@ Even with as few as 10 inserts you would be able to get a significant performanc
 
 ## Other Queries
 
-The lesson taught here doesn't end with insert queries. This optimization approach is just as valid when it comes to all types of queries that need to be executed as a single step: the fewer requests to the server you make, the faster it will perform, and in a busy system - much faster.
+The lesson learned here doesn't end with insert queries. This optimization approach is just as valid when it comes to all types of queries that need to be executed as a single step: the fewer requests to the server you make, the faster it will perform, and in a busy system - much faster.
 
 Let's consider a simple transaction with three queries:
 
