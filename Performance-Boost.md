@@ -6,7 +6,7 @@ I used the word boost in the title, because the approach suggested here can impr
 
 At least in 99% of all cases you will find the following to be true:
 
-* Your query formatting is feather-like, mighty fast
+* Your query formatting is very fast
 * Your database server is reasonably capable
 * Delivering queries into the database server sucks
 
