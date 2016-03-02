@@ -29,7 +29,7 @@ If instead of relying on the pg-promise query formatting you start doing it with
 
 And that's not a complete list of trouble you will run into, if you decide to substitute pg-promise query formatting engine with your own query formatting via either string concatenation or ES6 template strings.
 
-You should always format queries via either an array of parameters or [Named Parameters](Invalid query formatting with manual concatenation and ES6 template strings). Use [SQL Names](https://github.com/vitaly-t/pg-promise#sql-names) to format such SQL Names as: schema name, table name or column name.
+You should always format queries via either an array of parameters or [Named Parameters](Invalid query formatting with manual concatenation and ES6 template strings). Use [SQL Names](https://github.com/vitaly-t/pg-promise#sql-names) to format elements as schema name, table name or column name.
 
 ---
 #### Away from callbacks, into promises, and back into callbacks?
