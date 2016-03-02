@@ -11,6 +11,7 @@ Happy coding into 2016 everyone! :)
 * [Redundant Named Parameter re-referencing](#redundant-named-parameter-re-referencing)
 * [Inclusion and use of the pg package (node-postgres) independently](#inclusion-and-use-of-the-pg-package-node-postgres-independently)
 * [Skipped Initialization and Monitoring](#skipped-initialization-and-monitoring)
+* [Invalid query formatting with manual concatenation and ES6 template strings](#invalid-query-formatting-with-manual-concatenation-and-es6-template-strings)
 
 #### Invalid query formatting with manual concatenation and ES6 template strings
 
@@ -26,7 +27,7 @@ If instead of relying on the pg-promise query formatting you start doing it with
 * Unescaped SQL names/identifiers create a possibility for SQL injection
 * Many specific types will become broken due to their specific presentation required by PostgreSQL. For example, floating-point values, with their special support for such values as `NaN`, `+Infinity` and `-Infinity`.
 
-The above is not a complete list of trouble you will run into, if you decide to substitute pg-promise query formatting engine with your own query formatting via either string concatenation or ES6 template strings.
+And that's not a complete list of trouble you will run into, if you decide to substitute pg-promise query formatting engine with your own query formatting via either string concatenation or ES6 template strings.
 
 ---
 #### Away from callbacks, into promises, and back into callbacks?
