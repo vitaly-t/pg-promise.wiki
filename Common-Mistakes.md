@@ -20,8 +20,13 @@ ES6 template strings have absolutely no knowledge of how to format parameters or
 
 If instead of relying on the pg-promise query formatting you start doing it with manual string concatenation and ES6 template strings, you are inviting the following types of trouble:
 
-* Invalid string escaping will break when your string contains an apostrophe `'`
+* Invalid string escaping will break the query when your string contains an apostrophe `'`
+* Manual string concatenation opens the floodgates to sql injection
+* SQL name will break the query when it contains a double quote `"`
+* Unescaped SQL names/identifiers create a possibility for SQL injection
+* Many specific types will become broken due to their specific presentation required by PostgreSQL. For example, floating-point values, with their special support for such values as `NaN`, `+Infinity` and `-Infinity`.
 
+The above is not a complete list of trouble you will run into, if you decide to substitute pg-promise query formatting engine with your own query formatting via either string concatenation or ES6 template strings.
 
 ---
 #### Away from callbacks, into promises, and back into callbacks?
