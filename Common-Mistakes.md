@@ -17,17 +17,15 @@ Happy coding into 2016 everyone! :)
 
 Perhaps the most frequent mistake in the growing popularity of ES6 notation is the misuse of ES6 template strings to format SQL queries.
 
-ES6 template strings have absolutely no knowledge of how to format parameters or data types within SQL queries. This library implements a powerful formatting engine to properly escape all JavaScript data types and all SQL types, such as SQL parameters, SQL names and identifiers, relying on which is quintessential for writing safe and reliable code.
+ES6 template strings have absolutely no knowledge of how to format parameters or data types within SQL queries. This library implements a powerful formatting engine to properly escape all JavaScript data types and all SQL types, in accordance with the PostgreSQL requirements, which includes: SQL parameters, SQL names and identifiers - relying on which is quintessential for writing safe and reliable code.
 
-If instead of relying on the pg-promise query formatting you start doing it with manual string concatenation and ES6 template strings, you are inviting the following types of trouble:
+If instead you start using manual string concatenation and ES6 template strings, below is just some of the troubles this invites:
 
 * Invalid string escaping will break the query when your string contains an apostrophe `'`
 * Manual string concatenation opens the floodgates to sql injection
 * SQL name will break the query when it contains a double quote `"`
 * Unescaped SQL names/identifiers create a possibility for SQL injection
 * Many specific types will become broken due to their specific presentation required by PostgreSQL. For example, floating-point values, with their special support for such values as `NaN`, `+Infinity` and `-Infinity`.
-
-And that's not a complete list of trouble you will run into, if you decide to substitute pg-promise query formatting engine with your own query formatting via either string concatenation or ES6 template strings.
 
 You should always format queries via either an array of parameters or [Named Parameters](Invalid query formatting with manual concatenation and ES6 template strings). Use [SQL Names](https://github.com/vitaly-t/pg-promise#sql-names) to format such elements as schema name, table name or column name.
 
