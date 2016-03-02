@@ -5,13 +5,13 @@ Based on what I saw, I have compiled a list of the most common mistakes develope
 Happy coding into 2016 everyone! :)
 
 ---
+* [Invalid query formatting with manual concatenation and ES6 template strings](#invalid-query-formatting-with-manual-string-concatenation-and-es6-template-strings)
 * [Away from callbacks, into promises, and back into callbacks?](#away-from-callbacks-into-promises-and-back-into-callbacks)
 * [Tasks versus root/direct queries](#tasks-versus-rootdirect-queries)
 * [Named Parameter formatting is not used where it should be](#named-parameter-formatting-is-not-used-where-it-should-be)
 * [Redundant Named Parameter re-referencing](#redundant-named-parameter-re-referencing)
 * [Inclusion and use of the pg package (node-postgres) independently](#inclusion-and-use-of-the-pg-package-node-postgres-independently)
 * [Skipped Initialization and Monitoring](#skipped-initialization-and-monitoring)
-* [Invalid query formatting with manual concatenation and ES6 template strings](#invalid-query-formatting-with-manual-string-concatenation-and-es6-template-strings)
 
 #### Invalid query formatting with manual string concatenation and ES6 template strings
 
