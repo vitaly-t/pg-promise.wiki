@@ -12,6 +12,17 @@ Happy coding into 2016 everyone! :)
 * [Inclusion and use of the pg package (node-postgres) independently](#inclusion-and-use-of-the-pg-package-node-postgres-independently)
 * [Skipped Initialization and Monitoring](#skipped-initialization-and-monitoring)
 
+#### Invalid query formatting with manual concatenation and ES6 template strings
+
+Perhaps the most frequent mistake in the growing popularity of ES6 notation is the misuse of ES6 template strings to format SQL queries.
+
+ES6 template strings have absolutely no knowledge of how to format parameters or data types within SQL queries. This library implements a powerful formatting engine to properly escape all JavaScript data types and all SQL types, such as SQL parameters, SQL names and identifiers, relying on which is quintessential to writing safe and reliable code.
+
+If instead of relying on the pg-promise query formatting you start doing it with manual string concatenation and ES6 template strings, you are inviting the following types of trouble:
+
+* Invalid string escaping will break when your string contains an apostrophe `'`
+
+
 ---
 #### Away from callbacks, into promises, and back into callbacks?
 
