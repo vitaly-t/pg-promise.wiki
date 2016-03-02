@@ -11,9 +11,9 @@ Happy coding into 2016 everyone! :)
 * [Redundant Named Parameter re-referencing](#redundant-named-parameter-re-referencing)
 * [Inclusion and use of the pg package (node-postgres) independently](#inclusion-and-use-of-the-pg-package-node-postgres-independently)
 * [Skipped Initialization and Monitoring](#skipped-initialization-and-monitoring)
-* [Invalid query formatting with manual concatenation and ES6 template strings](#invalid-query-formatting-with-manual-concatenation-and-es6-template-strings)
+* [Invalid query formatting with manual concatenation and ES6 template strings](#invalid-query-formatting-with-manual-string-concatenation-and-es6-template-strings)
 
-#### Invalid query formatting with manual concatenation and ES6 template strings
+#### Invalid query formatting with manual string concatenation and ES6 template strings
 
 Perhaps the most frequent mistake in the growing popularity of ES6 notation is the misuse of ES6 template strings to format SQL queries.
 
