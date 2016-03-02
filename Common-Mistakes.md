@@ -21,10 +21,10 @@ ES6 template strings have absolutely no knowledge of how to format parameters or
 
 If instead you start using manual string concatenation and ES6 template strings, below is just some of the troubles this invites:
 
-* Invalid string escaping will break the query when your string contains an apostrophe `'`
-* Manual string concatenation opens the floodgates to sql injection
-* SQL name will break the query when it contains a double quote `"`
-* Unescaped SQL names/identifiers create a possibility for SQL injection
+* Strings with apostrophe `'` in them will break the query
+* Manual string concatenation opens the floodgates to SQL injection
+* Presence of double-quote `"` within SQL Names will break the query
+* Unescaped SQL Names/Identifiers create a possibility for SQL injection
 * Many specific types will become broken due to their specific presentation required by PostgreSQL. For example, floating-point values, with their special support for such values as `NaN`, `+Infinity` and `-Infinity`.
 
 You should always format queries via either an array of parameters or [Named Parameters](Invalid query formatting with manual concatenation and ES6 template strings). Use [SQL Names](https://github.com/vitaly-t/pg-promise#sql-names) to format such elements as schema name, table name or column name.
