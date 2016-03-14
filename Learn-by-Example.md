@@ -153,8 +153,7 @@ db.one("select * from users where id=$1", 123)
 
 #### Multiple Parameters
 ```javascript
-db.any("select * from users where created < $1 and active = $2",
-    [new Date(), true])
+db.any("select * from users where created < $1 and active = $2", [new Date(), true])
     .then(function (data) {
         console.log("DATA:", data); // print data;
     })
