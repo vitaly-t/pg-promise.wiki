@@ -510,7 +510,7 @@ db.tx(function () {
     });
 ```
 
-And you should be aware of the following considerations: [Performance Boost].
+And you should be aware of the considerations made in the [Performance Boost].
 
 #### Mixing Up
 
