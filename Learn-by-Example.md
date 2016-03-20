@@ -13,6 +13,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Named Parameters](#named-parameters)
   - [Parameters-Functions](#parameters-functions)
   - [Raw Text](#raw-text)
+  - [Open Values](#open-values)
   - [SQL Names](#sql-names)
   - [Passing Arrays](#passing-arrays)
 * [Tasks](#tasks)
@@ -215,8 +216,26 @@ Functions are good for returning any type of value that needs to be created in-l
 
 where `*` is any of: `{}`, `()`, `[]`, `<>`, `//`.
 
+Unlike a regular variable, the value for a raw-text variable:
+* doesn't get inner single-quotes fixed (replaced with two);
+* isn't wrapped in single quotes;
+* cannot be `null`;
+* cannot be `undefined` inside array of parameters or as an object property.
+
+#### Open Values
+
+Added in version 3.4.0, [Open Values] simplify string concatenation for escaped values.
+
+[Open Values](https://github.com/vitaly-t/pg-promise#open-values) are injected by adding either `:value` or symbol `#` to the end of the variable name:
+
+* `$1:value, $2:value,...` or `$*propName:value*`
+* `$1#, $2#,...` or `$*propName#*`
+
+where `*` is any of: `{}`, `()`, `[]`, `<>`, `//`.
+
 ```javascript
-db.any("select * from users where name like '%$1^%'", "John")
+// using variable $1#
+db.any("select * from users where name like '%$1#%'", "John")
     .then(function (data) {
         // success;
     })
@@ -224,8 +243,8 @@ db.any("select * from users where name like '%$1^%'", "John")
         // error;
     });
 ```
-Unlike a regular variable, the value for a raw-text variable:
-* doesn't get inner single-quotes fixed (replaced with two);
+
+Unlike a regular variable, an open-value variable:
 * isn't wrapped in single quotes;
 * cannot be `null`;
 * cannot be `undefined` inside array of parameters or as an object property.
@@ -661,6 +680,7 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
+[Open Values]:https://github.com/vitaly-t/pg-promise#open-values
 [SQL Names]:https://github.com/vitaly-t/pg-promise#sql-names
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
 [func]:http://vitaly-t.github.io/pg-promise/Database.html#.func
