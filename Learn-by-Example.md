@@ -586,12 +586,12 @@ fs.readFile('image.jpg', 'hex', function (err, imgData) {
     var data = '\\x' + imgData; // indicate a hex string;
     // inserting data into column 'img' of type 'bytea':
     db.none('insert into images(img) values ($1)', data)
-    .then(function () {
-        // success;
-    })
-    .catch(function (error) {
-        // error;
-    });
+        .then(function () {
+            // success;
+        })
+        .catch(function (error) {
+            // error;
+        });
 });
 ```
 
@@ -603,12 +603,12 @@ var fs = require('fs');
 fs.readFile('image.jpg', function (err, imgData) {
     // inserting data into column 'img' of type 'bytea':
     db.none('insert into images(img) values ($1)', imgData)
-    .then(function () {
-        // success;
-    })
-    .catch(function (error) {
-        // error;
-    });
+        .then(function () {
+            // success;
+        })
+        .catch(function (error) {
+            // error;
+        });
 });
 ```
 
