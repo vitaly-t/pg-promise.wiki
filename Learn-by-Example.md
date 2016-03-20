@@ -578,7 +578,7 @@ db.none("insert into test values($1, $2, $3, $4)", [123, NaN, 1/0, -1/0])
 ```
 
 #### INSERT Binary
-```javascript
+```js
 var fs = require('fs');
 
 // read in image in hex format:
@@ -586,6 +586,23 @@ fs.readFile('image.jpg', 'hex', function (err, imgData) {
     var data = '\\x' + imgData; // indicate a hex string;
     // inserting data into column 'img' of type 'bytea':
     db.none('insert into images(img) values ($1)', data)
+    .then(function () {
+        // success;
+    })
+    .catch(function (error) {
+        // error;
+    });
+});
+```
+
+Starting from version 3.4.0, type `Buffer` is automatically converted into a hex string compatible with PostgreSQL type `bytes`, and the same example can be re-implemented as follows:
+```js
+var fs = require('fs');
+
+// read in image in raw format (as type Buffer):
+fs.readFile('image.jpg', function (err, imgData) {
+    // inserting data into column 'img' of type 'bytea':
+    db.none('insert into images(img) values ($1)', imgData)
     .then(function () {
         // success;
     })
