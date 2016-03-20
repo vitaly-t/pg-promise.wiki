@@ -595,7 +595,7 @@ fs.readFile('image.jpg', 'hex', function (err, imgData) {
 });
 ```
 
-Starting from version 3.4.0, type `Buffer` is automatically converted into a hex string compatible with PostgreSQL type `bytes`, and the same example can be re-implemented as follows:
+Starting from version 3.4.0, type `Buffer` is automatically converted into a hex string compatible with PostgreSQL type `bytea`, and the same example can be re-implemented as follows:
 ```js
 var fs = require('fs');
 
