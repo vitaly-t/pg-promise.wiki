@@ -476,6 +476,7 @@ You can use [pg-query-stream](https://github.com/brianc/node-pg-query-stream) - 
 var QueryStream = require('pg-query-stream');
 var JSONStream = require('JSONStream');
 
+// you can also use pgp.as.format to format queries via pg-promise;
 var qs = new QueryStream('select * from users');
 
 db.stream(qs, function (s) {
