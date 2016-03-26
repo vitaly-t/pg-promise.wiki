@@ -58,9 +58,9 @@ SELECT * FROM table WHERE field1 = 'one' AND field2 = 123
 
 When executing queries via methods [task] or [tx], it is done against the connection those methods automatically manage.
 
-If your call into `promise.all` rejects, the containing method ([task] or [tx]) closes the connection. Any query request that hasn't been settled yet will continue executing against the closed connection, resulting in errors.
+If your call into `promise.all` rejects, the containing method ([task] or [tx]) releases the connection. Any query request that hasn't been settled yet will continue executing against the released connection, resulting in errors. The most typical error in this case is: `Loose request outside an expired connection.`
 
-It is quintessential to settle all the queries created within your task or transaction, which is exactly what method [batch] does for an array of promises.
+It is quintessential to settle all the queries created within your task or transaction, before releasing the connection, which is exactly what method [batch] does for an array of promises.
 
 
 [node-postgres]:https://github.com/brianc/node-postgres
