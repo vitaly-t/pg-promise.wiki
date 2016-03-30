@@ -172,7 +172,7 @@ Now we can re-implement our transaction like this:
 db.tx(t=> {
         return t.any(joinQueries([
             {"INSERT INTO Users(name, age) VALUES($1, $2)": ['John', 23]},
-            {"DELETE FROM Log WHERE userName = $1": 'Michael'},
+            {"DELETE FROM Log WHERE userName = $1": 'John'},
             "SELECT count(*) FROM Users"
         ]));
     })
