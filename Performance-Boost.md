@@ -142,24 +142,19 @@ Note that normally you would execute the last `SELECT count(*)` query chained to
 Below is a reusable helper for concatenating query strings:
 
 ```js
-// Formats and joins query strings into one;
+// Formats and joins queries into a single SQL command;
 //
 // queries - a mixed array, with two types of elements:
 // - a text string for a query without formatting parameters;
-// - an object with one or more properties where each property name
-//   is the query, and the property value is the formatting parameters.
-//   Note that using a single object with more than one property will
-//   execute the corresponding queries in no particular order.
+// - object {query, values}, where 'values' is optional.
 function joinQueries(queries) {
     return queries.map(m=> {
         if (typeof m === 'string') {
             // a query string without parameters:
             return m;
         }
-        if (m && typeof m === 'object') {
-            // one key=query with value=parameters, or multiple ones,
-            // if the order of executing such queries is unimportant:
-            return Object.keys(m).map(k=>pgp.as.format(k, m[k])).join(';');
+        if (m && typeof m === 'object' && 'query' in m) {
+            return pgp.as.format(m.query, m.values);
         }
         throw new TypeError('Invalid set of joined queries.');
     }).join(';');
@@ -171,8 +166,8 @@ Now we can re-implement our transaction like this:
 ```js
 db.tx(t=> {
         return t.any(joinQueries([
-            {"INSERT INTO Users(name, age) VALUES($1, $2)": ['John', 23]},
-            {"DELETE FROM Log WHERE userName = $1": 'John'},
+            {query: "INSERT INTO Users(name, age) VALUES($1, $2)", values: ['John', 23]},
+            {query: "DELETE FROM Log WHERE userName = $1", values: 'John'},
             "SELECT count(*) FROM Users"
         ]));
     })
