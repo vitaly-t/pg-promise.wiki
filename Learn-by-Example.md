@@ -470,7 +470,7 @@ For super-massive transactions support (millions of queries), see chapter [Synch
 
 #### From Database
 
-You can use [pg-query-stream](https://github.com/brianc/node-pg-query-stream) - high-performance, read-only query streaming via cursor. Its [code example](https://github.com/brianc/node-pg-query-stream#use) can be re-implemented via **pg-promise** as follows:
+You can use [pg-query-stream](https://github.com/brianc/node-pg-query-stream) - high-performance, read-only query streaming via cursor (doesn't work with [pgNative] option). Its [code example](https://github.com/brianc/node-pg-query-stream#use) can be re-implemented via **pg-promise** as follows:
 
 ```javascript
 var QueryStream = require('pg-query-stream');
@@ -682,6 +682,7 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
+[pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
 [Open Values]:https://github.com/vitaly-t/pg-promise#open-values
 [SQL Names]:https://github.com/vitaly-t/pg-promise#sql-names
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
