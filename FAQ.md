@@ -6,7 +6,7 @@ promise-and-nothing-else)
 * [Why use method `batch` instead of `promise.all`?](#why-use-method-batch-instead-of-promiseall)
 
 ---
-#### Can this library work with Native Bindings?
+#### Can this library work with [Native Bindings]?
 
 Yes, starting with [version 3.5.0](https://github.com/vitaly-t/pg-promise/releases/tag/v.3.5.0).
 
