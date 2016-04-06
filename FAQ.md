@@ -12,6 +12,7 @@ It can, starting with version 3.5.0.
 Similar to the [original instructions](https://github.com/brianc/node-postgres#native-bindings), you need to add [pg-native] to your project's dependencies.
 
 And then you can pass in option [pgNative] to initialize the library using the [Native Bindings].
+
 ---
 #### How to access the instance of [node-postgres] that's used?
 
