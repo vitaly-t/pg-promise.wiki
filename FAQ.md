@@ -25,7 +25,7 @@ pgp.pg.defaults.poolSize = 20;
 ```
 
 Starting with version 3.5.0, if you use initialization option `pgNative`, then property `pgp.pg` will represent
-the instance of [pg-native] instead, with effectively the same protocol.
+the instance of [pg-native] instead, with the same protocol.
 
 ---
 #### How to format queries without executing them?
