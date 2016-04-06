@@ -5,6 +5,14 @@ promise-and-nothing-else)
 * [Why use method `batch` instead of `promise.all`?](#why-use-method-batch-instead-of-promiseall)
 
 ---
+#### Can this library work with Native Bindings?
+
+It can, starting with version 3.5.0.
+
+Similar to the [original instructions](https://github.com/brianc/node-postgres#native-bindings), you need to add [pg-native] to your project's dependencies.
+
+And then you can pass in option [pgNative] to initialize the library using the [Native Bindings].
+---
 #### How to access the instance of [node-postgres] that's used?
 
 The library exposes the instance of [node-postgres] via property `pgp.pg`.
@@ -67,6 +75,8 @@ The most typical error in this case is: `Loose request outside an expired connec
 
 It is quintessential to settle all the queries created within your task or transaction, before releasing the connection, which is exactly what method [batch] does for an array of promises.
 
+[Native Bindings]:https://github.com/brianc/node-postgres#native-bindings
+[pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
 [pg-native]:https://github.com/brianc/node-pg-native
 [node-postgres]:https://github.com/brianc/node-postgres
 [pg-types]:https://github.com/brianc/node-pg-types
