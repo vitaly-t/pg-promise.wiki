@@ -1,3 +1,4 @@
+* [Can this library work with Native Bindings](#can-this-library-work-with-native-bindings)
 * [How to access the instance of node-postgres that's used?](#how-to-access-the-instance-of-node-postgres-thats-used)
 * [How to format queries without executing them?](#how-to-format-queries-without-executing-them)
 * [Can I use only the query formatting from pg-promise, and nothing else?](#can-i-use-only-the-query-formatting-from-pg-
@@ -7,7 +8,7 @@ promise-and-nothing-else)
 ---
 #### Can this library work with Native Bindings?
 
-It can, starting with version 3.5.0.
+Yes, starting with version 3.5.0.
 
 Similar to the [original instructions](https://github.com/brianc/node-postgres#native-bindings), you need to add [pg-native] to your project's dependencies.
 
