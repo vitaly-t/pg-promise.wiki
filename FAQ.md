@@ -8,7 +8,7 @@ promise-and-nothing-else)
 ---
 #### Can this library work with Native Bindings?
 
-Yes, starting with version 3.5.0.
+Yes, starting with [version 3.5.0](https://github.com/vitaly-t/pg-promise/releases/tag/v.3.5.0).
 
 Similar to the [original instructions](https://github.com/brianc/node-postgres#native-bindings), you need to add [pg-native] to your project's dependencies.
 
