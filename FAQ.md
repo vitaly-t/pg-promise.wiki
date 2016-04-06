@@ -24,6 +24,9 @@ var pgp = require('pg-promise');
 pgp.pg.defaults.poolSize = 20;
 ```
 
+Starting with version 3.5.0, if you use initialization option `pgNative`, then property `pgp.pg` will represent
+the instance of [pg-native] instead, with effectively the same protocol.
+
 ---
 #### How to format queries without executing them?
 
@@ -64,7 +67,7 @@ The most typical error in this case is: `Loose request outside an expired connec
 
 It is quintessential to settle all the queries created within your task or transaction, before releasing the connection, which is exactly what method [batch] does for an array of promises.
 
-
+[pg-naitive]:https://github.com/brianc/node-pg-native
 [node-postgres]:https://github.com/brianc/node-postgres
 [pg-types]:https://github.com/brianc/node-pg-types
 [pg-promise]:https://github.com/vitaly-t/pg-promise
