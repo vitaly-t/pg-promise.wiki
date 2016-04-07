@@ -34,8 +34,7 @@ var pgp = require('pg-promise');
 pgp.pg.defaults.poolSize = 20;
 ```
 
-Starting with version 3.5.0, if you use initialization option `pgNative`, then property `pgp.pg` will represent
-the instance of [pg-native] instead, with the same protocol.
+And if you are using [Native Bindings], then you can access the right module via `pgp.pg.native`.
 
 ---
 #### How to format queries without executing them?
