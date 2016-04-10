@@ -17,12 +17,14 @@ And then you can pass in initialization option [pgNative]=`true` to activate use
 ---
 #### How to access the instance of [node-postgres] that's used?
 
-The library exposes the instance of [node-postgres] via property `pgp.pg`.
+**NOTE:** This has been updated for version 3.7.0 and later.
+
+The library exposes the instance of [node-postgres] via property `pgp.pg` that's available after initializing the library.
 
 For example, if you want to add your custom parser via [pg-types], you can do:
 
 ```js
-var pgp = require('pg-promise');
+var pgp = require('pg-promise')(/*options*/);
 var types = pgp.pg.types;
 types.setTypeParser(...);
 ```
@@ -30,11 +32,11 @@ types.setTypeParser(...);
 or to change the default size of the connection pool:
 
 ```js
-var pgp = require('pg-promise');
+var pgp = require('pg-promise')(/*options*/);
 pgp.pg.defaults.poolSize = 20;
 ```
 
-And if you are using [Native Bindings], then you can access the right module via `pgp.pg.native`.
+The reason property `pg` is available after initialization and not from the root of the library is because it depends on initialization option `pgNative`, which when set, automatically changes property `pg` to represent the [Native Bindings].
 
 ---
 #### How to format queries without executing them?
