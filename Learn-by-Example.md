@@ -121,7 +121,7 @@ db.one({
         // error;    
     });
 ```
-Warning: Use of prepared statements in simple queries may reduce their performance.
+See also: [PreparedStatement] class.
 
 #### Raw Result
 
@@ -683,6 +683,8 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
+
+[PreparedStatement]:http://vitaly-t.github.io/pg-promise/PreparedStatement.html
 [pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
 [Open Values]:https://github.com/vitaly-t/pg-promise#open-values
 [SQL Names]:https://github.com/vitaly-t/pg-promise#sql-names
