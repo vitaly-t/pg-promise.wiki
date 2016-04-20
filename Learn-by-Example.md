@@ -111,17 +111,17 @@ Using the [syntax supported by node-postgres](https://github.com/brianc/node-pos
 ```javascript
 db.one({
     name: "find-user",
-    text: "select * from users where id=$1",
+    text: "select * from users where id = $1",
     values: [1]
 })
     .then(function (user) {
-        console.log(user);
+        // user found;
     })
     .catch(function (error) {
         // error;    
     });
 ```
-See also: [PreparedStatement] class.
+For a high-level use of Prepared Statements see class [PreparedStatement].
 
 #### Raw Result
 
