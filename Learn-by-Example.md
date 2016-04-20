@@ -76,7 +76,7 @@ db.one("insert into users(name, active) values($1, $2) returning id",
         console.log("ERROR:", error); // print error;
     });
 ```
-See: [none]
+See: [one]
 
 #### Functions & Procedures
 ```javascript
