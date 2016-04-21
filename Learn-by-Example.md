@@ -35,7 +35,7 @@ This tutorial is to be used for quick reference and to help first time users get
 
 ## Basics
 
-Query method names of the library denote the expected result from the query: [query] - generic, [none], [one], [many], [oneOrNone], [manyOrNone] = [any] and [result].
+Query method names of the library denote the expected result from the query: [query] - generic, [none], [one], [many], [oneOrNone], [manyOrNone] = [any] and [result]. Higher-level methods include: [task], [tx] and [stream].
 
 You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/master/examples) for a quick copy'n paste of the code snippets provided here.
 
@@ -688,6 +688,7 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
 [Open Values]:https://github.com/vitaly-t/pg-promise#open-values
 [SQL Names]:https://github.com/vitaly-t/pg-promise#sql-names
+[task]:http://vitaly-t.github.io/pg-promise/Database.html#.task
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
 [func]:http://vitaly-t.github.io/pg-promise/Database.html#.func
 [proc]:http://vitaly-t.github.io/pg-promise/Database.html#.proc
