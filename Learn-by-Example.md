@@ -111,7 +111,7 @@ Using the [syntax supported by node-postgres](https://github.com/brianc/node-pos
 ```javascript
 db.one({
     name: "find-user",
-    text: "select * from users where id = $1",
+    text: "select * from users where id = $1", // can also be a QueryFile object
     values: [1]
 })
     .then(function (user) {
@@ -121,7 +121,7 @@ db.one({
         // error;    
     });
 ```
-For a high-level use of Prepared Statements see class [PreparedStatement].
+See also: [PreparedStatement], [QueryFile].
 
 #### Raw Result
 
@@ -684,6 +684,7 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
 
+[QueryFile]:http://vitaly-t.github.io/pg-promise/QueryFile.html
 [PreparedStatement]:http://vitaly-t.github.io/pg-promise/PreparedStatement.html
 [pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
 [Open Values]:https://github.com/vitaly-t/pg-promise#open-values
