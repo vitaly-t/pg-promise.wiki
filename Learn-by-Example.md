@@ -267,6 +267,8 @@ db.any('SELECT ${column~} FROM ${table~}', {
 // => SELECT "Column Name" FROM "Table Name"
 ```
 
+See also: [as.name]
+
 #### Passing Arrays
 
 - as a property of an object:
@@ -683,7 +685,7 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
-
+[as.name]:http://vitaly-t.github.io/pg-promise/formatting.html#.name
 [QueryFile]:http://vitaly-t.github.io/pg-promise/QueryFile.html
 [PreparedStatement]:http://vitaly-t.github.io/pg-promise/PreparedStatement.html
 [pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
