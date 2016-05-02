@@ -14,8 +14,6 @@
 
 [Promise Adapter](https://github.com/vitaly-t/pg-promise/wiki/Promise-Adapter) - advanced support for promises.
 
-[2.0 Migration](https://github.com/vitaly-t/pg-promise/wiki/2.0-Migration) - moving from 1.x to 2.x
-
 ---
 
 [PostgreSQL & Node.js](http://blog.vitalytomilov.com/) - my blog about PostgreSQL and Node.js.
