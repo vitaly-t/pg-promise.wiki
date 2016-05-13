@@ -2,7 +2,10 @@ Does your app have to frequently insert more than one record of the same type? O
 
 I used the word boost in the title, because the approach suggested here can improve your app's interaction with the database by more than 10 times, depending on the situation.
 
+---
 **NOTE:** Version 4.1.0 of the library introduced [`helpers` namespace] that offers a more generic and flexible way of generating multi-insert and multi-update queries (as well as single-insert and single-update ones) than the implementations shown here.
+
+---
 
 ## The Problem
 
