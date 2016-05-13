@@ -2,6 +2,8 @@ Does your app have to frequently insert more than one record of the same type? O
 
 I used the word boost in the title, because the approach suggested here can improve your app's interaction with the database by more than 10 times, depending on the situation.
 
+**NOTE:** Version 4.1.0 of the library introduced [`helpers` namespace] that offers a more generic and flexible way of generating multi-insert and multi-update queries (as well as single-insert and single-update ones) than the implementations shown here.
+
 ## The Problem
 
 At least in 99% of all cases you will find the following to be true:
@@ -100,6 +102,8 @@ db.none('INSERT INTO Users(name, age) VALUES $1', Inserts('$1, $2', users))
 
 It is important to note that when executing an insert like this, you do not need a transaction, because if one set of insert values fails, no records will be inserted.
 
+**NOTE:** Version 4.1.0 of the library introduced [`helpers` namespace] that offers a better (more flexible and reliable) way to generate multi-insert queries.
+
 ##### Results
 
 Below are some performance results that I got on my local PC. All numbers are given in milliseconds.
@@ -191,5 +195,8 @@ As for the numbers, you might wonder, how many queries does it take for this kin
 
 With all said and done, it is so nice to know that when you suddenly need to improve performance of your database service, you now know one kind of change that will make a real impact.
 
+See also: [`helpers` namespace] - a newer and better way of generating multi-insert and multi-update queries.
+
+[`helpers` namespace]:https://github.com/vitaly-t/pg-promise/tree/master/lib/helpers
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
