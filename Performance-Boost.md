@@ -200,6 +200,6 @@ With all said and done, it is so nice to know that when you suddenly need to imp
 
 See also: [`helpers` namespace] - a newer and better way of generating insert and update queries.
 
-[`helpers` namespace]:https://github.com/vitaly-t/pg-promise/tree/master/lib/helpers
+[`helpers` namespace]:http://vitaly-t.github.io/pg-promise/helpers.html
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
