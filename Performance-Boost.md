@@ -105,7 +105,7 @@ db.none('INSERT INTO Users(name, age) VALUES $1', Inserts('$1, $2', users))
 
 It is important to note that when executing an insert like this, you do not need a transaction, because if one set of insert values fails, no records will be inserted.
 
-**NOTE:** Version 4.1.0 of the library introduced [`helpers` namespace] that offers a better (more flexible and reliable) way to generate multi-insert queries.
+**NOTE:** Version 4.1.0 of the library introduced [`helpers` namespace] that offers a better (more flexible and reliable) way to generate such queries.
 
 ##### Results
 
@@ -198,7 +198,7 @@ As for the numbers, you might wonder, how many queries does it take for this kin
 
 With all said and done, it is so nice to know that when you suddenly need to improve performance of your database service, you now know one kind of change that will make a real impact.
 
-See also: [`helpers` namespace] - a newer and better way of generating multi-insert and multi-update queries.
+See also: [`helpers` namespace] - a newer and better way of generating insert and update queries.
 
 [`helpers` namespace]:https://github.com/vitaly-t/pg-promise/tree/master/lib/helpers
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
