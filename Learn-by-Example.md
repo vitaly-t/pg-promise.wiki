@@ -73,7 +73,7 @@ db.one("insert into users(name, active) values($1, $2) returning id",
         console.log(data.id); // print new user id;
     })
     .catch(function (error) {
-        console.log("ERROR:", error); // print error;
+        console.log("ERROR:", error.message || error); // print error;
     });
 ```
 See: [one]
@@ -85,7 +85,7 @@ db.func('myFuncName', [123, new Date()])
         console.log("DATA:", data); // print data;
     })
     .catch(function (error) {
-        console.log("ERROR:", error); // print the error;
+        console.log("ERROR:", error.message || error); // print the error;
     });
 ```
 See: [func]
@@ -96,7 +96,7 @@ db.proc('myProcName', [123, new Date()])
         console.log("DATA:", data); // print data, if any;
     })
     .catch(function (error) {
-        console.log("ERROR:", error); // print the error;
+        console.log("ERROR:", error.message || error); // print the error;
     });
 ```
 See: [proc]
@@ -133,7 +133,7 @@ db.result("delete from users where active = $1", false)
         console.log(result.rowCount); // print how many records were deleted;
     })
     .catch(function (error) {
-        console.log("ERROR:", reason); // print error;
+        console.log("ERROR:", error.message || error);
     });
 ```
 See: [result]
@@ -159,7 +159,7 @@ db.any("select * from users where created < $1 and active = $2", [new Date(), tr
         console.log("DATA:", data); // print data;
     })
     .catch(function (error) {
-        console.log("ERROR:", error); // print the error;
+        console.log("ERROR:", error.message || error); // print the error;
     });
 ```
 
@@ -177,7 +177,7 @@ db.any("select * from users where name = ${name} and active = $/active/",
         console.log("DATA:", data); // print data;
     })
     .catch(function (error) {
-        console.log("ERROR", error); // print the error;
+        console.log("ERROR:", error.message || error); // print the error;
     });
 ```
 Property with name `this` refers to the formatting object itself, to be injected as a JSON-formatted string (see [this reference](https://github.com/vitaly-t/pg-promise#this-reference)).
@@ -359,7 +359,7 @@ db.tx(function (t) {
         // success;
     })
     .catch(function (error) {
-        // error;
+        console.log("ERROR:", error.message || error);
     });
 ```
 
@@ -379,7 +379,7 @@ db.tx(function (t) {
         console.log(data[1].id); // print new event id;
     })
     .catch(function (error) {
-        // error;    
+        console.log("ERROR:", error.message || error);    
     });
 ```
 
@@ -405,7 +405,7 @@ db.tx(function (t1) {
         console.log(data[2][1].id); // print new event id;
     })
     .catch(function (error) {
-        // error;    
+        console.log("ERROR:", error.message || error);
     });
 ```
 NOTE: You can use `this` instead of parameters `t1` and `t2`.
@@ -443,7 +443,7 @@ db.tx(function (t) {
         // success;
     })
     .catch(function (error) {
-        // error;
+        console.log("ERROR:", error.message || error);
     });
 ```
 The same example, but using ES6 generators, and with preset `limit`:
@@ -460,7 +460,7 @@ db.tx(t=> {
         // success;
     })
     .catch(function (error) {
-        // error;
+        console.log("ERROR:", error.message || error);
     });
 ```
 
@@ -491,7 +491,7 @@ db.stream(qs, function (s) {
             "Duration in milliseconds:", data.duration);
     })
     .catch(function (error) {
-        // error;
+        console.log("ERROR:", error.message || error);
     });
 ```
 This can be very useful for large data outputs, like table exports. See [stream].
@@ -528,7 +528,7 @@ db.tx(function () {
         console.log("DATA:", data);
     })
     .catch(function (error) {
-        console.log("ERROR:", error);
+        console.log("ERROR:", error.message || error);
     });
 ```
 
@@ -555,7 +555,7 @@ db.stream(qs, function (s) {
         // success;
     })
     .catch(function (error) {
-        // error;
+        console.log("ERROR:", error.message || error);
     });
 ```
 
@@ -572,7 +572,7 @@ db.any("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
         // success;
     })
     .catch(function (error) {
-        // error;
+        console.log("ERROR:", error.message || error);
     });
 ```
 * by overriding the type (v.3.2.1 and later):
@@ -582,7 +582,7 @@ db.any("SELECT * FROM table WHERE id IN ($1:csv)", [data])
         // success;
     })
     .catch(function (error) {
-        // error;
+        console.log("ERROR:", error.message || error);
     });
 ```
 NOTE: With this approach `data` has to be inside an array.
@@ -595,7 +595,7 @@ db.none("insert into test values($1, $2, $3, $4)", [123, NaN, 1/0, -1/0])
         // success;
     })
     .catch(function (error) {
-        // error;
+        console.log("ERROR:", error.message || error);
     });
 // This will execute the following query:
 // insert into test values(123, 'NaN', '+Infinity', '-Infinity')
@@ -614,7 +614,7 @@ fs.readFile('image.jpg', 'hex', function (err, imgData) {
             // success;
         })
         .catch(function (error) {
-            // error;
+            console.log("ERROR:", error.message || error);
         });
 });
 ```
@@ -631,7 +631,7 @@ fs.readFile('image.jpg', function (err, imgData) {
             // success;
         })
         .catch(function (error) {
-            // error;
+            console.log("ERROR:", error.message || error);
         });
 });
 ```
@@ -652,7 +652,7 @@ db.none("insert into users(info) values($1)", [user])
         // success;
     })
     .catch(function (error) {
-        // error;
+        console.log("ERROR:", error.message || error);
     });
 ```
 * as an object property:
@@ -664,7 +664,7 @@ db.none("insert into users(info) values(${obj})", {
         // success;
     })
     .catch(function (error) {
-        // error;
+        console.log("ERROR:", error.message || error);
     });
 ```
 * via [`this` reference](https://github.com/vitaly-t/pg-promise#this-reference):
@@ -674,7 +674,7 @@ db.none("insert into users(info) values(${this})", user)
         // success;
     })
     .catch(function (error) {
-        // error;
+        console.log("ERROR:", error.message || error);
     });
 ```
 
