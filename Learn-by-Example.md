@@ -1,6 +1,6 @@
 This tutorial is to be used for quick reference and to help first time users get started right away. For complete overview of the library use the [official documentation](https://github.com/vitaly-t/pg-promise).
 
-* [Basics](#basics)
+* [Basics](#basics)ta
   - [Simple SELECT](#simple-select)
   - [Simple INSERT](#simple-insert)
   - [INSERT with Result](#insert-with-result)
@@ -318,7 +318,7 @@ db.task(function (t) {
         // success;
     })
     .catch(function (error) {
-        // error;    
+        console.log("ERROR:", error.message || error);    
     });
 ```
 The same example, using [ES6 generators]:
@@ -333,7 +333,7 @@ db.task(function * (t) {
         // success;
     })
     .catch(function (error) {
-        // error;
+        console.log("ERROR:", error.message || error);
     });
 ```
 A [task](https://github.com/vitaly-t/pg-promise#tasks) is very similar to a transaction, without the `BEGIN`->`COMMIT`/`ROLLBACK` part.
