@@ -69,6 +69,7 @@ function Inserts(template, data) {
     };
 }
 ``` 
+See method [helpers.insert] as a better alternative.
 
 With the help of this custom type we can automatically generate inserts using either [Named Parameters] or regular formatting variables `$1`, `$2`, etc. See the examples below.
 
@@ -200,6 +201,7 @@ With all said and done, it is so nice to know that when you suddenly need to imp
 
 See also: [`helpers` namespace] - a newer and better way of generating insert and update queries.
 
+[helpers.insert]:http://vitaly-t.github.io/pg-promise/helpers.html#.insert
 [`helpers` namespace]:http://vitaly-t.github.io/pg-promise/helpers.html
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
 [Custom Type Formatting]:https://github.com/vitaly-t/pg-promise#custom-type-formatting
