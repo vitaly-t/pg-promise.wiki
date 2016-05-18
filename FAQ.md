@@ -70,13 +70,13 @@ SELECT * FROM table WHERE field1 = 'one' AND field2 = 123
 ---
 #### Why use method `batch` instead of `promise.all`?
 
-When executing queries via methods [task] or [tx], it is done against the connection those methods automatically allocate and release.
+When executing queries via methods [task] or [tx], it is done with a shared connection those methods automatically allocate and release.
 
-If your call into `promise.all` rejects, the containing method ([task] or [tx]) releases the connection. Any query request that hasn't been settled yet will continue executing against the released connection, resulting in errors.
+If your call into `promise.all` rejects, the containing method ([task] or [tx]) releases the shared connection. Any query request that hasn't been settled yet will continue executing against the released connection, resulting in errors.
 
 The most typical error in this case is: `Loose request outside an expired connection.`
 
-It is quintessential to settle all the promises-queries created within your task or transaction, before the connection is released, which is exactly what method [batch] does.
+It is quintessential to settle all the promises-queries created within your task or transaction, before the connection is released, which is exactly what method [batch] makes sure of, by settling all the promises.
 
 [Native Bindings]:https://github.com/brianc/node-postgres#native-bindings
 [pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
