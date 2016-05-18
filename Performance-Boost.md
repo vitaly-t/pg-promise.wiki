@@ -3,7 +3,7 @@ Does your app have to frequently insert more than one record of the same type? O
 I used the word boost in the title, because the approach suggested here can improve your app's interaction with the database by more than 10 times, depending on the situation.
 
 ---
-**NOTE:** Version 4.1.0 of the library introduced [`helpers` namespace] that offers a more generic and flexible way of generating multi-insert and multi-update queries (as well as single-insert and single-update ones) than the implementations shown here.
+**NOTE:** Version 4.1.0 of the library introduced [`helpers` namespace] that offers a more generic and flexible way of generating multi-row `INSERT` and `UPDATE` queries (as well as single-row ones) than the implementations shown here.
 
 ---
 
@@ -106,7 +106,7 @@ db.none('INSERT INTO Users(name, age) VALUES $1', Inserts('$1, $2', users))
 
 It is important to note that when executing an insert like this, you do not need a transaction, because if one set of insert values fails, no records will be inserted.
 
-**NOTE:** Version 4.1.0 of the library introduced [`helpers` namespace] that offers a better (more flexible and reliable) way to generate such queries. See also: [Multi-value insert with pg-promise](http://stackoverflow.com/questions/37300997/multi-value-insert-with-pg-promise).
+**NOTE:** Version 4.1.0 of the library introduced [`helpers` namespace] that offers a better (more flexible and reliable) way to generate such queries. See also: [Multi-row insert with pg-promise](http://stackoverflow.com/questions/37300997/multi-row-insert-with-pg-promise).
 
 ##### Results
 
