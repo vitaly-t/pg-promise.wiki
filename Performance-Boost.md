@@ -106,7 +106,7 @@ db.none('INSERT INTO Users(name, age) VALUES $1', Inserts('$1, $2', users))
 
 It is important to note that when executing an insert like this, you do not need a transaction, because if one set of insert values fails, no records will be inserted.
 
-**NOTE:** Version 4.1.0 of the library introduced [`helpers` namespace] that offers a better (more flexible and reliable) way to generate such queries.
+**NOTE:** Version 4.1.0 of the library introduced [`helpers` namespace] that offers a better (more flexible and reliable) way to generate such queries. See also: [Multi-value insert with pg-promise](http://stackoverflow.com/questions/37300997/multi-value-insert-with-pg-promise).
 
 ##### Results
 
