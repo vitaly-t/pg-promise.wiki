@@ -72,7 +72,7 @@ SELECT * FROM table WHERE field1 = 'one' AND field2 = 123
 
 When executing queries via methods [task] or [tx], it is done with a shared connection those methods automatically allocate and release.
 
-If your call into `promise.all` rejects, the containing method ([task] or [tx]) releases the shared connection. Any query request that hasn't been settled yet will continue executing against the released connection, resulting in errors.
+If your call into `promise.all` rejects, the containing method ([task] or [tx]) releases the shared connection at once. Any query request that hasn't been settled yet will continue executing against the released connection, resulting in errors.
 
 The most typical error in this case is: `Loose request outside an expired connection.`
 
