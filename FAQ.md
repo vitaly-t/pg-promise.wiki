@@ -76,7 +76,7 @@ If your call into `promise.all` rejects, the containing method ([task] or [tx]) 
 
 The most typical error in this case is: `Loose request outside an expired connection.`
 
-It is quintessential to settle all the queries created within your task or transaction, before releasing the connection, which is exactly what method [batch] does for an array of promises.
+It is quintessential to settle all the promises-queries created within your task or transaction, before the connection is released, which is exactly what method [batch] does.
 
 [Native Bindings]:https://github.com/brianc/node-postgres#native-bindings
 [pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
