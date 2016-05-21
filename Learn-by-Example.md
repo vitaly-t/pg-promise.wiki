@@ -2,7 +2,7 @@ This tutorial is to be used for quick reference and to help first time users get
 
 * [Basics](#basics)ta
   - [Simple SELECT](#simple-select)
-  - [Simple INSERT](#simple-insert)
+  - [Simple INSERT](#simple-insert)affe
   - [INSERT with Result](#insert-with-result)
   - [Functions & Procedures](#functions--procedures)
   - [Prepared Statements](#prepared-statements)
@@ -126,7 +126,7 @@ See also: [PreparedStatement], [QueryFile].
 
 #### Raw Result
 
-When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L8)(number of affected rows) or the [field details](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L11), use method `result(query, values)` to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object passed from [PG](https://github.com/brianc/node-postgres).
+When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L8) (number of affected rows) or the [field details](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L11), use method `result(query, values)` to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object passed from [PG](https://github.com/brianc/node-postgres).
 ```javascript
 // delete all inactive users;
 db.result("delete from users where active = $1", false)
