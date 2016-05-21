@@ -691,7 +691,7 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [stream]:http://vitaly-t.github.io/pg-promise/Database.html#.stream
 [batch]:http://vitaly-t.github.io/pg-promise/Task.html#.batch
 [sequence]:http://vitaly-t.github.io/pg-promise/Task.html#.sequence
-[page]:[batch]:http://vitaly-t.github.io/pg-promise/Task.html#.page
+[page]:http://vitaly-t.github.io/pg-promise/Task.html#.page
 [Generators]:https://github.com/vitaly-t/pg-promise#generators
 [ES6 generators]:https://github.com/vitaly-t/pg-promise#generators
 [Performance Boost]:https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost
