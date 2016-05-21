@@ -41,9 +41,7 @@ There is also a generic [query] method, plus specialized methods: [result], [tas
 
 The protocol is fully customizable / extendable via event [extend].
 
-You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/master/examples) for a quick copy'n paste of the code snippets provided here.
-
-For all recommended reads see the [project's WiKi](https://github.com/vitaly-t/pg-promise/wiki).
+You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/master/examples) for a quick copy'n paste of the code snippets provided here. For all recommended reads see the [project's WiKi](https://github.com/vitaly-t/pg-promise/wiki).
 
 #### Simple SELECT
 ```javascript
