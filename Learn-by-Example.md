@@ -39,6 +39,8 @@ Query method names reflect how many rows the query is expected to return: [none]
 
 There is also a generic [query] method, plus specialized methods: [result], [task], [tx] and [stream]. And while inside a task or transaction, there are additional methods [batch], [sequence] and [page].
 
+The protocol is extendable via event [extend].
+
 You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/master/examples) for a quick copy'n paste of the code snippets provided here.
 
 For all recommended reads see the [project's WiKi](https://github.com/vitaly-t/pg-promise/wiki).
