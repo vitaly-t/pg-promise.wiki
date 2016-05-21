@@ -35,7 +35,9 @@ This tutorial is to be used for quick reference and to help first time users get
 
 ## Basics
 
-Query method names of the library denote the expected result from the query: [query] - generic, [none], [one], [many], [oneOrNone], [manyOrNone] = [any] and [result]. Higher-level methods include: [task], [tx] and [stream].
+Query method names reflect how many rows the query is expected to return: [none], [one], [many], [oneOrNone], [manyOrNone] = [any]. Do not confuse it with the number of rows affected by the query, which is a different thing.
+
+There is also a generic [query] method, plus specialized methods: [result], [task], [tx] and [stream].
 
 You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/master/examples) for a quick copy'n paste of the code snippets provided here.
 
