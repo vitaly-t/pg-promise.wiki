@@ -4,7 +4,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Simple SELECT](#simple-select)
   - [Simple INSERT](#simple-insert)
   - [INSERT with Result](#insert-with-result)
-  - [Functions & Procedures](#functions--procedures)
+  - [Functions & Procedures](#functions--procedures)ins
   - [Prepared Statements](#prepared-statements)
   - [Raw Result](#raw-result)
 * [Parameters](#parameters)
@@ -603,24 +603,7 @@ db.none("insert into test values($1, $2, $3, $4)", [123, NaN, 1/0, -1/0])
 ```
 
 #### INSERT Binary
-```js
-var fs = require('fs');
 
-// read in image in hex format:
-fs.readFile('image.jpg', 'hex', function (err, imgData) {
-    var data = '\\x' + imgData; // indicate a hex string;
-    // inserting data into column 'img' of type 'bytea':
-    db.none('insert into images(img) values ($1)', data)
-        .then(function () {
-            // success;
-        })
-        .catch(function (error) {
-            console.log("ERROR:", error.message || error);
-        });
-});
-```
-
-Starting from version 3.4.0, type `Buffer` is automatically converted into a hex string compatible with PostgreSQL type `bytea`, and the same example can be simplified as follows:
 ```js
 var fs = require('fs');
 
