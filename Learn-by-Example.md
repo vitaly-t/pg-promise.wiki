@@ -3,7 +3,7 @@ This tutorial is to be used for quick reference and to help first time users get
 * [Basics](#basics)ta
   - [Simple SELECT](#simple-select)affe
   - [Simple INSERT](#simple-insert)affe
-  - [INSERT with Result](#insert-with-result)
+  - [INSERT with Result](#insert-with-result)aff
   - [Functions & Procedures](#functions--procedures)
   - [Prepared Statements](#prepared-statements)
   - [Raw Result](#raw-result)
@@ -131,6 +131,7 @@ When you want to access the original [Result](https://github.com/brianc/node-pos
 // delete all inactive users;
 db.result("delete from users where active = $1", false)
     .then(function (result) {
+        // rowCount = number of rows affected by the query
         console.log(result.rowCount); // print how many records were deleted;
     })
     .catch(function (error) {
