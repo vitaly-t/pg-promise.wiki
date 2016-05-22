@@ -1,5 +1,3 @@
-### Complete connection syntax
-
 * Configuration Object:
 
 ```js
