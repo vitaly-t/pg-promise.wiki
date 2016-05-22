@@ -33,6 +33,6 @@ postgres://username:password@host:port/database?ssl=false&application_name=name
 * Socket Connection String:
 
 ```
-socket://username:password@host:port/database?ssl=true&application_name=name
+socket://username:password@host:port/database?ssl=false&application_name=name
 &client_encoding=encoding&fallback_application_name=fallback
 ```
