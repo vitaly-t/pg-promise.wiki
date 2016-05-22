@@ -1,7 +1,7 @@
 **Configuration Object**
 
 ```js
-var cn = {
+{
     host: 'localhost',       // server name or IP address
     port: 5432,              // server port number
     database: 'my_db_name',  // database name
