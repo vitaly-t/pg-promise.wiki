@@ -23,5 +23,15 @@ var cn = {
 
 For all default values see [pg.defaults](https://github.com/brianc/node-postgres/blob/master/lib/defaults.js)
 
-* Connection String:
+* Standard Connection String:
 
+```
+postgres://username:password@host:port/database?ssl=false&application_name=name&fallback_application_name=name
+```
+
+* Socket Connection String:
+
+```
+socket://username:password@host:port/database?ssl=true&application_name=name&client_encoding=encoding&
+fallback_application_name=fallback
+```
