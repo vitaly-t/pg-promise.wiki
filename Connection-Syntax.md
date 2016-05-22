@@ -1,3 +1,6 @@
+Database connection syntax, exactly as supported by [node-postgres], nothing extra.
+
+
 **Configuration Object**
 
 ```js
@@ -34,3 +37,5 @@ postgres://username:password@host:port/database?ssl=false&application_name=name
 socket://username:password@host:port/database?ssl=false&application_name=name
 &client_encoding=encoding&fallback_application_name=fallback
 ```
+
+[node-postgres]:https://github.com/brianc/node-postgres
