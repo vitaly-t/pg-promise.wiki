@@ -2,6 +2,7 @@
 
 * Configuration Object:
 
+```js
 var cn = {
     host: 'localhost',       // server name or IP address
     port: 5432,              // server port number
@@ -18,6 +19,7 @@ var cn = {
     fallback_application_name: undefined,
     isDomainSocket: false
 };
+```
 
 For all default values see [pg.defaults](https://github.com/brianc/node-postgres/blob/master/lib/defaults.js)
 
