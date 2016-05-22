@@ -2,7 +2,24 @@
 
 * Configuration Object:
 
+var cn = {
+    host: 'localhost',       // server name or IP address
+    port: 5432,              // server port number
+    database: 'my_db_name',  // database name
+    user: 'user_name',       // user name
+    password: 'password',    // user password
+
+    // advanced properties:
+
+    ssl: false,
+    binary: false,
+    client_encoding: "",
+    application_name: undefined,
+    fallback_application_name: undefined,
+    isDomainSocket: false
+};
+
+For all default values see [pg.defaults](https://github.com/brianc/node-postgres/blob/master/lib/defaults.js)
+
 * Connection String:
-
-
 
