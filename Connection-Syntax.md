@@ -37,6 +37,6 @@ postgres://username:password@host:port/database?ssl=false&application_name=name
 socket://username:password@host:port/database?ssl=false&application_name=name
 &client_encoding=encoding&fallback_application_name=name
 ```
-See also: [Source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
+See also: [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
 
 [node-postgres]:https://github.com/brianc/node-postgres
