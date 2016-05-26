@@ -9,3 +9,6 @@ The callback would take parameters:
 
 I need to find out if there is any performance benefit in using the events sub-system of the `pg` library.
 
+UPDATE: According to the following, it is not worth it: https://github.com/brianc/node-postgres/issues/814
+
+
