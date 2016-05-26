@@ -470,6 +470,8 @@ Note that we use `this.any` as opposed to `this.none` only because `this.none` r
 
 For super-massive transactions support (millions of queries), see chapter [Synchronous Transactions](https://github.com/vitaly-t/pg-promise#synchronous-transactions). 
 
+**UPDATE:** Article [Performance Boost] offers a newer and way better-performing approach.
+
 ## Streaming
 
 #### From Database
