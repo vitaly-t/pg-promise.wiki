@@ -6,3 +6,6 @@ The callback would take parameters:
 
 * `row` - the row received
 * `index` - row index
+
+I need to find out if there is any performance benefit in using the events sub-system of the `pg` library.
+
