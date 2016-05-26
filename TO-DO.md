@@ -1,0 +1,8 @@
+Consider extending method `result` with the third optional parameter - a callback function.
+
+When specified, it would change the way query is executed, relying on events `row` + `end` + `error` instead.
+
+The callback would take parameters:
+
+* `row` - the row received
+* `index` - row index
