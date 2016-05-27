@@ -24,12 +24,6 @@ postgres://username:password@host:port/database?ssl=false&application_name=name
 &fallback_application_name=name
 ```
 
-**Socket Connection String**
-
-```
-socket://username:password@host:port/database?ssl=false&application_name=name
-&client_encoding=encoding&fallback_application_name=name
-```
 See also: [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
 
 [node-postgres]:https://github.com/brianc/node-postgres
