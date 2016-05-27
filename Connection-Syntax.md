@@ -3,24 +3,17 @@ Database connection syntax, exactly as supported by [node-postgres], nothing ext
 
 **Configuration Object**
 
-```js
-{
-    host: 'localhost',       // server name or IP address
-    port: 5432,              // server port number
-    database: 'my_db_name',  // database name
-    user: 'user_name',       // user name
-    password: 'password',    // user password
-
-    // advanced properties:
-
-    ssl: false,
-    binary: false,
-    client_encoding: "",
-    application_name: undefined,
-    fallback_application_name: undefined,
-    isDomainSocket: false
-};
-```
+- _string_ **host** - server name or IP address
+- _number_ **port** - server port number
+- _string_ **database** - database name
+- _string_ **user** - user name
+- _string_ **password** - user password
+- _boolean_ **ssl** - use SSL
+- _boolean_ **binary**
+- _string_ **client_encoding**
+- _string_ **application_name**
+- _string_ **fallback_application_name**
+- _number_ **poolSize**
 
 For all default values see [pg.defaults](https://github.com/brianc/node-postgres/blob/master/lib/defaults.js)
 
