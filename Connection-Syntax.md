@@ -26,7 +26,8 @@ postgres://username:password@host:port/database?ssl=false&application_name=name
 
 See also:
 
-* [Socket Connection](https://github.com/brianc/node-postgres/wiki/pg#parameters)
+* [Connection Parameters](https://github.com/brianc/node-postgres/wiki/Client#parameters)
+* [Socket Connections](https://github.com/brianc/node-postgres/wiki/pg#parameters)
 * [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
 
 
