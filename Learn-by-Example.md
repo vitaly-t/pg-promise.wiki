@@ -45,7 +45,7 @@ You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/
 
 #### Simple SELECT
 ```javascript
-db.any("select * from users where active=$1", true)
+db.any("select * from users where active=$1", [true])
     .then(function (data) {
         // success;
     })
