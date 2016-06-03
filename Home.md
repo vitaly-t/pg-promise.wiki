@@ -2,7 +2,7 @@
 
 [Performance Boost](https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost) - query performance optimization.
 
-[SQL Files](https://github.com/vitaly-t/pg-promise/wiki/SQL-Files) - organizing your SQL files.
+[SQL Files](https://github.com/vitaly-t/pg-promise/wiki/SQL-Files) - organizing your external SQL files.
 
 [Protocol API](http://vitaly-t.github.io/pg-promise) - API documentation of the library.
 
