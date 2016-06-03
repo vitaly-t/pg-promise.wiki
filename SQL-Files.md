@@ -10,7 +10,7 @@ All those examples use a statically defined structure mapped to external SQL fil
 
 However, if your project uses large number of SQL files, maintaining a statically defined map of those may become cumbersome. 
 
-Namespace [utils] offers methods for automatically generating a **camelized** SQL map from a directory with SQL files, presumably organized according to your database logic.
+Namespace [utils] offers methods for automatically generating a **camelized** SQL map from a directory with SQL files, supposedly organized according to your database logic.
 
 You can either implement a custom SQL map generation, with the help of methods [enumSql] and [objectToCode], or use the high-level [buildSqlModule] method that can generate a complete SQL module automatically, like the one shown below:
 
