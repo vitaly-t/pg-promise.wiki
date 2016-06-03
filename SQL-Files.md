@@ -1,4 +1,4 @@
-This document is a high-level guideline for use of external SQL files in your project.
+This document is a guideline for use of external SQL files in your project.
 
 ---
 
