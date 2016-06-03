@@ -50,6 +50,16 @@ module.exports = {
     drop: load("../sql/drop.sql")
 ```
 
+You would only need to add your own `loadSql.js`, similar to this:
+
+```js
+var QueryFile = require('pg-promise').QueryFile;
+
+module.exports = function(file) {
+    return new QueryFile(file, {minify: true});
+};
+```
+
 See also: [Automatic SQL Trees](https://github.com/vitaly-t/pg-promise/issues/153)
 
 [buildSqlModule]:http://vitaly-t.github.io/pg-promise/utils.html#.buildSqlModule
