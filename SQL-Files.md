@@ -8,7 +8,7 @@ Type [QueryFile] is your main tool for using external SQL files, which is direct
 
 All those examples use a statically defined structure mapped to external SQL files.
 
-However, if you are working on a large project that uses large number of SQL files, maintaining a statically defined map of those may becomes cumbersome. 
+However, if your project uses large number of SQL files, maintaining a statically defined map of those may become cumbersome. 
 
 Namespace [utils] has methods for automatically generating a **camelized** SQL map from a directory with SQL files, which should be organized according to your database logic.
 
