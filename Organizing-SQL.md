@@ -8,7 +8,11 @@ All those examples use a statically defined structure mapped to external SQL fil
 
 Namespace [utils] has methods for automatically generating an SQL map from a directory with SQL files, which should have them organized according to your database logic.
 
+You can either implement a custom SQL map generation, with the help of methods [enumSql] and [objectToCode], or use the high-level method [buildSqlModule] that can generate a complete SQL module automatically.
 
+[buildSqlModule]:http://vitaly-t.github.io/pg-promise/utils.html#.buildSqlModule
+[objectToCode]:http://vitaly-t.github.io/pg-promise/utils.html#.objectToCode
+[enumSql]:http://vitaly-t.github.io/pg-promise/utils.html#.enumSql
 [QueryFile]:http://vitaly-t.github.io/pg-promise/QueryFile.html
 [Query Files]:https://github.com/vitaly-t/pg-promise#query-files
 [pg-promise-demo]:https://github.com/vitaly-t/pg-promise-demo
