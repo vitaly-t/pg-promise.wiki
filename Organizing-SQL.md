@@ -8,7 +8,7 @@ All those examples use a statically defined structure mapped to external SQL fil
 
 Namespace [utils] has methods for automatically generating an SQL map from a directory with SQL files, organized according to your database logic.
 
-You can either implement a custom SQL map generation, with the help of methods [enumSql] and [objectToCode], or use the high-level [buildSqlModule] method that can generate a complete SQL module automatically, like shown in the example below.
+You can either implement a custom SQL map generation, with the help of methods [enumSql] and [objectToCode], or use the high-level [buildSqlModule] method that can generate a complete SQL module automatically, like the one shown below:
 
 ```js
 /////////////////////////////////////////////////////////////////////////
