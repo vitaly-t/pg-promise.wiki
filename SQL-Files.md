@@ -12,7 +12,7 @@ However, if your project uses large number of SQL files, maintaining a staticall
 
 Namespace [utils] offers methods for automatically generating a **camelized** SQL map from a directory with SQL files, supposedly organized according to your database logic.
 
-You can either implement a custom SQL map generation, with the help of methods [enumSql] and [objectToCode], or use the high-level [buildSqlModule] method to automatically generate a complete SQL module, like the one shown below:
+You can either implement a custom SQL map generation, with the help of methods [enumSql] and [objectToCode], or use the high-level [buildSqlModule] method to automatically generate a complete module, like the one shown below:
 
 ```js
 /////////////////////////////////////////////////////////////////////////
