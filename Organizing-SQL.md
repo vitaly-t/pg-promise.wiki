@@ -6,7 +6,7 @@ Type [QueryFile] is your main tool for using external SQL files, which is direct
 
 All those examples use a statically defined structure mapped to external SQL files. However, if you are working on a large project that uses large number of SQL files, maintaining a statically defined map of those may becomes cumbersome. 
 
-Namespace [utils] has methods for automatically generating an SQL map from a directory with SQL files, which should have them organized according to your database logic.
+Namespace [utils] has methods for automatically generating an SQL map from a directory with SQL files, organized according to your database logic.
 
 You can either implement a custom SQL map generation, with the help of methods [enumSql] and [objectToCode], or use the high-level method [buildSqlModule] that can generate a complete SQL module automatically, like shown in the example below.
 
