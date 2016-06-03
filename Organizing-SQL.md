@@ -4,9 +4,12 @@ In a small project one usually starts with in-code queries, then moving them int
 
 Type [QueryFile] is your main tool for using external SQL files, which is directly supported by all query methods of the library. For more examples see [Query Files] chapter and [pg-promise-demo].
 
-All those examples use a statically defined structure mapped to external SQL files. However, if you are working on a large project that uses large number of SQL files, maintaining a statically defined map for those may becomes cumbersome.
+All those examples use a statically defined structure mapped to external SQL files. However, if you are working on a large project that uses large number of SQL files, maintaining a statically defined map of those may becomes cumbersome. 
+
+Namespace [utils] has methods for automatically generating an SQL map from a directory with SQL files.
 
 [QueryFile]:http://vitaly-t.github.io/pg-promise/QueryFile.html
 [Query Files]:https://github.com/vitaly-t/pg-promise#query-files
 [pg-promise-demo]:https://github.com/vitaly-t/pg-promise-demo
+[utils]:http://vitaly-t.github.io/pg-promise/utils.html
 
