@@ -627,7 +627,11 @@ db.connect({direct: true})
         console.log('Connection error:', error);
     });
 ```
-i.e. the difference is that we use `{direct: true}` to create a separate `Client`, plus we never release the connection. However, we can still call `sco.done()` at some point, if we want to shut down the channel, in case it needs to be re-created, for example. See also: [connect].
+i.e. the difference is that we use `{direct: true}` to create a separate `Client`, plus we never release the connection. 
+
+However, we can still call `sco.done()` at some point, if we want to shut down the channel. For example, if the physical connection fails, you will need to re-create the connection and set up your listeners again.
+
+See also: [connect].
 
 #### WHERE col IN (values)
 ```js
