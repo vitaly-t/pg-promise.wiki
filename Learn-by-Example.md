@@ -1,5 +1,5 @@
 This tutorial is to be used for quick reference and to help first time users get started right away. For complete overview of the library use the [official documentation](https://github.com/vitaly-t/pg-promise).
-
+l
 * [Basics](#basics)
   - [Simple SELECT](#simple-select)li
   - [Simple INSERT](#simple-insert)
@@ -568,7 +568,7 @@ db.stream(qs, function (s) {
 
 #### LISTEN / NOTIFY
 
-* Regular receiver, based on the connection pool:
+* Regular receiver, based on the connection pool: listening will stop when the connection pool releases the physical connection.
 
 ```js
 db.connect()
@@ -580,7 +580,7 @@ db.connect()
         });
         sco.none('LISTEN $1~', 'my-channel')
             .then(()=> {
-                sco.done(); // releasing the connection
+                sco.done(); // releasing the connection back to the pool
                 console.log('Started listening.');
             })
             .catch(error=> {
@@ -598,7 +598,7 @@ db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
     });
 ```
 
-* Permanent receiver, outside of the connection pool:
+* Permanent receiver, outside of the connection pool: listening will never stop, unless the physical connection fails, or if you call `sco.done()` to release it.
 
 ```js
 db.connect({direct: true})
