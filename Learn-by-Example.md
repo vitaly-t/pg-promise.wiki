@@ -5,7 +5,7 @@ l
   - [Simple INSERT](#simple-insert)
   - [INSERT with Result](#insert-with-result)lis
   - [Functions & Procedures](#functions--procedures)
-  - [Prepared Statements](#prepared-statements)li
+  - [Prepared Statements](#prepared-statements)lil
   - [Raw Result](#raw-result)l
 * [Parameters](#parameters)
   - [Single Parameter](#single-parameter)
@@ -568,7 +568,7 @@ db.stream(qs, function (s) {
 
 #### LISTEN / NOTIFY
 
-* Regular receiver, based on the connection pool: listening will stop when the connection pool releases the physical connection, due to inactivity or a connectivity error.
+* Regular listener, based on the connection pool: listening will stop when the connection pool releases the physical connection, due to inactivity or a connectivity error.
 
 ```js
 db.connect()
@@ -598,7 +598,7 @@ db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
     });
 ```
 
-* Permanent receiver, outside of the connection pool: listening will never stop, unless the physical connection fails, or if you call `sco.done()` to release it.
+* Permanent listener, outside of the connection pool: listening will never stop, unless the physical connection fails, or if you call `sco.done()` to release it.
 
 ```js
 db.connect({direct: true})
