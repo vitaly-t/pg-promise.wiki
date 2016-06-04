@@ -1,12 +1,12 @@
 This tutorial is to be used for quick reference and to help first time users get started right away. For complete overview of the library use the [official documentation](https://github.com/vitaly-t/pg-promise).
 l
 * [Basics](#basics)
-  - [Simple SELECT](#simple-select)lilis
+  - [Simple SELECT](#simple-select)
   - [Simple INSERT](#simple-insert)
-  - [INSERT with Result](#insert-with-result)lis
+  - [INSERT with Result](#insert-with-result)
   - [Functions & Procedures](#functions--procedures)
-  - [Prepared Statements](#prepared-statements)lil
-  - [Raw Result](#raw-result)l
+  - [Prepared Statements](#prepared-statements)
+  - [Raw Result](#raw-result)
 * [Parameters](#parameters)
   - [Single Parameter](#single-parameter)
   - [Multiple Parameters](#multiple-parameters)
@@ -618,7 +618,7 @@ db.connect({direct: true})
             });
     });
 
-// Sending notification:
+// Sending a notification:
 db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
     .then(()=> {
         console.log('Notification sent.');
