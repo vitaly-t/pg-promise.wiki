@@ -1,7 +1,7 @@
 This tutorial is to be used for quick reference and to help first time users get started right away. For complete overview of the library use the [official documentation](https://github.com/vitaly-t/pg-promise).
 l
 * [Basics](#basics)
-  - [Simple SELECT](#simple-select)li
+  - [Simple SELECT](#simple-select)lilis
   - [Simple INSERT](#simple-insert)
   - [INSERT with Result](#insert-with-result)lis
   - [Functions & Procedures](#functions--procedures)
@@ -568,7 +568,7 @@ db.stream(qs, function (s) {
 
 #### LISTEN / NOTIFY
 
-* Regular receiver, based on the connection pool: listening will stop when the connection pool releases the physical connection.
+* Regular receiver, based on the connection pool: listening will stop when the connection pool releases the physical connection, due to inactivity or connectivity error.
 
 ```js
 db.connect()
