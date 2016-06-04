@@ -568,7 +568,7 @@ db.stream(qs, function (s) {
 
 #### LISTEN / NOTIFY
 
-* Temporary listener, based on the connection pool: listening will stop when the connection pool releases the physical connection, due to inactivity (see [poolIdleTimeout]) or a connectivity error.
+* Temporary listener, using the connection pool: listening will stop when the connection pool releases the physical connection, due to inactivity (see [poolIdleTimeout]) or a connectivity error.
 
 ```js
 db.connect()
