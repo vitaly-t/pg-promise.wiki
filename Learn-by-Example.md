@@ -27,7 +27,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [Into Database](#into-database)
   - [Mixing Up](#mixing-up)
 * [Other Recipes](#other-recipes)
-  - [LISTEN / NOTIFY](#listen-notify)
+  - [LISTEN / NOTIFY](#listen--notify)
   - [WHERE col IN (values)](#where-col-in-values)
   - [INSERT Special Numbers](#insert-special-numbers)
   - [INSERT Binary](#insert-binary)
