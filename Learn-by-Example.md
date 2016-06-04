@@ -1,7 +1,7 @@
 This tutorial is to be used for quick reference and to help first time users get started right away. For complete overview of the library use the [official documentation](https://github.com/vitaly-t/pg-promise).
 l
 * [Basics](#basics)
-  - [Simple SELECT](#simple-select)
+  - [Simple SELECT](#simple-select)li
   - [Simple INSERT](#simple-insert)
   - [INSERT with Result](#insert-with-result)
   - [Functions & Procedures](#functions--procedures)
@@ -627,7 +627,7 @@ db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
         console.log('NOTIFY error:', error);
     });
 ```
-i.e. the difference is that we use `{direct: true}` to create a separate `Client`, plus we never release the connection. However, we can still call `sco.done()` at some point, if we want to shut down the channel, in case it needs to be re-created, for example.
+i.e. the difference is that we use `{direct: true}` to create a separate `Client`, plus we never release the connection. However, we can still call `sco.done()` at some point, if we want to shut down the channel, in case it needs to be re-created, for example. See also: [connect].
 
 #### WHERE col IN (values)
 ```js
