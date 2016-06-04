@@ -595,7 +595,7 @@ db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
     });
 ```
 
-* Global / static receiver, outside of the connection pool:
+* Permanent receiver, outside of the connection pool:
 
 ```js
 db.connect({direct: true})
@@ -621,7 +621,7 @@ db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
         console.log('NOTIFY error:', error);
     });
 ```
-
+i.e. the difference is passing in `{direct: true}`, to create a separate `Client`, plus we never release the connection. However, we can still call `sco.done()` at some point, if we want to shut down the channel, in case it needs to be re-created, for example.
 
 #### WHERE col IN (values)
 ```js
