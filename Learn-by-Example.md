@@ -575,7 +575,7 @@ db.connect()
     .then(sco=> {
         // sco = shared connection object
         sco.client.on('notification', data => {
-            console.log('RECEIVED:', data);
+            console.log('Received:', data);
             // data.payload = 'my payload string'
         });
         sco.none('LISTEN $1~', 'my-channel')
@@ -612,7 +612,7 @@ db.connect({direct: true})
         // sco = shared connection object, which you can save globally, if you
         // intend to call `sco.done()` at some point later to release the Client
         sco.client.on('notification', data => {
-            console.log('RECEIVED:', data);
+            console.log('Received:', data);
             // data.payload = 'my payload string'
         });
         sco.none('LISTEN $1~', 'my-channel')
