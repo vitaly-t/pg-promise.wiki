@@ -565,7 +565,7 @@ db.stream(qs, function (s) {
 
 ## Other Recipes
 
-#### LISTEN/NOTIFY
+#### LISTEN / NOTIFY
 
 * Regular receiver, based on the connection pool:
 
@@ -594,6 +594,34 @@ db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
         console.log('NOTIFY error:', error);
     });
 ```
+
+* Global / static receiver, outside of the connection pool:
+
+```js
+db.connect({direct: true})
+    .then(sco=> {
+        sco.client.on('notification', function (data) {
+            console.log('RECEIVED:', data);
+        });
+        sco.none('LISTEN $1~', 'my-channel')
+            .then(()=> {
+                console.log('Started listening.');
+            })
+            .catch(error=> {
+                console.log('LISTEN error:', error);
+            });
+    });
+
+// Sending notification:
+db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
+    .then(()=> {
+        console.log('Notification sent.');
+    })
+    .catch(error=> {
+        console.log('NOTIFY error:', error);
+    });
+```
+
 
 #### WHERE col IN (values)
 ```js
