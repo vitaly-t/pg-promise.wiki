@@ -3,7 +3,7 @@ This tutorial is to be used for quick reference and to help first time users get
 * [Basics](#basics)
   - [Simple SELECT](#simple-select)
   - [Simple INSERT](#simple-insert)
-  - [INSERT with Result](#insert-with-result)
+  - [INSERT with Result](#insert-with-result)lis
   - [Functions & Procedures](#functions--procedures)
   - [Prepared Statements](#prepared-statements)
   - [Raw Result](#raw-result)
@@ -622,7 +622,7 @@ db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
         console.log('NOTIFY error:', error);
     });
 ```
-i.e. the difference is passing in `{direct: true}`, to create a separate `Client`, plus we never release the connection. However, we can still call `sco.done()` at some point, if we want to shut down the channel, in case it needs to be re-created, for example.
+i.e. we use `{direct: true}` to create a separate `Client`, plus we never release the connection. However, we can still call `sco.done()` at some point, if we want to shut down the channel, in case it needs to be re-created, for example.
 
 #### WHERE col IN (values)
 ```js
