@@ -590,8 +590,11 @@ db.connect()
     .catch(error=> {
         console.log('Connection error:', error);
     });
+```
 
-// Sending a notification:
+Sending a notification:
+
+```js
 db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
     .then(()=> {
         console.log('Notification sent.');
@@ -622,15 +625,6 @@ db.connect({direct: true})
     })
     .catch(error=> {
         console.log('Connection error:', error);
-    });
-
-// Sending a notification:
-db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
-    .then(()=> {
-        console.log('Notification sent.');
-    })
-    .catch(error=> {
-        console.log('NOTIFY error:', error);
     });
 ```
 i.e. the difference is that we use `{direct: true}` to create a separate `Client`, plus we never release the connection. However, we can still call `sco.done()` at some point, if we want to shut down the channel, in case it needs to be re-created, for example. See also: [connect].
