@@ -1,5 +1,5 @@
 This tutorial is to be used for quick reference and to help first time users get started right away. For complete overview of the library use the [official documentation](https://github.com/vitaly-t/pg-promise).
-l
+
 * [Basics](#basics)
   - [Simple SELECT](#simple-select)
   - [Simple INSERT](#simple-insert)
