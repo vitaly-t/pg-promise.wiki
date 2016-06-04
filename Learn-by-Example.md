@@ -1,7 +1,7 @@
 This tutorial is to be used for quick reference and to help first time users get started right away. For complete overview of the library use the [official documentation](https://github.com/vitaly-t/pg-promise).
 
 * [Basics](#basics)
-  - [Simple SELECT](#simple-select)
+  - [Simple SELECT](#simple-select)li
   - [Simple INSERT](#simple-insert)
   - [INSERT with Result](#insert-with-result)lis
   - [Functions & Procedures](#functions--procedures)
@@ -576,6 +576,7 @@ db.connect()
         // sco = shared connection object
         sco.client.on('notification', function (data) {
             console.log('RECEIVED:', data);
+            // data.payload = 'my payload string'
         });
         sco.none('LISTEN $1~', 'my-channel')
             .then(()=> {
@@ -606,6 +607,7 @@ db.connect({direct: true})
         // intend to call `sco.done()` at some point later to release the Client
         sco.client.on('notification', function (data) {
             console.log('RECEIVED:', data);
+            // data.payload = 'my payload string'
         });
         sco.none('LISTEN $1~', 'my-channel')
             .then(()=> {
