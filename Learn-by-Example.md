@@ -586,6 +586,9 @@ db.connect()
             .catch(error=> {
                 console.log('LISTEN error:', error);
             });
+    })
+    .catch(error=> {
+        console.log('Connection error:', error);
     });
 
 // Sending a notification:
@@ -616,6 +619,9 @@ db.connect({direct: true})
             .catch(error=> {
                 console.log('LISTEN error:', error);
             });
+    })
+    .catch(error=> {
+        console.log('Connection error:', error);
     });
 
 // Sending a notification:
