@@ -6,7 +6,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [INSERT with Result](#insert-with-result)lis
   - [Functions & Procedures](#functions--procedures)
   - [Prepared Statements](#prepared-statements)
-  - [Raw Result](#raw-result)
+  - [Raw Result](#raw-result)l
 * [Parameters](#parameters)
   - [Single Parameter](#single-parameter)
   - [Multiple Parameters](#multiple-parameters)
@@ -573,6 +573,7 @@ db.stream(qs, function (s) {
 ```js
 db.connect()
     .then(sco=> {
+        // sco = shared connection object
         sco.client.on('notification', function (data) {
             console.log('RECEIVED:', data);
         });
@@ -601,6 +602,8 @@ db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
 ```js
 db.connect({direct: true})
     .then(sco=> {
+        // sco = shared connection object, which you can save globally, if you
+        // intend to call `sco.done()` at some point later to release the Client
         sco.client.on('notification', function (data) {
             console.log('RECEIVED:', data);
         });
