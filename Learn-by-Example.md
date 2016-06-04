@@ -736,6 +736,7 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
+[connect]:http://vitaly-t.github.io/pg-promise/Database.html#.connect
 [map]:http://vitaly-t.github.io/pg-promise/Database.html#.map
 [each]:http://vitaly-t.github.io/pg-promise/Database.html#.each
 [extend]:http://vitaly-t.github.io/pg-promise/global.html#event:extend
