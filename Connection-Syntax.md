@@ -54,11 +54,11 @@ See also:
 
 ### Configuration Path
 
-This was added in version 4.4.2.
+**This was added in version 4.4.2.**
 
 You can specify a configuration file path, which can be either absolute or relative to the application's entry file.
 
-It can be either a JSON file that contains the configuration object, or a Node.js module that exports it.
+The file must be either in JSON format, containing the configuration object, or a Node.js module that exports it.
 
 
 
