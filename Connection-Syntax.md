@@ -18,7 +18,7 @@ Most of the connection parameters are optional. See the [default values](https:/
 - _string_ **fallback_application_name**
 - _number_ **poolSize**
 
-Usage Example:
+**Usage Example:**
 
 ```js
 var cn = {
@@ -41,7 +41,7 @@ postgres://username:password@host:port/database?ssl=false&application_name=name
 &fallback_application_name=name
 ```
 
-Usage Example:
+**Usage Example:**
 
 ```js
 var db = pgp('postgres://username:password@host:port/database');
