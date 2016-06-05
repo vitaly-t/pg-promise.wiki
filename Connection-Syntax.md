@@ -1,7 +1,6 @@
-Database connection syntax, exactly as supported by [node-postgres], nothing extra.
+Connection details syntax to be used when creating a [Database] object.
 
-
-**Configuration Object**
+### Configuration Object
 
 - _string_ **host** - server name or IP address
 - _number_ **port** - server port number
@@ -17,7 +16,13 @@ Database connection syntax, exactly as supported by [node-postgres], nothing ext
 
 For all default values see [pg.defaults](https://github.com/brianc/node-postgres/blob/master/lib/defaults.js)
 
-**Standard Connection String**
+### Configuration Path
+
+
+
+### Connection String
+
+
 
 ```
 postgres://username:password@host:port/database?ssl=false&application_name=name
@@ -30,5 +35,5 @@ See also:
 * [Socket Connections](https://github.com/brianc/node-postgres/wiki/pg#parameters)
 * [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
 
-
+[Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [node-postgres]:https://github.com/brianc/node-postgres
