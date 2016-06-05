@@ -56,7 +56,7 @@ See also:
 
 You can specify a configuration file path, which can be either absolute or relative to the application's entry file.
 
-The file must be either in JSON format, containing the configuration object, or a Node.js module that exports one.
+The file must be either in JSON format, containing the _Configuration Object_, or a Node.js module that exports one.
 
 **Example of using a JSON file:**
 
