@@ -16,18 +16,16 @@ Connection details syntax to be used when creating a [Database] object.
 
 For all default values see [pg.defaults](https://github.com/brianc/node-postgres/blob/master/lib/defaults.js)
 
-### Configuration Path
-
-
-
 ### Connection String
-
-
 
 ```
 postgres://username:password@host:port/database?ssl=false&application_name=name
 &fallback_application_name=name
 ```
+
+### Configuration Path
+
+Currently in development.
 
 See also:
 
