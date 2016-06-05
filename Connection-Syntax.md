@@ -90,7 +90,7 @@ var config = {
 };
 
 (function () {
-    // dynamically set 'host', 'user' and 'password' here
+    // dynamically set other parameters in 'config' as required
 })();
 
 module.exports = config;
