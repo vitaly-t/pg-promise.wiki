@@ -58,9 +58,24 @@ See also:
 
 You can specify a configuration file path, which can be either absolute or relative to the application's entry file.
 
-The file must be either in JSON format, containing the configuration object, or a Node.js module that exports it.
+The file must be either in JSON format, containing the configuration object, or a Node.js module that exports one.
 
+Example of using a JSON file:
 
+```js
+var db = pgp('./connection.json');
+```
+
+File `connection.json`:
+```js
+{
+    "host": "localhost",
+    "port": 5433,
+    "database": "my-database-name",
+    "user": "user-name",
+    "password": "user-password"
+}
+```
 
 
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
