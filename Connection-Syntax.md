@@ -50,7 +50,7 @@ See also:
 * [Socket Connections](https://github.com/brianc/node-postgres/wiki/pg#parameters)
 * [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
 
-## Configuration Path
+## Configuration File
 
 **This was added in version 4.4.2.**
 
@@ -96,7 +96,7 @@ var config = {
 module.exports = config;
 ```
 
-**NOTE:** The only difference from using ` = pgp(require(path))` is how it resolves the `path` when it is relative. The standard `require` will use it as relative to the module that invokes it, while the _Configuration Path_ feature will always use it as relative to the application's entry file.
+**NOTE:** The only difference from using ` = pgp(require(path))` is how it resolves the `path` when it is relative. The standard `require` will use it as relative to the module that invokes it, while the _Configuration File_ feature will always use it as relative to the application's entry file.
 
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [node-postgres]:https://github.com/brianc/node-postgres
