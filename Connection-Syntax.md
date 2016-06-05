@@ -16,7 +16,7 @@ Connection details syntax to be used when creating a [Database] object.
 - _string_ **fallback_application_name**
 - _number_ **poolSize**
 
-Example:
+Usage Example:
 
 ```js
 var cn = {
@@ -37,6 +37,13 @@ For all default values see [pg.defaults](https://github.com/brianc/node-postgres
 ```
 postgres://username:password@host:port/database?ssl=false&application_name=name
 &fallback_application_name=name
+```
+Most of the parameters are optional.
+
+Usage Example:
+
+```
+var db = pgp('postgres://username:password@host:port/database');
 ```
 
 ### Configuration Path
