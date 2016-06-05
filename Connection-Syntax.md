@@ -1,5 +1,7 @@
 Connection details syntax to be used when creating a [Database] object.
 
+Most of the connection parameters are optional. See the [default values](https://github.com/brianc/node-postgres/blob/master/lib/defaults.js).
+
 ---
 
 ### Configuration Object
@@ -30,11 +32,7 @@ var cn = {
 var db = pgp(cn);
 ```
 
-See also:
-
-* [Connection Parameters](https://github.com/brianc/node-postgres/wiki/Client#parameters)
-* [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
-* [Default Values](https://github.com/brianc/node-postgres/blob/master/lib/defaults.js)
+See also: [Connection Parameters](https://github.com/brianc/node-postgres/wiki/Client#parameters)
 
 ### Connection String
 
@@ -42,7 +40,6 @@ See also:
 postgres://username:password@host:port/database?ssl=false&application_name=name
 &fallback_application_name=name
 ```
-Most of the parameters are optional.
 
 Usage Example:
 
@@ -50,7 +47,10 @@ Usage Example:
 var db = pgp('postgres://username:password@host:port/database');
 ```
 
-See also: [Socket Connections](https://github.com/brianc/node-postgres/wiki/pg#parameters)
+See also:
+
+* [Socket Connections](https://github.com/brianc/node-postgres/wiki/pg#parameters)
+* [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
 
 ### Configuration Path
 
