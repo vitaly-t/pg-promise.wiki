@@ -54,9 +54,10 @@ See also:
 
 ### Configuration Path
 
-Currently in development.
+This was added in version 4.4.2.
 
-See also:
+You can pass in either an absolute or relative path to the configuration file.
+
 
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [node-postgres]:https://github.com/brianc/node-postgres
