@@ -66,7 +66,7 @@ The file must be either in JSON format, containing the configuration object, or 
 var db = pgp('./connection.json');
 ```
 
-File `./connection.json`:
+File `./connection.json` example:
 ```js
 {
     "host": "localhost",
@@ -83,7 +83,7 @@ File `./connection.json`:
 var db = pgp('./connection');
 ```
 
-Module `./connection.js`:
+Module `./connection.js` example:
 
 ```js
 var config = {
