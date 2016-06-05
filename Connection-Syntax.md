@@ -66,7 +66,7 @@ Example of using a JSON file:
 var db = pgp('./connection.json');
 ```
 
-File `connection.json`:
+File `./connection.json`:
 ```js
 {
     "host": "localhost",
@@ -77,6 +77,26 @@ File `connection.json`:
 }
 ```
 
+Example of using a configuration module:
+
+```js
+var db = pgp('./connection');
+```
+
+Module `./connection.js`:
+
+```js
+var config = {
+    database: 'my-database',
+    port: 5432
+};
+
+(function () {
+    // dynamically set 'host', 'user' and 'password' here
+})();
+
+module.exports = config;
+```
 
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [node-postgres]:https://github.com/brianc/node-postgres
