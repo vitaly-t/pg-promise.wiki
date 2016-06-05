@@ -96,7 +96,7 @@ var config = {
 module.exports = config;
 ```
 
-**NOTE:** The only difference from simply using ` = pgp(require(path))` is how it resolves the `path` when it is relative. The standard `require` will use it as relative to the module that invokes it, while the Configuration Path feature will always use relative to the application's entry file.
+**NOTE:** The only difference from using ` = pgp(require(path))` is how it resolves the `path` when it is relative. The standard `require` will use it as relative to the module that invokes it, while the Configuration Path feature will always use relative to the application's entry file.
 
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [node-postgres]:https://github.com/brianc/node-postgres
