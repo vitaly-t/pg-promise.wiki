@@ -56,7 +56,11 @@ See also:
 
 This was added in version 4.4.2.
 
-You can pass in either an absolute or relative path to the configuration file.
+You can specify a configuration file path, which can be either absolute or relative to the application's entry file.
+
+It can be either a JSON file that contains the configuration object, or a Node.js module that exports one.
+
+
 
 
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
