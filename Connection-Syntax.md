@@ -84,16 +84,16 @@ var db = pgp('./connection');
 Module `./connection.js` example:
 
 ```js
-var config = {
+var cn = {
     database: 'my-database',
     port: 5432
 };
 
 (function () {
-    // dynamically set other parameters in 'config' as required
+    // dynamically set other parameters in 'cn' as required
 })();
 
-module.exports = config;
+module.exports = cn;
 ```
 
 **NOTE:** The only difference from using ` = pgp(require(path))` is how it resolves the `path` when it is relative. The standard `require` will use it as relative to the module that invokes it, while the _Configuration File_ feature will always use it as relative to the application's entry file.
