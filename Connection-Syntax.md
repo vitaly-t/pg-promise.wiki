@@ -4,7 +4,7 @@ Most of the connection parameters are optional. See the [default values](https:/
 
 ---
 
-### Configuration Object
+## Configuration Object
 
 - _string_ **host** - server name or IP address
 - _number_ **port** - server port number
@@ -34,7 +34,7 @@ var db = pgp(cn);
 
 See also: [Connection Parameters](https://github.com/brianc/node-postgres/wiki/Client#parameters)
 
-### Connection String
+## Connection String
 
 ```
 postgres://username:password@host:port/database?ssl=false&application_name=name
@@ -52,7 +52,7 @@ See also:
 * [Socket Connections](https://github.com/brianc/node-postgres/wiki/pg#parameters)
 * [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
 
-### Configuration Path
+## Configuration Path
 
 **This was added in version 4.4.2.**
 
