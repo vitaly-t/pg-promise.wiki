@@ -30,7 +30,11 @@ var cn = {
 var db = pgp(cn);
 ```
 
-For all default values see [pg.defaults](https://github.com/brianc/node-postgres/blob/master/lib/defaults.js)
+See also:
+
+* [Connection Parameters](https://github.com/brianc/node-postgres/wiki/Client#parameters)
+* [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
+* [Default Values](https://github.com/brianc/node-postgres/blob/master/lib/defaults.js)
 
 ### Connection String
 
@@ -46,15 +50,13 @@ Usage Example:
 var db = pgp('postgres://username:password@host:port/database');
 ```
 
+See also: [Socket Connections](https://github.com/brianc/node-postgres/wiki/pg#parameters)
+
 ### Configuration Path
 
 Currently in development.
 
 See also:
-
-* [Connection Parameters](https://github.com/brianc/node-postgres/wiki/Client#parameters)
-* [Socket Connections](https://github.com/brianc/node-postgres/wiki/pg#parameters)
-* [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
 
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [node-postgres]:https://github.com/brianc/node-postgres
