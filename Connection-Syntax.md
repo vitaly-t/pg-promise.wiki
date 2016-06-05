@@ -1,5 +1,7 @@
 Connection details syntax to be used when creating a [Database] object.
 
+---
+
 ### Configuration Object
 
 - _string_ **host** - server name or IP address
