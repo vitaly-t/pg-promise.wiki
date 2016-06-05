@@ -42,7 +42,7 @@ postgres://username:password@host:port/database?ssl=false&application_name=name
 **Example:**
 
 ```js
-var db = pgp('postgres://username:password@host:port/database');
+var db = pgp('postgres://john:123@localhost:5432/products');
 ```
 
 See also:
