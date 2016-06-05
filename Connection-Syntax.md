@@ -2,8 +2,6 @@ Connection details syntax to be used when creating a [Database] object.
 
 Most of the connection parameters are optional. See the [default values](https://github.com/brianc/node-postgres/blob/master/lib/defaults.js).
 
----
-
 ## Configuration Object
 
 - _string_ **host** - server name or IP address
