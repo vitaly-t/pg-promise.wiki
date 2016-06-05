@@ -60,7 +60,7 @@ You can specify a configuration file path, which can be either absolute or relat
 
 The file must be either in JSON format, containing the configuration object, or a Node.js module that exports one.
 
-Example of using a JSON file:
+**Example of using a JSON file:**
 
 ```js
 var db = pgp('./connection.json');
@@ -77,7 +77,7 @@ File `./connection.json`:
 }
 ```
 
-Example of using a configuration module:
+**Example of using a configuration module:**
 
 ```js
 var db = pgp('./connection');
