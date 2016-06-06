@@ -571,24 +571,24 @@ db.stream(qs, function (s) {
 * Temporary listener, using the connection pool: listening will stop when the connection pool releases the physical connection, due to inactivity (see [poolIdleTimeout]) or a connectivity error.
 
 ```js
+var sco; // shared connection object
+
 db.connect()
-    .then(sco=> {
-        // sco = shared connection object
+    .then(obj=> {
+        sco = obj;
         sco.client.on('notification', data => {
             console.log('Received:', data);
             // data.payload = 'my payload string'
         });
-        sco.none('LISTEN $1~', 'my-channel')
-            .then(()=> {
-                sco.done(); // releasing the connection back to the pool
-                console.log('Started listening.');
-            })
-            .catch(error=> {
-                console.log('LISTEN error:', error);
-            });
+        return sco.none('LISTEN $1~', 'my-channel');
     })
     .catch(error=> {
-        console.log('Connection error:', error);
+        console.log('Error:', error);
+    })
+    .finally(()=> {
+        if (sco) {
+            sco.done(); // releasing the connection back to the pool
+        }
     });
 ```
 
