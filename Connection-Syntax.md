@@ -90,7 +90,9 @@ var cn = {
 };
 
 (function () {
+
     // dynamically set other parameters in 'cn' as required
+
 })();
 
 module.exports = cn;
