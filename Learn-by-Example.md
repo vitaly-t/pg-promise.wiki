@@ -609,27 +609,19 @@ db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
 ```js
 db.connect({direct: true})
     .then(sco=> {
-        // sco = shared connection object, which you can save globally, if you
-        // intend to call `sco.done()` at some point later to release the Client
         sco.client.on('notification', data => {
             console.log('Received:', data);
             // data.payload = 'my payload string'
         });
-        sco.none('LISTEN $1~', 'my-channel')
-            .then(()=> {
-                console.log('Started listening.');
-            })
-            .catch(error=> {
-                console.log('LISTEN error:', error);
-            });
+        return sco.none('LISTEN $1~', 'my-channel');
     })
     .catch(error=> {
-        console.log('Connection error:', error);
+        console.log('Error:', error);
     });
 ```
 i.e. the difference is that we use `{direct: true}` to create a separate `Client`, plus we never release the connection. 
 
-However, we can still call `sco.done()` at some point, if we want to shut down the channel. For example, if the physical connection fails, you will need to re-create the connection and set up your listeners again.
+However, we can still save `sco` and call `sco.done()` at some point, if we want to shut down the channel. For example, if the physical connection fails, you will need to re-create the connection and set up your listeners again.
 
 See also: [connect].
 
