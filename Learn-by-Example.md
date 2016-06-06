@@ -623,7 +623,7 @@ i.e. the difference is that we use `{direct: true}` to create a separate `Client
 
 However, we can still save `sco` and call `sco.done()` at some point, if we want to shut down the channel. For example, if the physical connection fails, you will need to re-create the connection and set up your listeners again.
 
-See also: [connect].
+See also: [connect], [UNLISTEN]
 
 #### WHERE col IN (values)
 ```js
@@ -732,6 +732,7 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
+[UNLISTEN]:https://www.postgresql.org/docs/9.5/static/sql-unlisten.html
 [poolIdleTimeout]:https://github.com/brianc/node-postgres/blob/master/lib/defaults.js#L31
 [connect]:http://vitaly-t.github.io/pg-promise/Database.html#.connect
 [map]:http://vitaly-t.github.io/pg-promise/Database.html#.map
