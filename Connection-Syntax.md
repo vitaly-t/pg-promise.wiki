@@ -50,55 +50,5 @@ See also:
 * [Socket Connections](https://github.com/brianc/node-postgres/wiki/pg#parameters)
 * [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
 
-## Configuration File
-
-**This was added in version 4.4.2.**
-
-You can specify a configuration file path, which can be either absolute or relative to the application's entry file.
-
-The file must be either in JSON format, containing the _Configuration Object_, or a Node.js module that exports one.
-
-**Example of using a JSON file:**
-
-```js
-var db = pgp('./connection.json');
-```
-
-File `./connection.json` example:
-```js
-{
-    "host": "localhost",
-    "port": 5433,
-    "database": "my-database-name",
-    "user": "user-name",
-    "password": "user-password"
-}
-```
-
-**Example of using a configuration module:**
-
-```js
-var db = pgp('./connection');
-```
-
-Module `./connection.js` example:
-
-```js
-var cn = {
-    database: 'my-database',
-    port: 5432
-};
-
-(function () {
-
-    // dynamically set other parameters in 'cn' as required
-
-})();
-
-module.exports = cn;
-```
-
-**NOTE:** The only difference from using `db = pgp(require(path))` is how it resolves the `path` when it is relative. The standard `require` will use it as relative to the module that invokes it, while the _Configuration File_ feature will always use it as relative to the application's entry file.
-
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [node-postgres]:https://github.com/brianc/node-postgres
