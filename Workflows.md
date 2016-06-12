@@ -33,34 +33,6 @@ If you do not follow the advised approach, chaining database-level queries rathe
 
 Note that transactions are to be chosen over the tasks only where they are a definitive necessity, because unlike regular tasks, transactions are blocking operations, and must be used with caution.
 
-#### Transactions
-
-Transactions in this library are just [Tasks](https://github.com/vitaly-t/pg-promise#tasks) with extra queries around them:
-
-* Execute `BEGIN`
-* Execute the task
-* Execute `COMMIT`, if the task resolved, or `ROLLBACK`, if the task rejected.
-
-Other than that, they are treated exactly as tasks:
-
-```javascript
-function MyTransaction(t) {
-    // t = this;
-    return t.one("select [name] from users where id=$1", 123)
-        .then(function (data) {
-            return t.any("select * from events where login=$1", data.name);
-        });
-}
-
-db.tx(MyTransaction)
-    .then(function (data) {
-        // success;
-    })
-    .catch(function (error) {
-        // error;
-    });
-```
-
 #### Tags
 
 Everything in the library is exposed via a flexible system of events, each providing a complete context. Tags extend such context for tasks and transactions, so they can be easily tracked and logged with complete detail.
