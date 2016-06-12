@@ -1,5 +1,3 @@
-#### Tags
-
 Everything in the library is exposed via a flexible system of events, each providing a complete context. Tags extend such context for tasks and transactions, so they can be easily tracked and logged with complete detail.
 
 Tags can be provided in 3 different ways, with a certain priority.
