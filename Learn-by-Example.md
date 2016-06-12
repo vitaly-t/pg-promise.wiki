@@ -6,6 +6,7 @@ This tutorial is to be used for quick reference and to help first time users get
   - [INSERT with Result](#insert-with-result)
   - [Functions & Procedures](#functions--procedures)
   - [Prepared Statements](#prepared-statements)
+  - [Parameterized Queries](#parameterized-queries)
   - [Raw Result](#raw-result)
 * [Parameters](#parameters)
   - [Single Parameter](#single-parameter)
@@ -124,6 +125,24 @@ db.one({
     });
 ```
 See also: [PreparedStatement], [QueryFile].
+
+#### Parameterized Queries
+
+Using the [syntax supported by node-postgres](https://github.com/brianc/node-postgres/wiki/Prepared-Statements#parameterized-queries):
+
+```javascript
+db.one({
+    text: "select * from users where id = $1", // can also be a QueryFile object
+    values: [1]
+})
+    .then(function (user) {
+        // user found;
+    })
+    .catch(function (error) {
+        // error;    
+    });
+```
+See also: [ParameterizedQuery], [QueryFile].
 
 #### Raw Result
 
@@ -740,6 +759,7 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [extend]:http://vitaly-t.github.io/pg-promise/global.html#event:extend
 [as.name]:http://vitaly-t.github.io/pg-promise/formatting.html#.name
 [QueryFile]:http://vitaly-t.github.io/pg-promise/QueryFile.html
+[ParameterizedQuery]:http://vitaly-t.github.io/pg-promise/ParameterizedQuery.html
 [PreparedStatement]:http://vitaly-t.github.io/pg-promise/PreparedStatement.html
 [pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
 [Open Values]:https://github.com/vitaly-t/pg-promise#open-values
