@@ -31,7 +31,5 @@ The key difference is that each query on the database level uses its own connect
 
 If you do not follow the advised approach, chaining database-level queries rather than using tasks, your application will perform better under a small load, due to more connections allocated in parallel, but under a heavy load you will quickly deplete the connection pool, which in turn will badly affect performance and scalability of your application.
 
-Note that transactions are to be chosen over the tasks only where they are a definitive necessity, because unlike regular tasks, transactions are blocking operations, and must be used with caution.
-
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#.task
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
