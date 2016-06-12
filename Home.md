@@ -1,12 +1,12 @@
 [Learn by Example](/vitaly-t/pg-promise/wiki/Learn-by-Example) - quick-start tutorial, based on examples.
 
+[Chaining Queries](/vitaly-t/pg-promise/wiki/chaining-queries) - how to chain your queries properly.
+
 [Performance Boost](https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost) - query performance optimization.
 
 [SQL Files](https://github.com/vitaly-t/pg-promise/wiki/SQL-Files) - organizing your external SQL files.
 
 [Protocol API](http://vitaly-t.github.io/pg-promise) - API documentation of the library.
-
-[Workflows](/vitaly-t/pg-promise/wiki/workflows) - modulating and executing queries.
 
 [PG-Promise Demo](https://github.com/vitaly-t/pg-promise-demo) - an advanced demo app.
 
