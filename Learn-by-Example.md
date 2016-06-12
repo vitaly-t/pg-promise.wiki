@@ -326,7 +326,7 @@ You can also pass an array as the return result from a function, if the array ne
 
 ## Tasks
 
-[Tasks](https://github.com/vitaly-t/pg-promise#tasks) are to simplify the use of [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) when executing a chain of queries that are not part of a transaction. Also see [workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
+[Tasks](https://github.com/vitaly-t/pg-promise#tasks) are to simplify the use of [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) when executing a chain of queries that are not part of a transaction. Also see [Chaining Queries].
 
 ```js
 db.task(function (t) {
@@ -363,7 +363,7 @@ A [task](https://github.com/vitaly-t/pg-promise#tasks) is very similar to a tran
 
 ## Transactions
 
-A transaction starts with [tx], and considered a [task](https://github.com/vitaly-t/pg-promise#tasks) surrounded by `BEGIN` and `COMMIT`/`ROLLBACK` queries. Also see [batch], [workflows](https://github.com/vitaly-t/pg-promise/wiki/Workflows).
+A transaction starts with [tx], and considered a [task](https://github.com/vitaly-t/pg-promise#tasks) surrounded by `BEGIN` and `COMMIT`/`ROLLBACK` queries. Also see [batch], [Chaining Queries].
 
 Same as for tasks, the callback can be either a simple function or an ES6 generator.
 
@@ -751,6 +751,7 @@ This library provides a flexible [event system](https://github.com/vitaly-t/pg-p
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
+[Chaining Queries]:https://github.com/vitaly-t/pg-promise/wiki/chaining-queries
 [UNLISTEN]:https://www.postgresql.org/docs/9.5/static/sql-unlisten.html
 [poolIdleTimeout]:https://github.com/brianc/node-postgres/blob/master/lib/defaults.js#L31
 [connect]:http://vitaly-t.github.io/pg-promise/Database.html#.connect
