@@ -14,9 +14,9 @@ When you want to execute more than 1 query at a time, you should formulate it as
 
 ```js
 db.task(t=> {
-    return t.one("SELECT id FROM Users WHERE name = $1", 'John', a=>a.id)
-        .then(id=> {
-            return t.any("SELECT * from Events WHERE userId = $1", id);
+    return t.one("SELECT id FROM Users WHERE name = $1", 'John')
+        .then(user => {
+            return t.any("SELECT * from Events WHERE userId = $1", user.id);
         });
 })
     .then(events=> {
