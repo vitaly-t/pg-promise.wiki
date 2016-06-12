@@ -1,7 +1,7 @@
-When you want to execute a single query, you rely on [Detached Connections](https://github.com/vitaly-t/pg-promise#detached-connections) provided automatically with every call on the database object.
+When executing a single query, you should use query methods of the database object directly:
 
 ```javascript
-db.one("select * from users where id=$1", 123)
+db.one("select * from users where id = $1", 123)
     .then(function (data) {
         // success;
     })
@@ -10,7 +10,19 @@ db.one("select * from users where id=$1", 123)
     });
 ```
 
-When you want to execute more than 1 query (dependent or not), you would use [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) either manually or automatically (recommended way):
+When you want to execute more than 1 query at a time, you should formulate it as a task, and then execute it either as a simple task (method [task]), or as a transaction (method [tx]).
+
+The key difference is that each query on the database level uses its own connection from the pool, while all queries inside a task or transaction are executed against the same connection.
+
+If you do not follow the advised approach, chaining database-level queries rather than using tasks, your application will perform better under a small load, due to more connections allocated in parallel, but under a heavy load you will quickly deplete the connection pool, which in turn will drop both performance and scalability of your application.
+
+Note that transactions are to be chosen over the tasks only where they are a definitive necessity, because unlike regular tasks, they are blocking operations.
+
+
+
+use either tasks (method [task]) or transactions (method [tx]).
+
+would use [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) either manually or automatically (recommended way):
 * Manual mode means that you use `connect()` in the beginning, then execute the chain of queries, and call `done()` when finished. This is however the old method, and the automatic method via tasks is the recommended one, as one that's much less error-prone.
 * Automatic mode is via [Tasks](https://github.com/vitaly-t/pg-promise#tasks) that manages the connection for you:
 
