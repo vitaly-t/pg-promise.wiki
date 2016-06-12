@@ -12,37 +12,26 @@ db.one("select * from users where id = $1", 123)
 
 When you want to execute more than 1 query at a time, you should formulate it as a task, and then execute it either as a simple task (method [task]), or as a transaction (method [tx]).
 
-The key difference is that each query on the database level uses its own connection from the pool, while all queries inside a task or transaction are executed against the same connection.
-
-If you do not follow the advised approach, chaining database-level queries rather than using tasks, your application will perform better under a small load, due to more connections allocated in parallel, but under a heavy load you will quickly deplete the connection pool, which in turn will drop both performance and scalability of your application.
-
-Note that transactions are to be chosen over the tasks only where they are a definitive necessity, because unlike regular tasks, they are blocking operations.
-
-
-
-use either tasks (method [task]) or transactions (method [tx]).
-
-would use [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) either manually or automatically (recommended way):
-* Manual mode means that you use `connect()` in the beginning, then execute the chain of queries, and call `done()` when finished. This is however the old method, and the automatic method via tasks is the recommended one, as one that's much less error-prone.
-* Automatic mode is via [Tasks](https://github.com/vitaly-t/pg-promise#tasks) that manages the connection for you:
-
-```javascript
-function MyTask(t) {
-    // t = this;
-    return t.one("select [name] from users where id=$1", 123)
-        .then(function (data) {
-            return t.any("select * from events where login=$1", data.name);
+```js
+db.task(t=> {
+    return t.one("SELECT id FROM Users WHERE name = $1", 'John', a=>a.id)
+        .then(id=> {
+            return t.any("SELECT * from Events WHERE userId = $1", id);
         });
-}
-
-db.task(myTask)
-    .then(function (data) {
-        // success;
+})
+    .then(events=> {
+        // success
     })
-    .catch(function (error) {
-        // error;
+    .catch(error=> {
+        // error
     });
 ```
+
+The key difference is that each query on the database level uses its own connection from the pool, while all queries inside a task or transaction are executed against the same connection.
+
+If you do not follow the advised approach, chaining database-level queries rather than using tasks, your application will perform better under a small load, due to more connections allocated in parallel, but under a heavy load you will quickly deplete the connection pool, which in turn will badly affect performance and scalability of your application.
+
+Note that transactions are to be chosen over the tasks only where they are a definitive necessity, because unlike regular tasks, transactions are blocking operations, and must be used with caution.
 
 #### Transactions
 
@@ -144,3 +133,5 @@ Handling and formatting all the query-related events can become a daunting task,
 And if you want to use a custom `tag` object, while allowing [pg-monitor] to log it as a text string, simply have that object implement function `toString` that would return the tag's name for the logging.
 
 [pg-monitor]:https://github.com/vitaly-t/pg-monitor
+[task]:http://vitaly-t.github.io/pg-promise/Database.html#.task
+[tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
