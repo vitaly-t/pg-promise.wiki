@@ -16,6 +16,8 @@
 
 [Promise Adapter](https://github.com/vitaly-t/pg-promise/wiki/Promise-Adapter) - advanced support for promises.
 
+[Tags](https://github.com/vitaly-t/pg-promise/wiki/tags) - better coding for tasks and transactions.
+
 ---
 
 [PostgreSQL & Node.js](http://blog.vitalytomilov.com/) - my blog about PostgreSQL and Node.js.
