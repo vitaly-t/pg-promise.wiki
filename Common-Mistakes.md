@@ -101,14 +101,14 @@ If you are using just one object to format the query, why not make explicit use 
 ---
 #### Redundant [Named Parameter] re-referencing
 
-I don't know why I can see so much code written like this:
+I can see a lot of code written like this:
 
 ```js
 db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})",
     {name: obj.name, title: obj.title, code: obj.code});
 ```
 
-The result of such formatting is exactly as of this one:
+...while the result of such formatting is exactly as of this one:
 ```js
 db.query("INSERT INTO table VALUES(${name}, ${title}, ${code})", obj);
 ```
