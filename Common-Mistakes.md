@@ -39,7 +39,7 @@ Unfortunately, I see a lot of examples where people convert promise results back
 ---
 #### Tasks versus root/direct queries
 
-As explained in the [Workflows](https://github.com/vitaly-t/pg-promise/wiki/workflows), tasks are here when you need to execute more than 1 query. They allocate the connection to execute all your queries and then release the connection.
+As explained in [Chaining Queries](https://github.com/vitaly-t/pg-promise/wiki/chaining-queries), tasks are here when you need to execute more than 1 query. They allocate the connection to execute all your queries and then release the connection.
 
 Somehow this message gets lost, and what I'm seeing a lot instead:
 
