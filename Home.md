@@ -1,6 +1,6 @@
 [Learn by Example](/vitaly-t/pg-promise/wiki/Learn-by-Example) - quick-start tutorial, based on examples.
 
-[Protocol API](http://vitaly-t.github.io/pg-promise) - API documentation of the library.
+[Protocol API](http://vitaly-t.github.io/pg-promise) - the latest API documentation of the library.
 
 [Chaining Queries](/vitaly-t/pg-promise/wiki/chaining-queries) - how to chain your queries properly.
 
