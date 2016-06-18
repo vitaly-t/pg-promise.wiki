@@ -9,6 +9,8 @@ promise-and-nothing-else)
 ---
 #### WARNING: Creating a duplicate database object for the same connection.
 
+Added in version 4.7.0
+
 As per the [Database] API, you should not create more than one [Database] object for the same connection, as it will only slow down your application and create needless event listeners, with possible memory leaks.
 
 ---
