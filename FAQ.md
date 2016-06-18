@@ -20,6 +20,8 @@ If you keep creating a new [Database] object for the same connection, you will b
 
 `Warning: Possible EventEmitter memory leak detected. 11 error listeners added. Use emitter.setMaxListeners() to increase limit`.
 
+NOTE: You should not increase the limit, you should make your [Database] object global/shared.
+
 ---
 #### Can this library work with [Native Bindings]?
 
