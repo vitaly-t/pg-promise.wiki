@@ -1,4 +1,4 @@
-* [WARNING: Creating a duplicate database object for the same connection](#warning-creating-a-duplicate-database-object for-the-same-connection)
+* [WARNING: Creating a duplicate database object for the same connection](#warning-creating-a-duplicate-database-object-for-the-same-connection)
 * [Can this library work with Native Bindings?](#can-this-library-work-with-native-bindings)
 * [How to access the instance of node-postgres that's used?](#how-to-access-the-instance-of-node-postgres-thats-used)
 * [How to format queries without executing them?](#how-to-format-queries-without-executing-them)
