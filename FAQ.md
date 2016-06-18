@@ -9,7 +9,7 @@ promise-and-nothing-else)
 ---
 #### WARNING: Creating a duplicate database object for the same connection.
 
-As per the [Database] API, you should not create more than one [Database] object, it will only slow down your application and create needless event listeners, which may result in memory leaks.
+As per the [Database] API, you should not create more than one [Database] object for the same connection, as it will only slow down your application and create needless event listeners, with possible memory leaks.
 
 ---
 #### Can this library work with [Native Bindings]?
