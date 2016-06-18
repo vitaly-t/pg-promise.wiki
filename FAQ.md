@@ -1,9 +1,15 @@
+* [WARNING: Creating a duplicate database object for the same connection](#warning:-creating-a-duplicate-database-object for-the-same-connection)
 * [Can this library work with Native Bindings?](#can-this-library-work-with-native-bindings)
 * [How to access the instance of node-postgres that's used?](#how-to-access-the-instance-of-node-postgres-thats-used)
 * [How to format queries without executing them?](#how-to-format-queries-without-executing-them)
 * [Can I use only the query formatting from pg-promise, and nothing else?](#can-i-use-only-the-query-formatting-from-pg-
 promise-and-nothing-else)
 * [Why use method `batch` instead of `promise.all`?](#why-use-method-batch-instead-of-promiseall)
+
+---
+#### WARNING: Creating a duplicate database object for the same connection.
+
+See [Database] API.
 
 ---
 #### Can this library work with [Native Bindings]?
