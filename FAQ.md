@@ -9,7 +9,7 @@ promise-and-nothing-else)
 ---
 #### WARNING: Creating a duplicate database object for the same connection.
 
-See [Database] API.
+As per the [Database] API, you should not create more than one [Database] object, it will only slow down your application and create needless event listeners, which may result in memory leaks.
 
 ---
 #### Can this library work with [Native Bindings]?
@@ -84,6 +84,7 @@ The most typical error in this case is: `Loose request outside an expired connec
 
 It is quintessential to settle all the promises-queries created within your task or transaction, before the connection is released, which is exactly what method [batch] makes sure of, by settling all the promises.
 
+[Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [Native Bindings]:https://github.com/brianc/node-postgres#native-bindings
 [pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
 [pg-native]:https://github.com/brianc/node-pg-native
