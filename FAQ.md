@@ -9,7 +9,10 @@ promise-and-nothing-else)
 ---
 #### WARNING: Creating a duplicate database object for the same connection.
 
-Added in v.4.7.0
+Added in v.4.7.0:
+
+* Global event listeners, to prevent application crash when the database server becomes unavailable
+* A warning when creating duplicate [Database] instances for the same connection
 
 As per the [Database] API, you should not create more than one [Database] object for the same connection, as it will only slow down your application and create needless event listeners, with possible memory leaks.
 
