@@ -16,7 +16,9 @@ Added in v.4.7.0:
 
 As per the [Database] API, you should not create more than one [Database] object for the same connection, as it will only slow down your application and create needless event listeners.
 
-If you keep creating a new [Database] object for the same connection, you will be seeing this warning in development environment, often accompanied by another one: `Warning: Possible EventEmitter memory leak detected. 11 error listeners added. Use emitter.setMaxListeners() to increase limit`.
+If you keep creating a new [Database] object for the same connection, you will be seeing this warning in development environment, often accompanied by another one:
+
+`Warning: Possible EventEmitter memory leak detected. 11 error listeners added. Use emitter.setMaxListeners() to increase limit`.
 
 ---
 #### Can this library work with [Native Bindings]?
