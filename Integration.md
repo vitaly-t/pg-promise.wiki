@@ -17,7 +17,7 @@ If the client module creates its own [Database] object from the same connection 
 
 ## via `db` reference
 
-You can accept `db` - [Database] object as a parameter, and use it directly. And you can access all `pg-promise` features via property [db.$config].
+You can accept `db` - [Database] object as a parameter, to use it directly. And you can access all `pg-promise` features via property [db.$config].
 
 **advantages:**
 * no dependencies: reusing `pg-promise` and the promise library as configured by the client
