@@ -30,7 +30,7 @@ You can accept `db` - [Database] object as a parameter, to use it directly. And 
 
 ## mixed approach
 
-You can support `pg-promise` both by reference (to be used by default), and via `db` parameter as an override.
+You can support `pg-promise` both by reference (for the default), and via `db` parameter as an override.
 
 [db.$config]:http://vitaly-t.github.io/pg-promise/Database.html#.$config
 [Promises/A+]:https://promisesaplus.com/
