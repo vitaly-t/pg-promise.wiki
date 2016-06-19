@@ -34,7 +34,7 @@ You can support `pg-promise` through explicit dependencies (for the default), an
 
 **This is the recommended approach**, because it can suit the needs of both client types:
 * clients that use `pg-promise` internally will be able to pass in `db` as a parameter
-* clients that do use `pg-promise` internally will rely on your library's defaults
+* clients that do not use `pg-promise` internally will rely on your library's defaults
 
 
 [db.$config]:http://vitaly-t.github.io/pg-promise/Database.html#.$config
