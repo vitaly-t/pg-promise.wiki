@@ -18,7 +18,7 @@
 
 [Tags](https://github.com/vitaly-t/pg-promise/wiki/tags) - better coding for tasks and transactions.
 
-[Integration]:(https://github.com/vitaly-t/pg-promise/wiki/integration) - guidelines for integrating with reusable libraries.
+[Integration](https://github.com/vitaly-t/pg-promise/wiki/integration) - guidelines for integrating with reusable libraries.
 
 ---
 
