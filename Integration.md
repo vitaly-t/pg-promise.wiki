@@ -32,9 +32,10 @@ You can accept `db` - [Database] object as a parameter, to use it directly. And 
 
 You can support `pg-promise` by reference (for the default), and via `db` parameter as an option.
 
-This is the recommended approach, as it will let your library meet demands of both types of clients:
+**This is the recommended approach**, to let your library meet demands of all types of clients:
 * clients that use `pg-promise` internally will be able to pass in `db` as a parameter
 * clients that do use `pg-promise` internally will rely on your library's defaults
+
 
 [db.$config]:http://vitaly-t.github.io/pg-promise/Database.html#.$config
 [Promises/A+]:https://promisesaplus.com/
