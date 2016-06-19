@@ -24,7 +24,7 @@ You can accept `db` - [Database] object as a parameter, and use it directly.
 * no duplicate [Database] objects, optimal use of the connection and event listeners
 
 **disadvantages:**
-* cannot set your own [Initialization Options], and if you try - you can break the client's code
+* cannot set your own [Initialization Options] (you can break the client's code, if you try)
 * can only use the standard [Promises/A+] API, and as exposed via `db.$config.promise`
 
 [Promises/A+]:https://promisesaplus.com/
