@@ -17,7 +17,7 @@ If the client module creates its own [Database] object from the same connection 
 
 ### via `db` reference
 
-You can accept `db` - [Database] object as a parameter, and use it directly.
+You can accept `db` - [Database] object as a parameter, and use it directly. And you can access every `pg-promise` features via property [db.$config].
 
 **advantages:**
 * no dependencies: reusing `pg-promise` and the promise library as configured by the client
@@ -27,6 +27,8 @@ You can accept `db` - [Database] object as a parameter, and use it directly.
 * cannot set your own [Initialization Options], and you can break the client's code, if you try
 * can only use the standard [Promises/A+] API, and as exposed via `db.$config.promise`
 
+
+[db.$config]:http://vitaly-t.github.io/pg-promise/Database.html#.$config
 [Promises/A+]:https://promisesaplus.com/
 [Database API]:http://vitaly-t.github.io/pg-promise/Database.html
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
