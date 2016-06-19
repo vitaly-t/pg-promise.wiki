@@ -18,7 +18,7 @@ If the client module creates its own [Database] object from the same connection 
 
 ### via `db` reference
 
-You can implement your API to take the `db` - [Database] object as a parameter, and then use it directly.
+You can accept `db` - [Database] object as a parameter, and use it directly.
 
 **advantages:**
 * consistent use of promises, i.e. you continue using the promise library as configured by the client
