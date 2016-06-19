@@ -26,7 +26,7 @@ You can accept `db` - [Database] object as a parameter, to use it directly. And 
 
 **disadvantages:**
 * cannot set your own [Initialization Options], and you can break the client's code, if you try
-* can only use the standard [Promises/A+] API, and as exposed via `db.$config.promise`
+* can only use the basic promise methods as exposed via `db.$config.promise`
 
 
 [db.$config]:http://vitaly-t.github.io/pg-promise/Database.html#.$config
