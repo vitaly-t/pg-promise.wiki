@@ -28,11 +28,11 @@ You can accept `db` - [Database] object as a parameter, to use it directly. And 
 * cannot set your own [Initialization Options], and you can break the client's code, if you try
 * can only use the basic promise methods as exposed via `db.$config.promise`
 
-## mixed/recommended approach
+## mixed approach
 
 You can support `pg-promise` by reference (for the default), and via `db` parameter as an option.
 
-This will let you meet demands of any client application that will be using your library:
+This is the recommended approach, as it will let your library meet demands of both types of clients:
 * clients that use `pg-promise` internally will be able to pass in `db` as a parameter
 * clients that do use `pg-promise` internally will rely on your library's defaults
 
