@@ -28,6 +28,9 @@ You can accept `db` - [Database] object as a parameter, to use it directly. And 
 * cannot set your own [Initialization Options], and you can break the client's code, if you try
 * can only use the basic promise methods as exposed via `db.$config.promise`
 
+## mixed approach
+
+You can support both the referential approach, to be used by default, and via `db` parameter, as an override.
 
 [db.$config]:http://vitaly-t.github.io/pg-promise/Database.html#.$config
 [Promises/A+]:https://promisesaplus.com/
