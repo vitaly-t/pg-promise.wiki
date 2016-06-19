@@ -21,8 +21,8 @@ If the client module creates its own [Database] object from the same connection 
 You can accept `db` - [Database] object as a parameter, and use it directly.
 
 **advantages:**
-* consistent use of promises, i.e. you continue using the promise library as configured by the client
-* no duplicate database objects, optimal use of the connection and event listeners
+* consistent use of promises, i.e. using the promise library as configured by the client
+* no duplicate [Database] objects, optimal use of the connection and event listeners
 
 **disadvantages:**
 * cannot set your own [Initialization Options], and if you try - you can break the client's code
