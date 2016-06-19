@@ -1,6 +1,6 @@
 This document is the guidelines for integrating `pg-promise` into reusable libraries.
 
-### standard approach
+## standard approach
 
 The standard way is by adding `pg-promise` as a dependency in your `package.json`.
 
@@ -15,7 +15,7 @@ The standard way is by adding `pg-promise` as a dependency in your `package.json
 
 If the client module creates its own [Database] object from the same connection parameters, it will result in a duplicate [Database] object warning, as explained in the [Database API].
 
-### via `db` reference
+## via `db` reference
 
 You can accept `db` - [Database] object as a parameter, and use it directly. And you can access every `pg-promise` features via property [db.$config].
 
