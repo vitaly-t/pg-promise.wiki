@@ -28,7 +28,7 @@ You can accept `db` - [Database] object as a parameter, to use it directly. And 
 * cannot set your own [Initialization Options], and you can break the client's code, if you try
 * can only use the basic promise methods as exposed via `db.$config.promise`
 
-## mixed approach
+## mixed/recommended approach
 
 You can support `pg-promise` by reference (for the default), and via `db` parameter as an option.
 
