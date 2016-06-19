@@ -52,7 +52,7 @@ var $p = db.$config.promise; // your basic promise interface
 
 // for a new promise object:
 return $p(function(resolve, reject) {
-   // call resolve/reject as required
+   // call resolve/reject as needed
 });
 
 // for a resolved promise:
