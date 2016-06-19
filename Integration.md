@@ -40,7 +40,7 @@ You can support `pg-promise` through explicit dependencies (for the default), an
 
 When using `pg-promise` via `db` parameter, you have access to the underlying layer of promises:
 
-* `db.$config.promiseLib` - the promise library that's being used
+* `db.$config.promiseLib` - the promise library as configured by the client
 * `db.$config.promise` - the basic promise interface as used by `pg-promise`
 
 If you want to provide compatibility with any promise library configured by `pg-promise` client, you have to rely on the available basic promise interface:
