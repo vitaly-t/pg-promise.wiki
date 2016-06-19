@@ -17,6 +17,6 @@ If the client module creates its own [Database] object from the same connection 
 
 ### recommended way
 
-[Database API]::http://vitaly-t.github.io/pg-promise/Database.html
+[Database API]:http://vitaly-t.github.io/pg-promise/Database.html
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [Initialization Options]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
