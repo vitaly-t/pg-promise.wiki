@@ -10,12 +10,21 @@ The standard way is by adding `pg-promise` as a dependency in your `package.json
 * providing your own [Initialization Options]
 
 **disadvantages:**
+* inconsistent use of promises (one used by the client, another one by your library)
 * requires database connection parameters
 * requires creation of a separate instance of the [Database] object
 
 If the client module creates its own [Database] object from the same connection parameters, it will result in a duplicate [Database] object warning, as explained in the [Database API].
 
-### recommended way
+### via `db` reference
+
+You can implement your API to take the `db` - [Database] object as a parameter, and then use it directly.
+
+**advantages:**
+* consistent use of promises, i.e. you continue using the promise library as configured by the client
+
+
+**disadvantages:**
 
 [Database API]:http://vitaly-t.github.io/pg-promise/Database.html
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
