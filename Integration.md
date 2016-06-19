@@ -15,7 +15,7 @@ The standard way is by adding `pg-promise` as a dependency in your `package.json
 
 If the client module creates its own [Database] object from the same connection parameters, it will result in a duplicate [Database] object warning, as explained in the [Database API].
 
-## via `db` reference
+## via `db` parameter
 
 You can accept `db` - [Database] object as a parameter, to use it directly. And you can access all `pg-promise` features via property [db.$config].
 
@@ -30,7 +30,7 @@ You can accept `db` - [Database] object as a parameter, to use it directly. And 
 
 ## mixed approach
 
-You can support `pg-promise` by reference (for the default), and via `db` parameter as an option.
+You can support `pg-promise` via dependencies (for the default), and via `db` parameter as an option.
 
 **This is the recommended approach**, to let your library meet demands of both client types:
 * clients that use `pg-promise` internally will be able to pass in `db` as a parameter
