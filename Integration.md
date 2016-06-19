@@ -5,13 +5,12 @@ This document is a guideline for integrating `pg-promise` into reusable librarie
 The standard way is by adding `pg-promise` as a dependency in your `package.json`.
 
 **advantages:**
-* can use any promise library that you like
+* isolated use of promise libraries
 * coding only for the referenced version of `pg-promise`
 * providing your own [Initialization Options]
 
 **disadvantages:**
-* inconsistent use of promises (one used by the client, another one by your library)
-* requires database connection parameters
+* requires separate database connection parameters
 * requires creation of a separate instance of the [Database] object
 
 If the client module creates its own [Database] object from the same connection parameters, it will result in a duplicate [Database] object warning, as explained in the [Database API].
@@ -21,7 +20,7 @@ If the client module creates its own [Database] object from the same connection 
 You can accept `db` - [Database] object as a parameter, and use it directly.
 
 **advantages:**
-* consistent use of promises, i.e. using the promise library as configured by the client
+* no dependencies: reusing `pg-promise` and the promise library as configured by the client
 * no duplicate [Database] objects, optimal use of the connection and event listeners
 
 **disadvantages:**
