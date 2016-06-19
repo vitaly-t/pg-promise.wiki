@@ -66,7 +66,7 @@ There are no other methods in the basic promise interface beside the ones shown 
 
 **version**
 
-And if you want to enforce the minimum-version requirements on the `db` parameter, you can use the following function:
+If you want to enforce the minimum-version requirement on the `db` parameter, you can use the following function:
 
 ```js
 // Compares a version-parameter to pg-promise database object version,
