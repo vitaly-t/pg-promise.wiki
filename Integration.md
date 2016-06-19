@@ -32,7 +32,7 @@ You can accept `db` - [Database] object as a parameter, to use it directly. And 
 
 You can support `pg-promise` through explicit dependencies (for the default), and via `db` parameter as a optional override.
 
-**This is the recommended approach**, to let your library meet demands of both client types:
+**This is the recommended approach**, because it lets your library meet demands of both client types:
 * clients that use `pg-promise` internally will be able to pass in `db` as a parameter
 * clients that do use `pg-promise` internally will rely on your library's defaults
 
