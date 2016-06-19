@@ -41,14 +41,14 @@ You can support `pg-promise` through explicit dependencies (for the default), an
 When using `pg-promise` via `db` parameter, you have access to the underlying layer of promises:
 
 * `db.$config.promiseLib` - the promise library that's being used
-* `db.$config.promise` - the simplified promise interface as used by `pg-promise`
+* `db.$config.promise` - the basic promise interface as used by `pg-promise`
 
-If you want to provide compatibility with any promise library configured by `pg-promise` client, you have to rely on the simplified promise interface.
+If you want to provide compatibility with any promise library configured by `pg-promise` client, you have to rely on the available basic promise interface.
 
 Example:
 
 ```js
-var $p = db.$config.promise; // your promise interface
+var $p = db.$config.promise; // your basic promise interface
 
 // creating and returning a new promise object:
 return $p(function(resolve, reject) {
@@ -62,7 +62,7 @@ return $p.resolve(value);
 return $p.reject(reason);
 ```
 
-There are no other methods in that promise interface beside the ones shown above.
+There are no other methods in the basic promise interface beside the ones shown above.
 
 
 
