@@ -97,7 +97,7 @@ function comparePGPVersion(db, version) {
     }
 
     if (!db.$config || !db.$config.version) {
-        return -1;
+        return -1; // pg-promise is prior to 4.4.8
     }
 
     var v1 = parse(db.$config.version), v2 = parse(version);
