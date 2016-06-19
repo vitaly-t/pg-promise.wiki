@@ -36,6 +36,17 @@ You can support `pg-promise` through explicit dependencies (for the default), an
 * clients that use `pg-promise` internally will be able to pass in `db` as a parameter
 * clients that do not use `pg-promise` internally will rely on your library's defaults
 
+## extras
+
+When using `pg-promise` via `db` parameter, you have access to the underlying layer of promises:
+
+* `db.$config.promiseLib` - the promise library that's being used
+* `db.$config.promise` - the simplified promise interface as used by `pg-promise`
+
+If you want to provide compatibility with any promise library configured by `pg-promise` client, you have to rely on the basic promises interface only.
+
+
+
 
 [db.$config]:http://vitaly-t.github.io/pg-promise/Database.html#.$config
 [Promises/A+]:https://promisesaplus.com/
