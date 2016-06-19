@@ -48,15 +48,15 @@ If you want to provide compatibility with any promise library configured by `pg-
 ```js
 var $p = db.$config.promise; // your basic promise interface
 
-// creating and returning a new promise object:
+// for a new promise object:
 return $p(function(resolve, reject) {
    // call resolve/reject as required
 });
 
-// returning a resolved promise:
+// for a resolved promise:
 return $p.resolve(value);
 
-// returning a rejected promise:
+// for a rejected promise:
 return $p.reject(reason);
 ```
 
