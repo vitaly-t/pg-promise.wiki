@@ -76,7 +76,7 @@ If you want to enforce the minimum-version requirement on the `db` parameter, yo
 //   0: the same versions
 //
 // NOTE: It will always return -1 for pg-promise prior to 4.4.8,
-// starting from which the version can be determined precisely.
+// starting from which the version can be determined.
 //
 // Parameter 'version' is a string from '0' to '999.999.999'
 //
