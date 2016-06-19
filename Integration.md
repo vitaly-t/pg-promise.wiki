@@ -43,7 +43,26 @@ When using `pg-promise` via `db` parameter, you have access to the underlying la
 * `db.$config.promiseLib` - the promise library that's being used
 * `db.$config.promise` - the simplified promise interface as used by `pg-promise`
 
-If you want to provide compatibility with any promise library configured by `pg-promise` client, you have to rely on the basic promises interface only.
+If you want to provide compatibility with any promise library configured by `pg-promise` client, you have to rely on the simplified promise interface.
+
+Example:
+
+```js
+var $p = db.$config.promise; // your promise interface
+
+// creating and returning a new promise object:
+return $p(function(resolve, reject) {
+   // call resolve/reject as required
+});
+
+// returning a resolved promise:
+return $p.resolve(value);
+
+// returning a rejected promise:
+return $p.reject(reason);
+```
+
+There are no other methods in that promise interface beside the ones shown above.
 
 
 
