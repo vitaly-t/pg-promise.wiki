@@ -1,4 +1,4 @@
-This document is a guideline for integrating `pg-promise` into reusable libraries.
+This document is the guidelines for integrating `pg-promise` into reusable libraries.
 
 ### standard approach
 
