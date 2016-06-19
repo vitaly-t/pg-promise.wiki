@@ -6,7 +6,7 @@ The standard way is by adding `pg-promise` as a dependency in your `package.json
 
 **advantages:**
 * isolated use of promise libraries
-* coding only for the referenced version of `pg-promise`
+* coding strictly for the referenced version of `pg-promise`
 * providing your own [Initialization Options]
 
 **disadvantages:**
