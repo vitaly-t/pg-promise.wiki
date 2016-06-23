@@ -2,7 +2,7 @@ Here are some to-do notes that I'm making for myself.
 
 ---
 
-Nothing outstanding.
+Need to complete refactoring all the rejects.
 
 ---
 
