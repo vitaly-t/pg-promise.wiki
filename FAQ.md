@@ -14,13 +14,13 @@ Added in v.4.7.0:
 * Global event listeners, to prevent application crash when the database server goes offline
 * A warning when creating duplicate [Database] instances for the same connection
 
-As per the [Database] API, you should not create more than one [Database] object for the same connection, as it will only slow down your application and create needless event listeners.
+As per the [Database] API, you should not create more than one [Database] object for the same connection, as it will only slow down your application and consume more memory.
 
-If you keep creating a new [Database] object for the same connection, you will be seeing this warning in development environment, often accompanied by another one:
+If you keep creating a new [Database] object for the same connection, you will be seeing this warning in development environment:
 
-`Warning: Possible EventEmitter memory leak detected. 11 error listeners added. Use emitter.setMaxListeners() to increase limit`.
-
-NOTE: You should not increase the limit, you should make your [Database] object global/shared.
+```
+WARNING: Creating a duplicate database object for the same connection.
+```
 
 ---
 #### Can this library work with [Native Bindings]?
