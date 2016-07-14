@@ -47,7 +47,6 @@ var db = pgp('postgres://john:123@localhost:5432/products');
 
 See also:
 
-* [Socket Connections](https://github.com/brianc/node-postgres/wiki/pg#parameters)
 * [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
 
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
