@@ -753,7 +753,7 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 
 [Chaining Queries]:https://github.com/vitaly-t/pg-promise/wiki/chaining-queries
 [UNLISTEN]:https://www.postgresql.org/docs/9.5/static/sql-unlisten.html
-[poolIdleTimeout]:https://github.com/brianc/node-postgres/blob/master/lib/defaults.js#L36
+[poolIdleTimeout]:https://github.com/brianc/node-postgres/blob/master/lib/defaults.js#L44
 [connect]:http://vitaly-t.github.io/pg-promise/Database.html#.connect
 [map]:http://vitaly-t.github.io/pg-promise/Database.html#.map
 [each]:http://vitaly-t.github.io/pg-promise/Database.html#.each
