@@ -147,7 +147,7 @@ db.tx(t=> {
 ```
 Note that normally you would execute the last `SELECT count(*)` query chained to the batch, not inside the batch, but we did it this way here just for simplicity.
 
-Below is a reusable helper for concatenating query strings:
+Below is a reusable helper for concatenating query strings. New applications should use [helpers.concat] instead.
 
 ```js
 // Formats and joins queries into a single SQL command;
@@ -191,6 +191,8 @@ db.tx(t=> {
 
 Note that now we cannot throw away the transaction logic like with the inserts example, because even though we execute just one command, it contains three independent queries.
 
+See [helpers.concat] that offers a newer and better solution for concatenating queries.
+
 ## Conclusion
 
 When it comes to building large scalable systems, and you start with some ORM-s out there, not only they are naturally slower than a query-based framework, but an optimization as highly effective as this one will not even be available to you.
@@ -201,6 +203,7 @@ With all said and done, it is so nice to know that when you suddenly need to imp
 
 See also: [`helpers` namespace] - a newer and better way of generating insert and update queries.
 
+[helpers.concat]:http://vitaly-t.github.io/pg-promise/helpers.html#.concat
 [helpers.insert]:http://vitaly-t.github.io/pg-promise/helpers.html#.insert
 [`helpers` namespace]:http://vitaly-t.github.io/pg-promise/helpers.html
 [Named Parameters]:https://github.com/vitaly-t/pg-promise#named-parameters
