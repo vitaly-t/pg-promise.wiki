@@ -273,7 +273,7 @@ Unlike a regular variable, an open-value variable:
 
 #### SQL Names
 
-[SQL Names] and identifiers should be formatted using either `:name` or the `~` (tilde):
+[SQL Names] and identifiers should be formatted using either `:name` or symbol `~` (tilde):
 
 * `$1:name`, `$2:name`, or `${propName:name}`
 * `$1~`, `$2~`, or `${propName~}`
