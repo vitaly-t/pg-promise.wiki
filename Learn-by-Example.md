@@ -294,7 +294,7 @@ See also: [as.name]
 #### Passing Arrays
 
 - as a property of an object:
-```javascript
+```js
 db.none("insert into data(point) values(${vector})",
     {
         // 2D array of integers: int[][];
@@ -309,7 +309,8 @@ db.none("insert into data(point) values(${vector})",
 ```
 
 - as an element inside the array of parameters:
-```javascript
+
+```js
 db.none("insert into data(labels) values($1)",
     [
         // 3D array of strings: text[][][];
@@ -326,11 +327,11 @@ You can also pass an array as the return result from a function, if the array ne
 
 ## Tasks
 
-[Tasks](https://github.com/vitaly-t/pg-promise#tasks) are to simplify the use of [Shared Connections](https://github.com/vitaly-t/pg-promise#shared-connections) when executing a chain of queries that are not part of a transaction. Also see [Chaining Queries].
+[Tasks](https://github.com/vitaly-t/pg-promise#tasks) simplify execution of query chains that are not part of a transaction. Also see [Chaining Queries].
 
 ```js
 db.task(function (t) {
-        // this = t = task protocol context;
+        // `t` and `this` here are the same;
         // this.ctx = task config + state context;
         return t.one("select * from users where id=$1", 123)
             .then(function (user) {
@@ -344,7 +345,9 @@ db.task(function (t) {
         console.log("ERROR:", error.message || error);    
     });
 ```
+
 The same example, using [ES6 generators]:
+
 ```js
 db.task(function * (t) {
         // this = t = task protocol context;
@@ -368,9 +371,10 @@ A transaction starts with [tx], and considered a [task](https://github.com/vital
 Same as for tasks, the callback can be either a simple function or an ES6 generator.
 
 #### Simple
-```javascript
+
+```js
 db.tx(function (t) {
-        // this = t = transaction protocol context;
+        // `t` and `this` here are the same;
         // this.ctx = transaction config + state context;
         return t.batch([
             t.none("update users set active=$1 where id=$2", [true, 123]),
@@ -386,9 +390,9 @@ db.tx(function (t) {
 ```
 
 #### With Results
-```javascript
+```js
 db.tx(function (t) {
-        // this = t = transaction protocol context;
+        // `t` and `this` here are the same;
         // this.ctx = transaction config + state context;
         return t.batch([
             t.one("insert into users(name) values($1) returning id", "John"),
@@ -406,7 +410,8 @@ db.tx(function (t) {
 ```
 
 #### Nested
-```javascript
+
+```js
 db.tx(function (t1) {
         // this = t1 = transaction protocol context;
         // this.ctx = transaction config + state context;
@@ -458,7 +463,7 @@ function source(index) {
 }
 
 db.tx(function (t) {
-    // t = this;
+    // `t` and `this` here are the same;
     return this.sequence(source);
 })
     .then(function (data) {
@@ -468,14 +473,16 @@ db.tx(function (t) {
         console.log("ERROR:", error.message || error);
     });
 ```
+
 The same example, but using ES6 generators, and with preset `limit`:
+
 ```js
 function * source(index) {
     return yield this.any('insert into test(name) values($1)', 'name-' + index);
 }
 
 db.tx(t=> {
-        // t = this;
+        // `t` and `this` here are the same;
         return this.sequence(source, {limit: 100000});
     })
     .then(function (data) {
@@ -498,7 +505,7 @@ For super-massive transactions support (millions of queries), see chapter [Synch
 
 You can use [pg-query-stream](https://github.com/brianc/node-pg-query-stream) - high-performance, read-only query streaming via cursor (doesn't work with [pgNative] option). Its [code example](https://github.com/brianc/node-pg-query-stream#use) can be re-implemented via **pg-promise** as follows:
 
-```javascript
+```js
 var QueryStream = require('pg-query-stream');
 var JSONStream = require('JSONStream');
 
@@ -524,7 +531,7 @@ This can be very useful for large data outputs, like table exports. See [stream]
 
 If you want to stream data into the database, have a look at [stream](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) support within the [spex](https://github.com/vitaly-t/spex) library. Here's an example:
 
-```javascript
+```js
 var spex = require('spex')(Promise);
 var fs = require('fs');
 
@@ -562,7 +569,7 @@ And you should be aware of the considerations made in the [Performance Boost].
 
 Let's throw in together pg-promise streaming + [stream reading](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) within [spex](https://github.com/vitaly-t/spex) and output the list of users into the console. The code example will look like this:
 
-```javascript
+```js
 var spex = require('spex')(Promise);
 var QueryStream = require('pg-query-stream');
 
