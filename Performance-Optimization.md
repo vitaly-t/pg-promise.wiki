@@ -1,6 +1,11 @@
 This documents is under development.
 
 
+
+If your system targets 1000+ concurrent connections, you will need more 
+
+As your system grows into 
+
 directions...
 
 1. database optimizations: indexes, reliance on inner functions, normalization / de-normalization
