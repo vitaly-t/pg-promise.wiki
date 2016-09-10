@@ -1,6 +1,9 @@
 **This documents is under development.**
 
+**NOT TO BE USED YET**
+
 ---
+
 
 When it comes to designing and implementing a database service, it usually goes through 3 stages:
 
@@ -21,5 +24,3 @@ directions...
 3. Use of listen/notify
 
 4. pool size
-
-
