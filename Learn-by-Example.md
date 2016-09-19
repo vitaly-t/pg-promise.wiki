@@ -529,7 +529,7 @@ This can be very useful for large data outputs, like table exports. See [stream]
 
 #### Into Database
 
-If you want to stream data into the database, have a look at [stream](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) support within the [spex](https://github.com/vitaly-t/spex) library. Here's an example:
+If you want to stream data into the database, have a look at [stream](http://vitaly-t.github.io/spex/tutorial-streaming.html) support within the [spex](https://github.com/vitaly-t/spex) library. Here's an example:
 
 ```js
 var spex = require('spex')(Promise);
