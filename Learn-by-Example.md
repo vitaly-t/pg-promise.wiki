@@ -109,7 +109,7 @@ See: [proc]
  1. Performance optimization (for complex queries only), via cached execution plan;
  2. [SQL injection](https://en.wikipedia.org/wiki/SQL_injection) prevention, as data and queries are passed in separately.
 
-Using the [syntax supported by node-postgres](https://github.com/brianc/node-postgres/wiki/Prepared-Statements):
+Using the [syntax supported by node-postgres](https://github.com/brianc/node-postgres/wiki/Parameterized-queries-and-Prepared-Statements#prepared-statements):
 
 ```javascript
 db.one({
@@ -128,7 +128,7 @@ See also: [PreparedStatement], [QueryFile].
 
 #### Parameterized Queries
 
-Using the [syntax supported by node-postgres](https://github.com/brianc/node-postgres/wiki/Prepared-Statements#parameterized-queries):
+Using the [syntax supported by node-postgres](https://github.com/brianc/node-postgres/wiki/Parameterized-queries-and-Prepared-Statements#parameterized-queries):
 
 ```javascript
 db.one({
