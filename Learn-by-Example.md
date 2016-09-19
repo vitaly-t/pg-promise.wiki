@@ -567,7 +567,7 @@ And you should be aware of the considerations made in the [Performance Boost].
 
 #### Mixing Up
 
-Let's throw in together pg-promise streaming + [stream reading](https://github.com/vitaly-t/spex/blob/master/docs/concept/stream.md) within [spex](https://github.com/vitaly-t/spex) and output the list of users into the console. The code example will look like this:
+Let's throw in together pg-promise streaming + [stream reading](http://vitaly-t.github.io/spex/tutorial-streaming.html) within [spex](https://github.com/vitaly-t/spex) and output the list of users into the console. The code example will look like this:
 
 ```js
 var spex = require('spex')(Promise);
