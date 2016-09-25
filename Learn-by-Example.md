@@ -327,7 +327,7 @@ You can also pass an array as the return result from a function, if the array ne
 
 ## Tasks
 
-[Tasks](https://github.com/vitaly-t/pg-promise#tasks) are for executing queries against the same connection. Also see [Chaining Queries].
+[Tasks](https://github.com/vitaly-t/pg-promise#tasks) are for executing multiple queries against the same connection. Also see [Chaining Queries].
 
 ```js
 db.task(function (t) {
