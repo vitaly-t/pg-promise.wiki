@@ -594,7 +594,7 @@ db.stream(qs, function (s) {
 
 #### LISTEN / NOTIFY
 
-* Temporary listener, using the connection pool: listening will stop when the connection pool releases the physical connection, due to inactivity (see [poolIdleTimeout]) or a connectivity error.
+* **Temporary** listener, using the connection pool: listening will stop when the connection pool releases the physical connection, due to inactivity (see [poolIdleTimeout]) or a connectivity error.
 
 ```js
 var sco; // shared connection object
@@ -630,7 +630,7 @@ db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
     });
 ```
 
-* Permanent listener, outside of the connection pool: listening will never stop, unless the physical connection fails, or if you call `sco.done()` to release it.
+* **Permanent** listener, outside of the connection pool: listening will never stop, unless the physical connection fails, or if you call `sco.done()` to release it.
 
 ```js
 db.connect({direct: true})
