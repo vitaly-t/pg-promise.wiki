@@ -618,7 +618,7 @@ db.connect()
     });
 ```
 
-Sending a notification:
+Sending a notification example:
 
 ```js
 db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
