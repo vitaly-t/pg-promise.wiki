@@ -654,19 +654,7 @@ See also: [connect], [UNLISTEN]
 #### WHERE col IN (values)
 ```js
 var data = [1, 'two', 3, 'four'];
-```
-* through direct conversion:
-```js
-db.any("SELECT * FROM table WHERE id IN ($1^)", pgp.as.csv(data))
-    .then(function (data) {
-        // success;
-    })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);
-    });
-```
-* by overriding the type (v.3.2.1 and later):
-```js
+
 db.any("SELECT * FROM table WHERE id IN ($1:csv)", [data])
     .then(function (data) {
         // success;
@@ -675,7 +663,7 @@ db.any("SELECT * FROM table WHERE id IN ($1:csv)", [data])
         console.log("ERROR:", error.message || error);
     });
 ```
-NOTE: With this approach `data` has to be inside an array.
+NOTE: `data` has to be inside an array.
 
 #### INSERT Special Numbers
 Floating-point types can accept special strings: `NaN`, `+Infinity` and `-Infinity`:
