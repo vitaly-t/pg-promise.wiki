@@ -663,7 +663,7 @@ db.any("SELECT * FROM table WHERE id IN ($1:csv)", [data])
         console.log("ERROR:", error.message || error);
     });
 ```
-NOTE: `data` has to be inside an array.
+NOTE: `data` must be a parameter inside an array.
 
 #### INSERT Special Numbers
 Floating-point types can accept special strings: `NaN`, `+Infinity` and `-Infinity`:
