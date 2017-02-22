@@ -1,4 +1,4 @@
-Here are some to-do notes that I'm making for myself.
+Here are some to-do notes that I'm keeping for myself.
 
 ---
 
