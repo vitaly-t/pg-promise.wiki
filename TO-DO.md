@@ -6,4 +6,4 @@ Here are some to-do notes that I'm making for myself.
 
 ---
 
-Last updated: June 14, 2016
+Last updated: Feb 22, 2017
