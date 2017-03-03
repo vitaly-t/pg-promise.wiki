@@ -46,59 +46,59 @@ The protocol is fully customizable / extendable via event [extend].
 You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/master/examples) for a quick copy'n paste of the code snippets provided here. For all recommended reads see the [project's WiKi](https://github.com/vitaly-t/pg-promise/wiki).
 
 #### Simple SELECT
-```javascript
+```js
 db.any("select * from users where active=$1", [true])
-    .then(function (data) {
+    .then(data => {
         // success;
     })
-    .catch(function (error) {
+    .catch(error => {
         // error;
     });
 ```
 See: [any]
 
 #### Simple INSERT
-```javascript
+```js
 db.none("insert into users(name, active) values($1, $2)", ['John', true])
-    .then(function () {
+    .then(() => {
         // success;
     })
-    .catch(function (error) {
+    .catch(error => {
         // error;
     });
 ```
 See: [none]
 
 #### INSERT with result
-```javascript
+```js
 db.one("insert into users(name, active) values($1, $2) returning id", ['John', true])
-    .then(function (data) {
+    .then(data => {
         console.log(data.id); // print new user id;
     })
-    .catch(function (error) {
+    .catch(error => {
         console.log("ERROR:", error.message || error); // print error;
     });
 ```
 See: [one]
 
 #### Functions & Procedures
-```javascript
+```js
 db.func('myFuncName', [123, new Date()])
-    .then(function (data) {
+    .then(data => {
         console.log("DATA:", data); // print data;
     })
-    .catch(function (error) {
+    .catch(error => {
         console.log("ERROR:", error.message || error); // print the error;
     });
 ```
 See: [func]
 
-```javascript
+```js
 db.proc('myProcName', [123, new Date()])
-    .then(function (data) {
+    .then(data => {
         console.log("DATA:", data); // print data, if any;
     })
-    .catch(function (error) {
+    .catch(error => {
         console.log("ERROR:", error.message || error); // print the error;
     });
 ```
@@ -111,16 +111,16 @@ See: [proc]
 
 Using the [syntax supported by node-postgres](https://github.com/brianc/node-postgres/wiki/Parameterized-queries-and-Prepared-Statements#prepared-statements):
 
-```javascript
+```js
 db.one({
     name: "find-user",
     text: "select * from users where id = $1", // can also be a QueryFile object
     values: [1]
 })
-    .then(function (user) {
+    .then(user => {
         // user found;
     })
-    .catch(function (error) {
+    .catch(error => {
         // error;    
     });
 ```
@@ -130,15 +130,15 @@ See also: [PreparedStatement], [QueryFile].
 
 Using the [syntax supported by node-postgres](https://github.com/brianc/node-postgres/wiki/Parameterized-queries-and-Prepared-Statements#parameterized-queries):
 
-```javascript
+```js
 db.one({
     text: "select * from users where id = $1", // can also be a QueryFile object
     values: [1]
 })
-    .then(function (user) {
+    .then(user => {
         // user found;
     })
-    .catch(function (error) {
+    .catch(error => {
         // error;    
     });
 ```
@@ -147,14 +147,15 @@ See also: [ParameterizedQuery], [QueryFile].
 #### Raw Result
 
 When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L14) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L16) (number of affected rows) or the [fields](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L19) (column details), use method `result(query, values)` to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object passed from [PG](https://github.com/brianc/node-postgres).
-```javascript
+
+```js
 // delete all inactive users;
 db.result("delete from users where active = $1", false)
-    .then(function (result) {
+    .then(result => {
         // rowCount = number of rows affected by the query
         console.log(result.rowCount); // print how many records were deleted;
     })
-    .catch(function (error) {
+    .catch(error => {
         console.log("ERROR:", error.message || error);
     });
 ```
@@ -164,23 +165,24 @@ See: [result]
 
 #### Single Parameter
 
-```javascript
+```js
 db.one("select * from users where id=$1", 123)
-    .then(function (user) {
+    .then(user => {
         console.log(user); // print user object;
     })
-    .catch(function (error) {
+    .catch(error => {
         // error;    
     });
 ```
 
 #### Multiple Parameters
-```javascript
+
+```js
 db.any("select * from users where created < $1 and active = $2", [new Date(), true])
-    .then(function (data) {
+    .then(data => {
         console.log("DATA:", data); // print data;
     })
-    .catch(function (error) {
+    .catch(error => {
         console.log("ERROR:", error.message || error); // print the error;
     });
 ```
@@ -189,16 +191,16 @@ db.any("select * from users where created < $1 and active = $2", [new Date(), tr
 
 [Named Parameters](https://github.com/vitaly-t/pg-promise#named-parameters) are defined using syntax `$*propName*`, where `*` is any of the following open-close pairs: `{}`, `()`, `[]`, `<>`, `//`, so you can use one to your liking, but remember that `${}` is reserved by ES6 template strings.
 
-```javascript
+```js
 db.any("select * from users where name = ${name} and active = $/active/",
     {
         name: 'John',
         active: true
     })
-    .then(function (data) {
+    .then(data => {
         console.log("DATA:", data); // print data;
     })
-    .catch(function (error) {
+    .catch(error => {
         console.log("ERROR:", error.message || error); // print the error;
     });
 ```
