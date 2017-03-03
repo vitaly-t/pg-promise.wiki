@@ -210,22 +210,22 @@ Combinations of different open-close symbols are not allowed.
 
 #### Parameters-Functions
 
-```javascript
+```js
 var account = {
     balance: 123.45,
     expenses: 2.7,
     margin: 0.1,
-    total: function () {
+    total: () => {
         var t = this.balance + this.expenses;
         return this.margin ? (t + t * this.margin / 10) : t;
     }
 };
 
 db.none("insert into activity values(${balance}, ${total})", account)
-    .then(function () {
+    .then(() => {
         // success;
     })
-    .catch(function (error) {
+    .catch(error => {
         // error;
     });
 ```
@@ -257,13 +257,13 @@ Added in version 3.4.0, [Open Values] simplify string concatenation for escaped 
 
 where `*` is any of: `{}`, `()`, `[]`, `<>`, `//`.
 
-```javascript
+```js
 // using variable $1#
 db.any("select * from users where name like '%$1#%'", "John")
-    .then(function (data) {
+    .then(data => {
         // success;
     })
-    .catch(function (error) {
+    .catch(error => {
         // error;
     });
 ```
@@ -297,15 +297,15 @@ See also: [as.name]
 
 - as a property of an object:
 ```js
-db.none("insert into data(point) values(${vector})",
+db.none('insert into data(point) values(${vector})',
     {
         // 2D array of integers: int[][];
         vector: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     })
-    .then(function () {
+    .then(() => {
         // success;
     })
-    .catch(function (error) {
+    .catch(error => {
         // error;
     });
 ```
@@ -313,15 +313,15 @@ db.none("insert into data(point) values(${vector})",
 - as an element inside the array of parameters:
 
 ```js
-db.none("insert into data(labels) values($1)",
+db.none('insert into data(labels) values($1)',
     [
         // 3D array of strings: text[][][];
         [[['one'], ['two']], [['three'], ['four']]]
     ])
-    .then(function () {
+    .then(() => {
         // success;
     })
-    .catch(function (error) {
+    .catch(error => {
         // error;    
     });
 ```
@@ -332,7 +332,7 @@ You can also pass an array as the return result from a function, if the array ne
 [Tasks](https://github.com/vitaly-t/pg-promise#tasks) are for executing multiple queries against the same connection. Also see [Chaining Queries].
 
 ```js
-db.task(function (t) {
+db.task(t => {
         // `t` and `this` here are the same;
         // this.ctx = task config + state context;
         return t.one("select * from users where id=$1", 123)
