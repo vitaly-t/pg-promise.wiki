@@ -333,18 +333,17 @@ You can also pass an array as the return result from a function, if the array ne
 
 ```js
 db.task(t => {
-        // `t` and `this` here are the same;
         // this.ctx = task config + state context;
         return t.one("select * from users where id=$1", 123)
             .then(function (user) {
                 return t.any("select * from events where login=$1", user.name);
             });
     })
-    .then(function (events) {
+    .then(events => {
         // success;
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);    
+    .catch(error => {
+        // error;
     });
 ```
 
@@ -352,18 +351,18 @@ The same example, using [ES6 generators]:
 
 ```js
 db.task(function * (t) {
-        // this = t = task protocol context;
         // this.ctx = task config + state context;
         let user = yield t.one("select * from users where id=$1", 123);
         return yield t.any("select * from events where login=$1", user.name);
     })
-    .then(function (events) {
+    .then(events => {
         // success;
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);
+    .catch(error => {
+        // error
     });
 ```
+
 A [task](https://github.com/vitaly-t/pg-promise#tasks) is very similar to a transaction, without the `BEGIN`->`COMMIT`/`ROLLBACK` part.
 
 ## Transactions
@@ -375,8 +374,7 @@ Same as for tasks, the callback can be either a simple function or an ES6 genera
 #### Simple
 
 ```js
-db.tx(function (t) {
-        // `t` and `this` here are the same;
+db.tx(t => {
         // this.ctx = transaction config + state context;
         return t.batch([
             t.none("update users set active=$1 where id=$2", [true, 123]),
@@ -392,8 +390,9 @@ db.tx(function (t) {
 ```
 
 #### With Results
+
 ```js
-db.tx(function (t) {
+db.tx(t => {
         // `t` and `this` here are the same;
         // this.ctx = transaction config + state context;
         return t.batch([
@@ -402,12 +401,12 @@ db.tx(function (t) {
         ]);
     })
     // using .spread(function(user, event)) is best here, if supported;
-    .then(function (data) {
+    .then(data => {
         console.log(data[0].id); // print new user id;
         console.log(data[1].id); // print new event id;
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);    
+    .catch(error => {
+        // error
     });
 ```
 
