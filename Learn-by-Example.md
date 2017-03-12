@@ -39,7 +39,7 @@ This tutorial is to be used for quick reference and to help first time users get
 
 Query method names reflect how many rows the query is expected to return: [none], [one], [many], [oneOrNone], [manyOrNone] = [any]. Do not confuse it with the number of rows affected by the query, which is a different thing.
 
-There is also a generic [query] method, plus a few specialized methods: [result], [task], [tx], [stream], [map] and [each]. And while inside a task or transaction, there are additional methods [batch], [sequence] and [page].
+There is also a generic [query] method, plus a few specialized methods: [result], [task], [tx], [stream], [map], [each], [func] and [proc]. And while inside a task or transaction, there are additional methods [batch], [sequence] and [page].
 
 The protocol is fully customizable / extendable via event [extend].
 
@@ -760,6 +760,8 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [UNLISTEN]:https://www.postgresql.org/docs/9.5/static/sql-unlisten.html
 [poolIdleTimeout]:https://github.com/brianc/node-postgres/blob/master/lib/defaults.js#L44
 [connect]:http://vitaly-t.github.io/pg-promise/Database.html#.connect
+[func]:http://vitaly-t.github.io/pg-promise/Database.html#.func
+[proc]:http://vitaly-t.github.io/pg-promise/Database.html#.proc
 [map]:http://vitaly-t.github.io/pg-promise/Database.html#.map
 [each]:http://vitaly-t.github.io/pg-promise/Database.html#.each
 [extend]:http://vitaly-t.github.io/pg-promise/global.html#event:extend
