@@ -10,7 +10,7 @@ db.one("select * from users where id = $1", 123)
     });
 ```
 
-When you want to execute more than 1 query at a time, you should formulate each such query block as a task, and then execute it either as a simple task (via method [task]), or as a transaction (via method [tx]).
+And when you want to execute more than 1 query at a time, you should formulate each such query block as a task, and then execute it either as a simple task (via method [task]), or as a transaction (via method [tx]).
 
 ```js
 db.task(t=> {
