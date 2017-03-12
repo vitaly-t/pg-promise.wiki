@@ -2,10 +2,10 @@ When executing a single query, you should use query methods of the database obje
 
 ```javascript
 db.one("select * from users where id = $1", 123)
-    .then(function (data) {
+    .then(data => {
         // success;
     })
-    .catch(function (error) {
+    .catch(error => {
         // error;
     });
 ```
