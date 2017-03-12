@@ -10,7 +10,7 @@ db.one("select * from users where id = $1", 123)
     });
 ```
 
-And when you execute more than 1 query at a time, you should do it as a task (method [task]) or as a transaction (method [tx]).
+And when you execute more than 1 query at a time, you should do it as a task (method [task]) or as a transaction (method [tx]), both offer identical protocol.
 
 ```js
 db.task(t => {
