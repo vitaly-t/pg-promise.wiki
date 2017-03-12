@@ -27,9 +27,9 @@ db.task(t=> {
     });
 ```
 
-The key difference is that each query on the database level uses its own connection from the pool, while all queries inside a task or transaction are executed against the same connection.
+The key difference is that each query on the database level acquires its own connection from the pool, while a task/transaction acquires only one connection, to be used by all quires inside.
 
-If you do not follow the advised approach, chaining database-level queries rather than using tasks, your application will perform better under a small load, due to more connections allocated in parallel, but under a heavy load it will quickly deplete the connection pool, crippling performance and scalability of your application.
+If you do not follow the advised approach, your application will perform better under a small load, due to more connections allocated in parallel, but under a heavy load it will quickly deplete the connection pool, crippling performance and scalability of your application.
 
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#.task
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
