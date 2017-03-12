@@ -10,19 +10,19 @@ db.one("select * from users where id = $1", 123)
     });
 ```
 
-And when you want to execute more than 1 query at a time, you should formulate each such query block as a task, and then execute it either as a simple task (via method [task]), or as a transaction (via method [tx]).
+And when you execute more than 1 query at a time, you should do it as a task (method [task]) or as a transaction (method [tx]).
 
 ```js
-db.task(t=> {
+db.task(t => {
     return t.one("SELECT id FROM Users WHERE name = $1", 'John')
         .then(user => {
             return t.any("SELECT * from Events WHERE userId = $1", user.id);
         });
 })
-    .then(events=> {
+    .then(events => {
         // success
     })
-    .catch(error=> {
+    .catch(error => {
         // error
     });
 ```
