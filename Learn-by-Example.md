@@ -335,7 +335,7 @@ You can also pass an array as the return result from a function, if the array ne
 db.task(t => {
         // this.ctx = task config + state context;
         return t.one("select * from users where id=$1", 123)
-            .then(function (user) {
+            .then(user => {
                 return t.any("select * from events where login=$1", user.name);
             });
     })
@@ -381,11 +381,11 @@ db.tx(t => {
             t.none("insert into audit(status, id) values($1, $2)", ['active', 123])
         ]);
     })
-    .then(function (data) {
+    .then(data => {
         // success;
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);
+    .catch(error => {
+        console.log("ERROR:", error);
     });
 ```
 
@@ -413,13 +413,13 @@ db.tx(t => {
 #### Nested
 
 ```js
-db.tx(function (t1) {
+db.tx(t1 => {
         // this = t1 = transaction protocol context;
         // this.ctx = transaction config + state context;
         return this.batch([
             t1.none("update users set active=$1 where id=$2", [true, 123]),
             t1.none("insert into audit(status, id) values($1, $2)", ['active', 123]),
-            t1.tx(function (t2) {
+            t1.tx(t2 => {
                 // t2 = this != t1
                 return this.batch([
                     t2.one("insert into users(name) values($1) returning id", "John"),
@@ -428,20 +428,20 @@ db.tx(function (t1) {
             })
         ]);
     })
-    .then(function (data) {
+    .then(data => {
         console.log(data[2][0].id); // print new user id;
         console.log(data[2][1].id); // print new event id;
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);
+    .catch(error => {
+        console.log("ERROR:", error);
     });
 ```
 NOTE: You can use `this` instead of parameters `t1` and `t2`.
 
 And if [Bluebird](https://github.com/petkaantonov/bluebird) is your promise library, you can replace the last `then` section with:
-```javascript
+```js
     .get(2)
-    .spread(function (user, event) {
+    .spread((user, event) => {
         console.log(user.id); // print new user id;
         console.log(event.id); // print new event id;
     })
@@ -452,7 +452,7 @@ Please be aware of the [limitations](https://github.com/vitaly-t/pg-promise#limi
 
 Use method [sequence] when executing massive transactions, like bulk inserts, with way over 1,000 records.
 
-```javascript
+```js
 function source(index) {   
     // create and return a promise object dynamically,
     // based on the index passed;
@@ -463,15 +463,15 @@ function source(index) {
     // throwing an error will result in a reject;
 }
 
-db.tx(function (t) {
+db.tx(t => {
     // `t` and `this` here are the same;
     return this.sequence(source);
 })
-    .then(function (data) {
+    .then(data => {
         // success;
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);
+    .catch(error => {
+        console.log("ERROR:", error);
     });
 ```
 
@@ -486,11 +486,11 @@ db.tx(t=> {
         // `t` and `this` here are the same;
         return this.sequence(source, {limit: 100000});
     })
-    .then(function (data) {
+    .then(data => {
         // success;
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);
+    .catch(error => {
+        // error
     });
 ```
 
@@ -514,16 +514,16 @@ var JSONStream = require('JSONStream');
 // to format queries properly, via pg-promise;
 var qs = new QueryStream('select * from users');
 
-db.stream(qs, function (s) {
+db.stream(qs, s => {
         // initiate streaming into the console:
         s.pipe(JSONStream.stringify()).pipe(process.stdout);
     })
-    .then(function (data) {
+    .then(data => {
         console.log("Total rows processed:", data.processed,
             "Duration in milliseconds:", data.duration);
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);
+    .catch(error => {
+        console.log("ERROR:", error);
     });
 ```
 This can be very useful for large data outputs, like table exports. See [stream].
@@ -553,14 +553,14 @@ function receiver(_, data) {
     return this.sequence(source, dest);
 }
 
-db.tx(function () {
-    return spex.stream.read.call(this, rs, receiver);
+db.tx(t => {
+    return spex.stream.read.call(t, rs, receiver);
 })
-    .then(function (data) {
+    .then(data => {
         console.log("DATA:", data);
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);
+    .catch(error => {
+        console.log("ERROR:", error);
     });
 ```
 
@@ -580,14 +580,14 @@ function receiver(_, data) {
     console.log("USER:", data[0]);
 }
 
-db.stream(qs, function (s) {
+db.stream(qs, s => {
         return spex.stream.read(s, receiver);
     })
-    .then(function (data) {
+    .then(data => {
         // success;
     })
     .catch(function (error) {
-        console.log("ERROR:", error.message || error);
+        // error;
     });
 ```
 
@@ -601,7 +601,7 @@ db.stream(qs, function (s) {
 var sco; // shared connection object
 
 db.connect()
-    .then(obj=> {
+    .then(obj => {
         sco = obj;
         sco.client.on('notification', data => {
             console.log('Received:', data);
@@ -609,10 +609,10 @@ db.connect()
         });
         return sco.none('LISTEN $1~', 'my-channel');
     })
-    .catch(error=> {
+    .catch(error => {
         console.log('Error:', error);
     })
-    .finally(()=> {
+    .finally(() => {
         if (sco) {
             sco.done(); // releasing the connection back to the pool
         }
@@ -626,7 +626,7 @@ db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
     .then(()=> {
         console.log('Notification sent.');
     })
-    .catch(error=> {
+    .catch(error => {
         console.log('NOTIFY error:', error);
     });
 ```
@@ -635,14 +635,14 @@ db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
 
 ```js
 db.connect({direct: true})
-    .then(sco=> {
+    .then(sco => {
         sco.client.on('notification', data => {
             console.log('Received:', data);
             // data.payload = 'my payload string'
         });
         return sco.none('LISTEN $1~', 'my-channel');
     })
-    .catch(error=> {
+    .catch(error => {
         console.log('Error:', error);
     });
 ```
@@ -653,14 +653,15 @@ However, we can still save `sco` and call `sco.done()` at some point, if we want
 See also: [connect], [UNLISTEN]
 
 #### WHERE col IN (values)
+
 ```js
 var data = [1, 'two', 3, 'four'];
 
 db.any("SELECT * FROM table WHERE id IN ($1:csv)", [data])
-    .then(function (data) {
+    .then(data => {
         // success;
     })
-    .catch(function (error) {
+    .catch(error => {
         console.log("ERROR:", error.message || error);
     });
 ```
@@ -668,13 +669,14 @@ NOTE: `data` must be a parameter inside an array.
 
 #### INSERT Special Numbers
 Floating-point types can accept special strings: `NaN`, `+Infinity` and `-Infinity`:
-```javascript
+
+```js
 db.none("insert into test values($1, $2, $3, $4)", [123, NaN, 1/0, -1/0])
-    .then(function () {
+    .then(() => {
         // success;
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);
+    .catch(error => {
+        console.log("ERROR:", error);
     });
 // This will execute the following query:
 // insert into test values(123, 'NaN', '+Infinity', '-Infinity')
@@ -686,57 +688,64 @@ db.none("insert into test values($1, $2, $3, $4)", [123, NaN, 1/0, -1/0])
 var fs = require('fs');
 
 // read in image in raw format (as type Buffer):
-fs.readFile('image.jpg', function (err, imgData) {
+fs.readFile('image.jpg', (err, imgData) => {
     // inserting data into column 'img' of type 'bytea':
     db.none('insert into images(img) values ($1)', imgData)
-        .then(function () {
+        .then(() => {
             // success;
         })
-        .catch(function (error) {
-            console.log("ERROR:", error.message || error);
+        .catch(error => {
+            // error;
         });
 });
 ```
 
 #### INSERT JSON
-```javascript
+
+```js
 var user = {
     name: "John",
     age: 30,
     active: true
 };
 ```
+
 * as an array element:
-```javascript
+
+```js
 // 'info' column is of type json;
 db.none("insert into users(info) values($1)", [user])
-    .then(function () {
+    .then(() => {
         // success;
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);
+    .catch(error => {
+        console.log("ERROR:", error);
     });
 ```
+
 * as an object property:
-```javascript
+
+```js
 db.none("insert into users(info) values(${obj})", {
     obj: user
 })
-    .then(function () {
+    .then(() => {
         // success;
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);
+    .catch(error => {
+        // error;
     });
 ```
+
 * via [`this` reference](https://github.com/vitaly-t/pg-promise#this-reference):
-```javascript
+
+```js
 db.none("insert into users(info) values(${this})", user)
-    .then(function () {
+    .then(() => {
         // success;
     })
-    .catch(function (error) {
-        console.log("ERROR:", error.message || error);
+    .catch(error => {
+        // error;
     });
 ```
 
