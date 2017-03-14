@@ -27,7 +27,7 @@ db.task(t => {
     });
 ```
 
-The key difference is that each query on the database level acquires its own connection from the pool, while a task/transaction acquires only one connection, to be used by all quires inside.
+The key difference is that each query on the database level acquires its own connection from the pool, while a task/transaction acquires only one connection, to be used by all queries inside.
 
 If you do not follow the advised approach, your application will perform better under a small load, due to more connections allocated in parallel, but under a heavy load it will quickly deplete the connection pool, crippling performance and scalability of your application.
 
