@@ -21,7 +21,7 @@ Most of the connection parameters are optional. See the [default values](https:/
 ```js
 var cn = {
     host: 'localhost',
-    port: 5433,
+    port: 5432,
     database: 'my-database-name',
     user: 'user-name',
     password: 'user-password'
