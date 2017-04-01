@@ -131,9 +131,9 @@ Let's consider a simple transaction with three queries:
 ```js
 db.tx(t=> {
         return t.batch([
-            t.none("INSERT INTO Users(name, age) VALUES($1, $2)", ['John', 23]),
-            t.none("DELETE FROM Log WHERE userName = $1", 'John'),
-            t.one("SELECT count(*) FROM Users")
+            t.none('INSERT INTO Users(name, age) VALUES($1, $2)', ['John', 23]),
+            t.none('DELETE FROM Log WHERE userName = $1', 'John'),
+            t.one('SELECT count(*) FROM Users')
         ]);
     })
     .then(data=> {
@@ -174,9 +174,9 @@ Now we can re-implement our transaction like this:
 ```js
 db.tx(t=> {
         return t.any(joinQueries([
-            {query: "INSERT INTO Users(name, age) VALUES($1, $2)", values: ['John', 23]},
-            {query: "DELETE FROM Log WHERE userName = $1", values: 'John'},
-            "SELECT count(*) FROM Users"
+            {query: 'INSERT INTO Users(name, age) VALUES($1, $2)', values: ['John', 23]},
+            {query: 'DELETE FROM Log WHERE userName = $1', values: 'John'},
+            'SELECT count(*) FROM Users'
         ]));
     })
     .then(data=> {
