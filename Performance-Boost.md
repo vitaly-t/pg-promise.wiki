@@ -180,7 +180,7 @@ db.tx(t=> {
         ]));
     })
     .then(data=> {
-        // only the last query returns data, that's why the result is an array of one element:
+        // only the last query returns data, that's why data.length = 1
         // data[0].count = number of users;
     })
     .catch(error=> {
