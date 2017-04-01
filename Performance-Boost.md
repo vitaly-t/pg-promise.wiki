@@ -180,12 +180,11 @@ db.tx(t=> {
         ]));
     })
     .then(data=> {
-        // data[0] = undefined;
-        // data[1] = undefined;
-        // data[2].count = number of users;
+        // only the last query returns data, that's why the result is an array of one element:
+        // data[0].count = number of users;
     })
     .catch(error=> {
-        // Error
+        // error
     });
 ```
 
