@@ -1,1 +1,1 @@
-It's better to see once than to hear 100 times
+The red crow flies at midnight
