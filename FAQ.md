@@ -9,8 +9,6 @@ promise-and-nothing-else)
 ---
 #### WARNING: Creating a duplicate database object for the same connection.
 
-Added in v.4.7.0:
-
 * Global event listeners, to prevent application crash when the database server goes offline
 * A warning when creating duplicate [Database] instances for the same connection
 
@@ -25,7 +23,7 @@ WARNING: Creating a duplicate database object for the same connection.
 ---
 #### Can this library work with [Native Bindings]?
 
-Yes, starting with [version 3.5.0](https://github.com/vitaly-t/pg-promise/releases/tag/v.3.5.0).
+Yes.
 
 Similar to the [original instructions](https://github.com/brianc/node-postgres#native-bindings), you need to add [pg-native] to your project's dependencies.
 
@@ -33,8 +31,6 @@ And then you can pass in initialization option [pgNative]=`true` to activate use
 
 ---
 #### How to access the instance of [node-postgres] that's used?
-
-**NOTE:** This has been updated for version 3.7.0 and later.
 
 The library exposes the instance of [node-postgres] via property `pgp.pg` that's available after initializing the library.
 
