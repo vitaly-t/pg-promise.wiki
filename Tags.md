@@ -6,11 +6,11 @@ The top priority is when the `tag` is provided in-line during task or transactio
 
 ```js
 db.task('myTask', t => {
-    // return result - promise;
+
 });
 
 db.tx('myTransaction', t => {
-    // return result - promise;
+
 });
 ```
 i.e. the `tag` is inserted just before the callback function (for better code readability).
@@ -19,7 +19,7 @@ The second priority is when your callback function has its default `tag` set:
 
 ```js
 var myTask = t => {
-    // return promise-result;
+
 }
 myTask.tag = 'MyTaskFunction'; // default tag for the task;
 ```
@@ -29,6 +29,7 @@ When no `tag` is provided via the previous methods, the library will attempt to 
 When handling events [task](https://github.com/vitaly-t/pg-promise#task), [transact](https://github.com/vitaly-t/pg-promise#transact), [query](https://github.com/vitaly-t/pg-promise#query) and [receive](https://github.com/vitaly-t/pg-promise#receive) you are given the complete context, including the `tag`, to allow detailed, context-linked logging.
 
 Example:
+
 ```js
 // Initialization Options;
 var options = {
