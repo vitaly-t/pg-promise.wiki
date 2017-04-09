@@ -47,7 +47,7 @@ You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/
 
 #### Simple SELECT
 ```js
-db.any("select * from users where active=$1", [true])
+db.any('SELECT * FROM users WHERE active = $1', [true])
     .then(data => {
         // success;
     })
@@ -59,7 +59,7 @@ See: [any]
 
 #### Simple INSERT
 ```js
-db.none("insert into users(name, active) values($1, $2)", ['John', true])
+db.none('INSERT INTO users(name, active) VALUES($1, $2)', ['John', true])
     .then(() => {
         // success;
     })
@@ -71,12 +71,12 @@ See: [none]
 
 #### INSERT with result
 ```js
-db.one("insert into users(name, active) values($1, $2) returning id", ['John', true])
+db.one('INSERT INTO users(name, active) VALUES($1, $2) RETURNING id', ['John', true])
     .then(data => {
         console.log(data.id); // print new user id;
     })
     .catch(error => {
-        console.log("ERROR:", error.message || error); // print error;
+        console.log('ERROR:', error); // print error;
     });
 ```
 See: [one]
@@ -85,10 +85,10 @@ See: [one]
 ```js
 db.func('myFuncName', [123, new Date()])
     .then(data => {
-        console.log("DATA:", data); // print data;
+        console.log('DATA:', data); // print data;
     })
     .catch(error => {
-        console.log("ERROR:", error.message || error); // print the error;
+        console.log('ERROR:', error); // print the error;
     });
 ```
 See: [func]
@@ -96,15 +96,16 @@ See: [func]
 ```js
 db.proc('myProcName', [123, new Date()])
     .then(data => {
-        console.log("DATA:", data); // print data, if any;
+        console.log('DATA:', data); // print data, if any;
     })
     .catch(error => {
-        console.log("ERROR:", error.message || error); // print the error;
+        console.log('ERROR:', error.message || error); // print the error;
     });
 ```
 See: [proc]
 
 #### Prepared Statements
+
 [Postgres Prepared Statements](http://www.postgresql.org/docs/9.4/static/sql-prepare.html) serve two purposes:
  1. Performance optimization (for complex queries only), via cached execution plan;
  2. [SQL injection](https://en.wikipedia.org/wiki/SQL_injection) prevention, as data and queries are passed in separately.
@@ -113,8 +114,8 @@ Using the [syntax supported by node-postgres](https://github.com/brianc/node-pos
 
 ```js
 db.one({
-    name: "find-user",
-    text: "select * from users where id = $1", // can also be a QueryFile object
+    name: 'find-user',
+    text: 'SELECT * FROM users WHERE id = $1', // can also be a QueryFile object
     values: [1]
 })
     .then(user => {
@@ -132,7 +133,7 @@ Using the [syntax supported by node-postgres](https://github.com/brianc/node-pos
 
 ```js
 db.one({
-    text: "select * from users where id = $1", // can also be a QueryFile object
+    text: 'SELECT * FROM users WHERE id = $1', // can also be a QueryFile object
     values: [1]
 })
     .then(user => {
@@ -150,13 +151,13 @@ When you want to access the original [Result](https://github.com/brianc/node-pos
 
 ```js
 // delete all inactive users;
-db.result("delete from users where active = $1", false)
+db.result('DELETE FROM users WHERE active = $1', false)
     .then(result => {
         // rowCount = number of rows affected by the query
         console.log(result.rowCount); // print how many records were deleted;
     })
     .catch(error => {
-        console.log("ERROR:", error.message || error);
+        console.log('ERROR:', error);
     });
 ```
 See: [result]
@@ -166,7 +167,7 @@ See: [result]
 #### Single Parameter
 
 ```js
-db.one("select * from users where id=$1", 123)
+db.one('SELECT * FROM users WHERE id=$1', 123)
     .then(user => {
         console.log(user); // print user object;
     })
