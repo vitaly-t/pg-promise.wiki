@@ -1,15 +1,15 @@
-Everything in the library is exposed via a flexible system of events, each providing a complete context. Tags extend such context for tasks and transactions, so they can be easily tracked and logged with complete detail.
+Everything in the library is exposed via a flexible system of events, each providing a complete context. Tags extend such context for tasks and transactions, so they can be easily tracked and logged with complete details.
 
 Tags can be provided in 3 different ways, with a certain priority.
 
 The top priority is when the `tag` is provided in-line during task or transaction execution:
 
 ```javascript
-db.task("myTask", function(){
+db.task("myTask", t => {
     // return result - promise;
 });
 
-db.tx("myTransaction", function(){
+db.tx("myTransaction", t => {
     // return result - promise;
 });
 ```
@@ -17,8 +17,8 @@ i.e. the `tag` is inserted just before the callback function (for better code re
 
 The second priority is when your callback function has its default `tag` set:
 
-```javascript
-function myTask(t){
+```js
+var myTask = t => {
     // return promise-result;
 }
 myTask.tag = "MyTaskFunction"; // default tag for the task;
@@ -29,10 +29,10 @@ When no `tag` is provided via the previous methods, the library will attempt to 
 When handling events [task](https://github.com/vitaly-t/pg-promise#task), [transact](https://github.com/vitaly-t/pg-promise#transact), [query](https://github.com/vitaly-t/pg-promise#query) and [receive](https://github.com/vitaly-t/pg-promise#receive) you are given the complete context, including the `tag`, to allow detailed, context-linked logging.
 
 Example:
-```javascript
+```js
 // Initialization Options;
 var options = {
-    query: function (e) {
+    query: e => {
         if (e.ctx) {
             // e.ctx.tag - is the tag set;
             // the query is part of a task or transaction;
@@ -44,14 +44,14 @@ var options = {
         }
         console.log("QUERY:", e.query);
     },
-    task: function (e) {
+    task: e => {
         if (e.ctx.finish) {
             console.log("Task/Finish:", e.ctx.tag);
         } else {
             console.log("Task/Start:", e.ctx.tag);
         }
     },
-    transact: function (e) {
+    transact: e => {
         if (e.ctx.finish) {
             console.log("TX/Finish:", e.ctx.tag);
         } else {
