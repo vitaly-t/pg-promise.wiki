@@ -4,12 +4,12 @@ Tags can be provided in 3 different ways, with a certain priority.
 
 The top priority is when the `tag` is provided in-line during task or transaction execution:
 
-```javascript
-db.task("myTask", t => {
+```js
+db.task('myTask', t => {
     // return result - promise;
 });
 
-db.tx("myTransaction", t => {
+db.tx('myTransaction', t => {
     // return result - promise;
 });
 ```
@@ -21,7 +21,7 @@ The second priority is when your callback function has its default `tag` set:
 var myTask = t => {
     // return promise-result;
 }
-myTask.tag = "MyTaskFunction"; // default tag for the task;
+myTask.tag = 'MyTaskFunction'; // default tag for the task;
 ```
 
 When no `tag` is provided via the previous methods, the library will attempt to use the name of the callback function. In the example above, if we skip `myTask.tag = "MyTaskFunction";`, then it is the same as having `myTask.tag = "myTask";` instead. And if the callback function is nameless, only then there will be no tag provided.
@@ -42,20 +42,20 @@ var options = {
                 // log the task details;
             }
         }
-        console.log("QUERY:", e.query);
+        console.log('QUERY:', e.query);
     },
     task: e => {
         if (e.ctx.finish) {
-            console.log("Task/Finish:", e.ctx.tag);
+            console.log('Task/Finish:', e.ctx.tag);
         } else {
-            console.log("Task/Start:", e.ctx.tag);
+            console.log('Task/Start:', e.ctx.tag);
         }
     },
     transact: e => {
         if (e.ctx.finish) {
-            console.log("TX/Finish:", e.ctx.tag);
+            console.log('TX/Finish:', e.ctx.tag);
         } else {
-            console.log("TX/Start:", e.ctx.tag);
+            console.log('TX/Start:', e.ctx.tag);
         }
     }
 };
