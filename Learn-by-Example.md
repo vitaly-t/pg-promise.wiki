@@ -181,7 +181,7 @@ db.one('SELECT * FROM users WHERE id = $1', 123)
 ```js
 db.any('SELECT * FROM users WHERE created < $1 AND active = $2', [new Date(), true])
     .then(data => {
-        console.log("DATA:", data); // print data;
+        console.log('DATA:', data); // print data;
     })
     .catch(error => {
         console.log('ERROR:', error); // print the error;
@@ -624,7 +624,7 @@ db.connect()
 Sending a notification example:
 
 ```js
-db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
+db.none('NOTIFY $1~, $2', ['my-channel', 'my payload string'])
     .then(() => {
         console.log('Notification sent.');
     })
