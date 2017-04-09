@@ -167,7 +167,7 @@ See: [result]
 #### Single Parameter
 
 ```js
-db.one('SELECT * FROM users WHERE id=$1', 123)
+db.one('SELECT * FROM users WHERE id = $1', 123)
     .then(user => {
         console.log(user); // print user object;
     })
@@ -179,12 +179,12 @@ db.one('SELECT * FROM users WHERE id=$1', 123)
 #### Multiple Parameters
 
 ```js
-db.any("select * from users where created < $1 and active = $2", [new Date(), true])
+db.any('SELECT * FROM users WHERE created < $1 AND active = $2', [new Date(), true])
     .then(data => {
         console.log("DATA:", data); // print data;
     })
     .catch(error => {
-        console.log("ERROR:", error.message || error); // print the error;
+        console.log('ERROR:', error); // print the error;
     });
 ```
 
@@ -193,18 +193,19 @@ db.any("select * from users where created < $1 and active = $2", [new Date(), tr
 [Named Parameters](https://github.com/vitaly-t/pg-promise#named-parameters) are defined using syntax `$*propName*`, where `*` is any of the following open-close pairs: `{}`, `()`, `[]`, `<>`, `//`, so you can use one to your liking, but remember that `${}` is reserved by ES6 template strings.
 
 ```js
-db.any("select * from users where name = ${name} and active = $/active/",
+db.any('SELECT * FROM users WHERE name = ${name} AND active = $/active/',
     {
         name: 'John',
         active: true
     })
     .then(data => {
-        console.log("DATA:", data); // print data;
+        console.log('DATA:', data); // print data;
     })
     .catch(error => {
-        console.log("ERROR:", error.message || error); // print the error;
+        console.log('ERROR:', error); // print the error;
     });
 ```
+
 Property with name `this` refers to the formatting object itself, to be injected as a JSON-formatted string (see [this reference](https://github.com/vitaly-t/pg-promise#this-reference)).
 
 Combinations of different open-close symbols are not allowed.
@@ -222,7 +223,7 @@ var account = {
     }
 };
 
-db.none("insert into activity values(${balance}, ${total})", account)
+db.none('INSERT INTO activity VALUES(${balance}, ${total})', account)
     .then(() => {
         // success;
     })
@@ -260,7 +261,7 @@ where `*` is any of: `{}`, `()`, `[]`, `<>`, `//`.
 
 ```js
 // using variable $1#
-db.any("select * from users where name like '%$1#%'", "John")
+db.any('SELECT * FROM users WHERE name LIKE '%$1#%'', 'John')
     .then(data => {
         // success;
     })
@@ -298,7 +299,7 @@ See also: [as.name]
 
 - as a property of an object:
 ```js
-db.none('insert into data(point) values(${vector})',
+db.none('INSERT INTO data(point) VALUES(${vector})',
     {
         // 2D array of integers: int[][];
         vector: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
@@ -314,7 +315,7 @@ db.none('insert into data(point) values(${vector})',
 - as an element inside the array of parameters:
 
 ```js
-db.none('insert into data(labels) values($1)',
+db.none('INSERT INTO data(labels) VALUES($1)',
     [
         // 3D array of strings: text[][][];
         [[['one'], ['two']], [['three'], ['four']]]
@@ -335,9 +336,9 @@ You can also pass an array as the return result from a function, if the array ne
 ```js
 db.task(t => {
         // this.ctx = task config + state context;
-        return t.one("select * from users where id=$1", 123)
+        return t.one('SELECT * FROM users WHERE id = $1', 123)
             .then(user => {
-                return t.any("select * from events where login=$1", user.name);
+                return t.any('SELECT * FROM events WHERE login = $1', user.name);
             });
     })
     .then(events => {
@@ -353,8 +354,8 @@ The same example, using [ES6 generators]:
 ```js
 db.task(function * (t) {
         // this.ctx = task config + state context;
-        let user = yield t.one("select * from users where id=$1", 123);
-        return yield t.any("select * from events where login=$1", user.name);
+        let user = yield t.one('SELECT * FROM users WHERE id = $1', 123);
+        return yield t.any('SELECT * FROM events WHERE login = $1', user.name);
     })
     .then(events => {
         // success;
