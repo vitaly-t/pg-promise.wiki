@@ -20,7 +20,8 @@ The second priority is when your callback function has its default `tag` set:
 ```js
 var myTask = t => {
 
-}
+};
+
 myTask.tag = 'MyTaskFunction'; // default tag for the task;
 ```
 
