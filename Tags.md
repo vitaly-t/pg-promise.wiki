@@ -25,7 +25,7 @@ var myTask = t => {
 myTask.tag = 'MyTaskFunction'; // default tag for the task;
 ```
 
-When no `tag` is provided via the previous methods, the library will attempt to use the name of the callback function. In the example above, if we skip `myTask.tag = "MyTaskFunction";`, then it is the same as having `myTask.tag = "myTask";` instead. And if the callback function is nameless, only then there will be no tag provided.
+When no `tag` is provided via the previous methods, the library will attempt to use the name of the callback function. In the example above, if we skip `myTask.tag = 'MyTaskFunction';`, then it is the same as having `myTask.tag = 'myTask';` instead. And if the callback function is nameless, only then there will be no tag provided.
 
 When handling events [task](https://github.com/vitaly-t/pg-promise#task), [transact](https://github.com/vitaly-t/pg-promise#transact), [query](https://github.com/vitaly-t/pg-promise#query) and [receive](https://github.com/vitaly-t/pg-promise#receive) you are given the complete context, including the `tag`, to allow detailed, context-linked logging.
 
