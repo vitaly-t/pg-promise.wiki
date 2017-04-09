@@ -379,15 +379,15 @@ Same as for tasks, the callback can be either a simple function or an ES6 genera
 db.tx(t => {
         // this.ctx = transaction config + state context;
         return t.batch([
-            t.none("update users set active=$1 where id=$2", [true, 123]),
-            t.none("insert into audit(status, id) values($1, $2)", ['active', 123])
+            t.none('UPDATE users SET active = $1 WHERE id = $2', [true, 123]),
+            t.none('INSERT INTO audit(status, id) VALUES($1, $2)', ['active', 123])
         ]);
     })
     .then(data => {
         // success;
     })
     .catch(error => {
-        console.log("ERROR:", error);
+        console.log('ERROR:', error);
     });
 ```
 
@@ -398,8 +398,8 @@ db.tx(t => {
         // `t` and `this` here are the same;
         // this.ctx = transaction config + state context;
         return t.batch([
-            t.one("insert into users(name) values($1) returning id", "John"),
-            t.one("insert into events(code) values($1) returning id", 123)
+            t.one('INSERT INTO users(name) VALUES($1) RETURNING id', 'John'),
+            t.one('INSERT INTO events(code) VALUES($1) RETURNING id', 123)
         ]);
     })
     // using .spread(function(user, event)) is best here, if supported;
