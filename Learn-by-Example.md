@@ -419,13 +419,13 @@ db.tx(t1 => {
         // this = t1 = transaction protocol context;
         // this.ctx = transaction config + state context;
         return this.batch([
-            t1.none("update users set active=$1 where id=$2", [true, 123]),
-            t1.none("insert into audit(status, id) values($1, $2)", ['active', 123]),
+            t1.none('UPDATE users SET active = $1 WHERE id = $2', [true, 123]),
+            t1.none('INSERT INTO audit(status, id) VALUES($1, $2)', ['active', 123]),
             t1.tx(t2 => {
                 // t2 = this != t1
                 return this.batch([
-                    t2.one("insert into users(name) values($1) returning id", "John"),
-                    t2.one("insert into events(code) values($1) returning id", 123)
+                    t2.one('INSERT INTO users(name) VALUES($1) RETURNING id', 'John'),
+                    t2.one('INSERT INTO events(code) VALUES($1) RETURNING id', 123)
                 ]);
             })
         ]);
@@ -435,7 +435,7 @@ db.tx(t1 => {
         console.log(data[2][1].id); // print new event id;
     })
     .catch(error => {
-        console.log("ERROR:", error);
+        console.log('ERROR:', error);
     });
 ```
 NOTE: You can use `this` instead of parameters `t1` and `t2`.
@@ -459,7 +459,7 @@ function source(index) {
     // create and return a promise object dynamically,
     // based on the index passed;
     if (index < 100000) {
-        return this.any('insert into test(name) values($1)', 'name-' + index);
+        return this.any('INSERT INTO test(name) VALUES($1)', 'name-' + index);
     }
     // returning or resolving with undefined ends the sequence;
     // throwing an error will result in a reject;
@@ -473,7 +473,7 @@ db.tx(t => {
         // success;
     })
     .catch(error => {
-        console.log("ERROR:", error);
+        console.log('ERROR:', error);
     });
 ```
 
@@ -481,7 +481,7 @@ The same example, but using ES6 generators, and with preset `limit`:
 
 ```js
 function * source(index) {
-    return yield this.any('insert into test(name) values($1)', 'name-' + index);
+    return yield this.any('INSERT INTO test(name) VALUES($1)', 'name-' + index);
 }
 
 db.tx(t=> {
@@ -514,18 +514,18 @@ var JSONStream = require('JSONStream');
 
 // you can also use pgp.as.format(query, values, options)
 // to format queries properly, via pg-promise;
-var qs = new QueryStream('select * from users');
+var qs = new QueryStream('SELECT * FROM users');
 
 db.stream(qs, s => {
         // initiate streaming into the console:
         s.pipe(JSONStream.stringify()).pipe(process.stdout);
     })
     .then(data => {
-        console.log("Total rows processed:", data.processed,
-            "Duration in milliseconds:", data.duration);
+        console.log('Total rows processed:', data.processed,
+            'Duration in milliseconds:', data.duration);
     })
     .catch(error => {
-        console.log("ERROR:", error);
+        console.log('ERROR:', error);
     });
 ```
 This can be very useful for large data outputs, like table exports. See [stream].
@@ -549,7 +549,7 @@ function receiver(_, data) {
     }
 
     function dest(index, data) {
-        return this.none('insert into primes values($1)', data);
+        return this.none('INSERT INTO primes VALUES($1)', data);
     }
 
     return this.sequence(source, dest);
@@ -559,10 +559,10 @@ db.tx(t => {
     return spex.stream.read.call(t, rs, receiver);
 })
     .then(data => {
-        console.log("DATA:", data);
+        console.log('DATA:', data);
     })
     .catch(error => {
-        console.log("ERROR:", error);
+        console.log('ERROR:', error);
     });
 ```
 
@@ -576,10 +576,10 @@ Let's throw in together pg-promise streaming + [stream reading](http://vitaly-t.
 var spex = require('spex')(Promise);
 var QueryStream = require('pg-query-stream');
 
-var qs = new QueryStream('select * from users');
+var qs = new QueryStream('SELECT * FROM users');
 
 function receiver(_, data) {
-    console.log("USER:", data[0]);
+    console.log('USER:', data[0]);
 }
 
 db.stream(qs, s => {
@@ -625,7 +625,7 @@ Sending a notification example:
 
 ```js
 db.none("NOTIFY $1~, $2", ['my-channel', 'my payload string'])
-    .then(()=> {
+    .then(() => {
         console.log('Notification sent.');
     })
     .catch(error => {
@@ -659,12 +659,12 @@ See also: [connect], [UNLISTEN]
 ```js
 var data = [1, 'two', 3, 'four'];
 
-db.any("SELECT * FROM table WHERE id IN ($1:csv)", [data])
+db.any('SELECT * FROM table WHERE id IN ($1:csv)', [data])
     .then(data => {
         // success;
     })
     .catch(error => {
-        console.log("ERROR:", error.message || error);
+        console.log('ERROR:', error);
     });
 ```
 NOTE: `data` must be a parameter inside an array.
@@ -673,15 +673,15 @@ NOTE: `data` must be a parameter inside an array.
 Floating-point types can accept special strings: `NaN`, `+Infinity` and `-Infinity`:
 
 ```js
-db.none("insert into test values($1, $2, $3, $4)", [123, NaN, 1/0, -1/0])
+db.none('INSERT INTO test VALUES($1, $2, $3, $4)', [123, NaN, 1/0, -1/0])
     .then(() => {
         // success;
     })
     .catch(error => {
-        console.log("ERROR:", error);
+        console.log('ERROR:', error);
     });
 // This will execute the following query:
-// insert into test values(123, 'NaN', '+Infinity', '-Infinity')
+// INSERT INTO test VALUES(123, 'NaN', '+Infinity', '-Infinity')
 ```
 
 #### INSERT Binary
@@ -692,7 +692,7 @@ var fs = require('fs');
 // read in image in raw format (as type Buffer):
 fs.readFile('image.jpg', (err, imgData) => {
     // inserting data into column 'img' of type 'bytea':
-    db.none('insert into images(img) values ($1)', imgData)
+    db.none('INSERT INTO images(img) VALUES($1)', imgData)
         .then(() => {
             // success;
         })
@@ -706,7 +706,7 @@ fs.readFile('image.jpg', (err, imgData) => {
 
 ```js
 var user = {
-    name: "John",
+    name: 'John',
     age: 30,
     active: true
 };
@@ -716,19 +716,19 @@ var user = {
 
 ```js
 // 'info' column is of type json;
-db.none("insert into users(info) values($1)", [user])
+db.none('INSERT INTO users(info) VALUES($1)', [user])
     .then(() => {
         // success;
     })
     .catch(error => {
-        console.log("ERROR:", error);
+        console.log('ERROR:', error);
     });
 ```
 
 * as an object property:
 
 ```js
-db.none("insert into users(info) values(${obj})", {
+db.none('INSERT INTO users(info) VALUES(${obj})', {
     obj: user
 })
     .then(() => {
@@ -742,7 +742,7 @@ db.none("insert into users(info) values(${obj})", {
 * via [`this` reference](https://github.com/vitaly-t/pg-promise#this-reference):
 
 ```js
-db.none("insert into users(info) values(${this})", user)
+db.none('INSERT INTO users(info) VALUES(${this})', user)
     .then(() => {
         // success;
     })
