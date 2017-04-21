@@ -85,6 +85,8 @@ catch(e) {
 
 See: [any]
 
+#### Simple INSERT
+
 ```js
 db.none('INSERT INTO users(name, active) VALUES($1, $2)', ['John', true])
     .then(() => {
