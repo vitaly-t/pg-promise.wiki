@@ -46,8 +46,11 @@ The protocol is fully customizable / extendable via event [extend].
 You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/master/examples) for a quick copy'n paste of the code snippets provided here. For all recommended reads see the [project's WiKi](https://github.com/vitaly-t/pg-promise/wiki).
 
 #### Simple SELECT
+
+**ES5**
+
 ```js
-db.any('SELECT * FROM users WHERE active = $1', [true])
+db.any('SELECT * FROM users WHERE is_active = $1', [true])
     .then(data => {
         // success;
     })
@@ -55,9 +58,33 @@ db.any('SELECT * FROM users WHERE active = $1', [true])
         // error;
     });
 ```
+
+**ES6**
+
+```js
+try {
+    var users = yield db.any('SELECT * FROM users WHERE is_active = $1', [true]);
+    // success
+} 
+catch(e) {
+   // error
+}
+```
+
+**ES7**
+
+```js
+try {
+    var users = await db.any('SELECT * FROM users WHERE is_active = $1', [true]);
+    // success
+} 
+catch(e) {
+    // error
+}
+```
+
 See: [any]
 
-#### Simple INSERT
 ```js
 db.none('INSERT INTO users(name, active) VALUES($1, $2)', ['John', true])
     .then(() => {
@@ -67,6 +94,7 @@ db.none('INSERT INTO users(name, active) VALUES($1, $2)', ['John', true])
         // error;
     });
 ```
+
 See: [none]
 
 #### INSERT with result
