@@ -50,7 +50,7 @@ You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/
 * ES5
 
 ```js
-db.any('SELECT * FROM users WHERE is_active = $1', [true])
+db.any('SELECT * FROM users WHERE active = $1', [true])
     .then(function(data) {
         // success;
     })
@@ -63,7 +63,7 @@ db.any('SELECT * FROM users WHERE is_active = $1', [true])
 
 ```js
 try {
-    var users = yield db.any('SELECT * FROM users WHERE is_active = $1', [true]);
+    var users = yield db.any('SELECT * FROM users WHERE active = $1', [true]);
     // success
 } 
 catch(e) {
@@ -75,7 +75,7 @@ catch(e) {
 
 ```js
 try {
-    var users = await db.any('SELECT * FROM users WHERE is_active = $1', [true]);
+    var users = await db.any('SELECT * FROM users WHERE active = $1', [true]);
     // success
 } 
 catch(e) {
