@@ -47,19 +47,19 @@ You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/
 
 #### Simple SELECT
 
-**ES5**
+* ES5
 
 ```js
 db.any('SELECT * FROM users WHERE is_active = $1', [true])
-    .then(data => {
+    .then(function(data) {
         // success;
     })
-    .catch(error => {
+    .catch(function(error) => {
         // error;
     });
 ```
 
-**ES6**
+* ES6
 
 ```js
 try {
@@ -71,7 +71,7 @@ catch(e) {
 }
 ```
 
-**ES7**
+* ES7
 
 ```js
 try {
