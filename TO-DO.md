@@ -7,7 +7,8 @@ Here are some to-do notes that I'm keeping for myself.
  - Consider adding event `finish` with such query details as `duration`.
  - Consider moving all the stuff into the post-initialization stage, and then add support for duplicates warning in QueryFile, based on `noWarnings` flag.
 - Consider adding support for prefixes when generating `helpers.sets`.
+- Add `$config` context to tasks/transactions.
 
 ---
 
-Last updated: April 26, 2017
+Last updated: April 27, 2017
