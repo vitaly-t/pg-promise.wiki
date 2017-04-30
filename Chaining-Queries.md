@@ -1,4 +1,4 @@
-When executing a single query, you would normally use query methods of the database object directly:
+When executing a single query, you normally use query methods of the database object directly:
 
 ```js
 db.one("select * from users where id = $1", 123)
