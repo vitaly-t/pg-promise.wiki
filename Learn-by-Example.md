@@ -565,9 +565,8 @@ This can be very useful for large data outputs, like table exports. See [stream]
 If you want to stream data into the database, have a look at [stream](http://vitaly-t.github.io/spex/tutorial-streaming.html) support within the [spex](https://github.com/vitaly-t/spex) library. Here's an example:
 
 ```js
-var spex = require('spex')(Promise);
 var fs = require('fs');
-
+var streamRead = pgp.spex.stream.read;
 var rs = fs.createReadStream('primes.txt');
 
 function receiver(_, data) {
@@ -586,7 +585,7 @@ function receiver(_, data) {
 }
 
 db.tx(t => {
-    return spex.stream.read.call(t, rs, receiver);
+    return streamRead.call(t, rs, receiver);
 })
     .then(data => {
         console.log('DATA:', data);
@@ -603,9 +602,8 @@ And you should be aware of the considerations made in the [Performance Boost].
 Let's throw in together pg-promise streaming + [stream reading](http://vitaly-t.github.io/spex/tutorial-streaming.html) within [spex](https://github.com/vitaly-t/spex) and output the list of users into the console. The code example will look like this:
 
 ```js
-var spex = require('spex')(Promise);
 var QueryStream = require('pg-query-stream');
-
+var streamRead = pgp.spex.stream.read;
 var qs = new QueryStream('SELECT * FROM users');
 
 function receiver(_, data) {
@@ -613,7 +611,7 @@ function receiver(_, data) {
 }
 
 db.stream(qs, s => {
-        return spex.stream.read(s, receiver);
+        return streamRead(s, receiver);
     })
     .then(data => {
         // success;
