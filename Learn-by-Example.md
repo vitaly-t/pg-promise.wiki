@@ -247,7 +247,7 @@ var account = {
     balance: 123.45,
     expenses: 2.7,
     margin: 0.1,
-    total: () => {
+    total: function () {
         var t = this.balance + this.expenses;
         return this.margin ? (t + t * this.margin / 10) : t;
     }
