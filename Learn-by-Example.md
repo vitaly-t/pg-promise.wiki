@@ -280,9 +280,7 @@ Unlike a regular variable, the value for a raw-text variable:
 
 #### Open Values
 
-Added in version 3.4.0, [Open Values] simplify string concatenation for escaped values.
-
-[Open Values](https://github.com/vitaly-t/pg-promise#open-values) are injected by adding either `:value` or symbol `#` to the end of the variable name:
+[Open Values] simplify string concatenation for escaped values. They are injected by adding either `:value` or symbol `#` to the end of the variable name:
 
 * `$1:value, $2:value,...` or `$*propName:value*`
 * `$1#, $2#,...` or `$*propName#*`
