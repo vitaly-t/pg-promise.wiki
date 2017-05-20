@@ -77,7 +77,6 @@ If you want to enforce the minimum-version requirement on the `db` parameter, yo
 //
 // NOTE: It will always return -1 for pg-promise prior to 4.4.8,
 // starting from which the version can be determined.
-//
 
 var parseVersion = require('vparse');
 
