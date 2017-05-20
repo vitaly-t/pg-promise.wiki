@@ -78,51 +78,22 @@ If you want to enforce the minimum-version requirement on the `db` parameter, yo
 // NOTE: It will always return -1 for pg-promise prior to 4.4.8,
 // starting from which the version can be determined.
 //
-// Parameter 'version' is a string from '0' to '999.999.999'
-//
+
+var parseVersion = require('vparse');
+
 function comparePGPVersion(db, version) {
 
     if (!db || !db.constructor || db.constructor.name !== 'Database') {
-        throw new TypeError("Parameter 'db' is invalid.");
-    }
-
-    var valid;
-    if (typeof version === 'string') {
-        var m = version.match(/([0-9]{1,3})(\.[0-9]{1,3}){0,2}/);
-        valid = m && m[0] === version;
-    }
-
-    if (!valid) {
-        throw new TypeError("Parameter 'version' is invalid.");
+        throw new TypeError('Parameter \'db\' is invalid.');
     }
 
     if (!db.$config || !db.$config.version) {
-        return -1; // pg-promise is prior to 4.4.8
+        return -1;
     }
 
-    var v1 = parse(db.$config.version), v2 = parse(version);
-
-    var i = 0;
-    do {
-        if (v1[i] < v2[i]) {
-            return -1;
-        }
-        if (v1[i] > v2[i]) {
-            return 1;
-        }
-    } while (++i < 3);
-
-    return 0;
-
-    function parse(ver) {
-        var a = ver.split('.').map(function (v) {
-            return parseInt(v);
-        });
-        return a.concat(new Array(3 - a.length).fill(0));
-    }
+    return parseVersion(db.$config.version).compare(version);
 }
 ```
-
 
 [db.$config]:http://vitaly-t.github.io/pg-promise/Database.html#.$config
 [Promises/A+]:https://promisesaplus.com/
