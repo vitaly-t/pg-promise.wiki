@@ -1,7 +1,7 @@
 When executing a single query, you normally use query methods of the database object directly:
 
 ```js
-db.one("select * from users where id = $1", 123)
+db.one('select * from users where id = $1', 123)
     .then(data => {
         // success;
     })
@@ -14,9 +14,9 @@ But when you execute more than 1 query at a time, you should do it as a task - m
 
 ```js
 db.task(t => {
-    return t.one("SELECT id FROM Users WHERE name = $1", 'John')
+    return t.one('SELECT id FROM Users WHERE name = $1', 'John')
         .then(user => {
-            return t.any("SELECT * from Events WHERE userId = $1", user.id);
+            return t.any('SELECT * from Events WHERE userId = $1', user.id);
         });
 })
     .then(events => {
