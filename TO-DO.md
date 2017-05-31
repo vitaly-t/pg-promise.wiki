@@ -10,9 +10,8 @@ Here are some to-do notes that I'm keeping for myself.
 
 ### For 6.x branch
 
- - Need to add on `error` handler on the pool level
- - Need to optimize the connection parsing, to avoid re-doing it for the same database.
+ - Need to add on `error` handler on the pool level. **DONE.**
 
 ---
 
-Last updated: April 27, 2017
+Last updated: May 31, 2017
