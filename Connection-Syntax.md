@@ -19,7 +19,7 @@ Most of the connection parameters are optional. See the [default values](https:/
 **Example:**
 
 ```js
-var cn = {
+const cn = {
     host: 'localhost',
     port: 5432,
     database: 'my-database-name',
@@ -27,7 +27,7 @@ var cn = {
     password: 'user-password'
 };
 
-var db = pgp(cn);
+const db = pgp(cn);
 ```
 
 See also: [Connection Parameters](https://github.com/brianc/node-postgres/wiki/Client#parameters)
@@ -42,7 +42,7 @@ postgres://username:password@host:port/database?ssl=false&application_name=name
 **Example:**
 
 ```js
-var db = pgp('postgres://john:123@localhost:5432/products');
+const db = pgp('postgres://john:123@localhost:5432/products');
 ```
 
 See also:
