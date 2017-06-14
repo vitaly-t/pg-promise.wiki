@@ -63,7 +63,7 @@ db.any('SELECT * FROM users WHERE active = $1', [true])
 
 ```js
 try {
-    var users = yield db.any('SELECT * FROM users WHERE active = $1', [true]);
+    const users = yield db.any('SELECT * FROM users WHERE active = $1', [true]);
     // success
 } 
 catch(e) {
@@ -75,7 +75,7 @@ catch(e) {
 
 ```js
 try {
-    var users = await db.any('SELECT * FROM users WHERE active = $1', [true]);
+    const users = await db.any('SELECT * FROM users WHERE active = $1', [true]);
     // success
 } 
 catch(e) {
@@ -243,12 +243,12 @@ Combinations of different open-close symbols are not allowed.
 #### Parameters-Functions
 
 ```js
-var account = {
+const account = {
     balance: 123.45,
     expenses: 2.7,
     margin: 0.1,
     total: function () {
-        var t = this.balance + this.expenses;
+        const t = this.balance + this.expenses;
         return this.margin ? (t + t * this.margin / 10) : t;
     }
 };
@@ -537,12 +537,12 @@ For super-massive transactions support (millions of queries), see chapter [Synch
 You can use [pg-query-stream](https://github.com/brianc/node-pg-query-stream) - high-performance, read-only query streaming via cursor (doesn't work with [pgNative] option). Its [code example](https://github.com/brianc/node-pg-query-stream#use) can be re-implemented via **pg-promise** as follows:
 
 ```js
-var QueryStream = require('pg-query-stream');
-var JSONStream = require('JSONStream');
+const QueryStream = require('pg-query-stream');
+const JSONStream = require('JSONStream');
 
 // you can also use pgp.as.format(query, values, options)
 // to format queries properly, via pg-promise;
-var qs = new QueryStream('SELECT * FROM users');
+const qs = new QueryStream('SELECT * FROM users');
 
 db.stream(qs, s => {
         // initiate streaming into the console:
@@ -563,9 +563,9 @@ This can be very useful for large data outputs, like table exports. See [stream]
 If you want to stream data into the database, have a look at [stream](http://vitaly-t.github.io/spex/tutorial-streaming.html) support within the [spex](https://github.com/vitaly-t/spex) library. Here's an example:
 
 ```js
-var fs = require('fs');
-var streamRead = pgp.spex.stream.read;
-var rs = fs.createReadStream('primes.txt');
+const fs = require('fs');
+const streamRead = pgp.spex.stream.read;
+const rs = fs.createReadStream('primes.txt');
 
 function receiver(_, data) {
     
@@ -600,9 +600,9 @@ And you should be aware of the considerations made in the [Performance Boost].
 Let's throw in together pg-promise streaming + [stream reading](http://vitaly-t.github.io/spex/tutorial-streaming.html) within [spex](https://github.com/vitaly-t/spex) and output the list of users into the console. The code example will look like this:
 
 ```js
-var QueryStream = require('pg-query-stream');
-var streamRead = pgp.spex.stream.read;
-var qs = new QueryStream('SELECT * FROM users');
+const QueryStream = require('pg-query-stream');
+const streamRead = pgp.spex.stream.read;
+const qs = new QueryStream('SELECT * FROM users');
 
 function receiver(_, data) {
     console.log('USER:', data[0]);
@@ -626,7 +626,7 @@ db.stream(qs, s => {
 * **Temporary listener**, using the connection pool: listening will stop when the connection pool releases the physical connection, due to inactivity (see [poolIdleTimeout]) or a connectivity error.
 
 ```js
-var sco; // shared connection object
+let sco; // shared connection object
 
 db.connect()
     .then(obj => {
@@ -683,7 +683,7 @@ See also: [connect], [UNLISTEN]
 #### WHERE col IN (values)
 
 ```js
-var data = [1, 'two', 3, 'four'];
+const data = [1, 'two', 3, 'four'];
 
 db.any('SELECT * FROM table WHERE id IN ($1:csv)', [data])
     .then(data => {
@@ -713,7 +713,7 @@ db.none('INSERT INTO test VALUES($1, $2, $3, $4)', [123, NaN, 1/0, -1/0])
 #### INSERT Binary
 
 ```js
-var fs = require('fs');
+const fs = require('fs');
 
 // read in image in raw format (as type Buffer):
 fs.readFile('image.jpg', (err, imgData) => {
@@ -731,7 +731,7 @@ fs.readFile('image.jpg', (err, imgData) => {
 #### INSERT JSON
 
 ```js
-var user = {
+const user = {
     name: 'John',
     age: 30,
     active: true
