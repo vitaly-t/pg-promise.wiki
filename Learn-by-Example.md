@@ -247,9 +247,9 @@ const account = {
     balance: 123.45,
     expenses: 2.7,
     margin: 0.1,
-    total: function () {
-        const t = this.balance + this.expenses;
-        return this.margin ? (t + t * this.margin / 10) : t;
+    total: a => {
+        const t = a.balance + a.expenses;
+        return a.margin ? (t + t * a.margin / 10) : t;
     }
 };
 
