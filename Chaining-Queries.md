@@ -33,7 +33,7 @@ If you do not follow the advised approach, your application will perform better 
 
 ### EXTRA
 
-Use of tasks, as shown above, also simplifies the new ES6/ES7 syntax.
+Tasks also simplify the use of the new ES6/ES7 syntax...
 
 * ES6
 
