@@ -31,5 +31,39 @@ The key difference is that each query on the database level acquires its own con
 
 If you do not follow the advised approach, your application will perform better under a small load, due to more connections allocated in parallel, but under a heavy load it will quickly deplete the connection pool, crippling performance and scalability of your application.
 
+### EXTRA
+
+Use of tasks, as shown above, also simplifies the new ES6/ES7 syntax.
+
+* ES6
+
+```js
+db.task(function * (t) => {
+    let user = yield t.one('SELECT id FROM Users WHERE name = $1', 'John');
+    return yield t.any('SELECT * from Events WHERE userId = $1', user.id);
+})
+    .then(events => {
+        // success
+    })
+    .catch(error => {
+        // error
+    });
+```
+
+* ES7
+
+```js
+db.task(async (t) => {
+    let user = await t.one('SELECT id FROM Users WHERE name = $1', 'John');
+    return await t.any('SELECT * from Events WHERE userId = $1', user.id);
+})
+    .then(events => {
+        // success
+    })
+    .catch(error => {
+        // error
+    });
+```
+
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#.task
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
