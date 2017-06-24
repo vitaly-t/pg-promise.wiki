@@ -5,11 +5,13 @@ This document is the guidelines for integrating `pg-promise` with reusable libra
 The standard way is by adding `pg-promise` as a dependency in your `package.json`.
 
 **advantages:**
+
 * isolated use of promise libraries
 * coding strictly for the referenced version of `pg-promise`
 * providing your own [Initialization Options]
 
 **disadvantages:**
+
 * requires separate database connection parameters
 * requires creation of a separate instance of the [Database] object
 
@@ -25,6 +27,7 @@ You can accept `db` - [Database] object as a parameter, to use it directly. And 
 * no duplicate [Database] objects, optimal use of the connection and event listeners
 
 **disadvantages:**
+
 * cannot set your own [Initialization Options], and you can break the client's code, if you try
 * can only use the basic promise methods as exposed via `db.$config.promise`
 
@@ -48,7 +51,7 @@ When using `pg-promise` via `db` parameter, you have access to the underlying la
 If you want to provide compatibility with any promise library configured by `pg-promise` client, you have to rely on the available basic promise interface:
 
 ```js
-var $p = db.$config.promise; // your basic promise interface
+const $p = db.$config.promise; // your basic promise interface
 
 // for a new promise object:
 return $p(function(resolve, reject) {
@@ -78,7 +81,7 @@ If you want to enforce the minimum-version requirement on the `db` parameter, yo
 // It will always return -1 for pg-promise prior to 4.4.8,
 // starting from which the version could be determined.
 
-var parseVersion = require('vparse');
+const parseVersion = require('vparse');
 
 function comparePGPVersion(db, version) {
 
