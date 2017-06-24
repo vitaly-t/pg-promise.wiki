@@ -36,7 +36,7 @@ If you do not follow the advised approach, your application will perform better 
 * Tasks also simplify the use of the new ES6/ES7 syntax...
 * Tagged tasks and transactions are easier to read and monitor via [pg-monitor], see [tags]
 
-* ES6
+**ES6**
 
 ```js
 db.task('my-task', function * (t) => {
@@ -51,7 +51,7 @@ db.task('my-task', function * (t) => {
     });
 ```
 
-* ES7
+**ES7**
 
 ```js
 db.task('my-task', async (t) => {
