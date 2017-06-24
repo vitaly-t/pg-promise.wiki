@@ -33,12 +33,13 @@ If you do not follow the advised approach, your application will perform better 
 
 ### EXTRA
 
-Tasks also simplify the use of the new ES6/ES7 syntax...
+* Tasks also simplify the use of the new ES6/ES7 syntax...
+* Tagged tasks and transactions are easier to read and monitor via [pg-monitor], see [tags]
 
 * ES6
 
 ```js
-db.task(function * (t) => {
+db.task('my-task', function * (t) => {
     let user = yield t.one('SELECT id FROM Users WHERE name = $1', 'John');
     return yield t.any('SELECT * from Events WHERE userId = $1', user.id);
 })
@@ -53,7 +54,7 @@ db.task(function * (t) => {
 * ES7
 
 ```js
-db.task(async (t) => {
+db.task('my-task', async (t) => {
     let user = await t.one('SELECT id FROM Users WHERE name = $1', 'John');
     return await t.any('SELECT * from Events WHERE userId = $1', user.id);
 })
@@ -67,3 +68,5 @@ db.task(async (t) => {
 
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#.task
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
+[pg-monitor]:https://github.com/vitaly-t/pg-monitor
+[tags]:https://github.com/vitaly-t/pg-promise/wiki/Tags
