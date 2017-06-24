@@ -512,7 +512,7 @@ function * source(index) {
     return yield this.any('INSERT INTO test(name) VALUES($1)', 'name-' + index);
 }
 
-db.tx(t=> {
+db.tx(t => {
         // `t` and `this` here are the same;
         return this.sequence(source, {limit: 100000});
     })
