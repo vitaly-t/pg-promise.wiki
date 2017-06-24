@@ -24,7 +24,7 @@ You can either implement a custom SQL map generation, with the help of methods [
 // API: http://vitaly-t.github.io/pg-promise/utils.html#.buildSqlModule
 /////////////////////////////////////////////////////////////////////////
 
-var load = require('./loadSql');
+const load = require('./loadSql');
 
 module.exports = {
     events: {
