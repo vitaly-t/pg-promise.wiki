@@ -54,7 +54,7 @@ db.task('my-task', function * (t) => {
 **ES7**
 
 ```js
-db.task('my-task', async (t) => {
+db.task('my-task', async t => {
     let user = await t.one('SELECT id FROM Users WHERE name = $1', 'John');
     return await t.any('SELECT * from Events WHERE userId = $1', user.id);
 })
