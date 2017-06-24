@@ -1,27 +1,21 @@
 [PromiseAdapter] class can take any promise library that doesn't implement a recognizable promise signature, and make it usable with **pg-promise**.
 
-The type [PromiseAdapter] is exposed by the library as `pgp.PromiseAdapter`, and as explained in the [adapter's documentation], it only requires implementation of three basic promise functions: `create`, `resolve` and `reject`. See the example below.
+The type [PromiseAdapter] is exposed by the library as `pgp.PromiseAdapter`, and as explained in the [adapter's documentation].
 
-It is easier to understand what implementation an adapter requires, if we implement it for a promise library that's already fully compliant, and doesn't need an adapter, like ES6 Promise:
+It is easier to understand what implementation an adapter requires, if we implement it for a promise library that's already fully compliant, and doesn't need an adapter, like `ES6 Promise`:
 
 ```js
-var pgpLib = require('pg-promise');
-var PromiseAdapter = pgpLib.PromiseAdapter;
+const pgpLib = require('pg-promise');
 
-function create(func) {
-    return new Promise(func);
-}
-
-function resolve(value) {
-    return Promise.resolve(value);
-}
-
-function reject(reason) {
-    return Promise.reject(reason);
-}
+const adapter = new pgpLib.PromiseAdapter({
+    create: cb => new Promise(cb),
+    resolve: value => Promise.resolve(value),
+    reject: reason => Promise.reject(reason),
+    all: iterable => Promise.all(iterable)
+});
 
 var options = {
-    promiseLib: new PromiseAdapter(create, resolve, reject)
+    promiseLib: adapter
 };
 
 var pgp = pgpLib(options);
