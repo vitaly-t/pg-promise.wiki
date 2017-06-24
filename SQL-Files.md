@@ -28,32 +28,32 @@ var load = require('./loadSql');
 
 module.exports = {
     events: {
-        add: load("../sql/events/add.sql"),
-        delete: load("../sql/events/delete.sql"),
-        find: load("../sql/events/find.sql"),
-        update: load("../sql/events/update.sql")
+        add: load('../sql/events/add.sql'),
+        delete: load('../sql/events/delete.sql'),
+        find: load('../sql/events/find.sql'),
+        update: load('../sql/events/update.sql')
     },
     products: {
-        add: load("../sql/products/add.sql"),
-        delete: load("../sql/products/delete.sql"),
-        find: load("../sql/products/find.sql"),
-        update: load("../sql/products/update.sql")
+        add: load('../sql/products/add.sql'),
+        delete: load('../sql/products/delete.sql'),
+        find: load('../sql/products/find.sql'),
+        update: load('../sql/products/update.sql')
     },
     users: {
-        add: load("../sql/users/add.sql"),
-        delete: load("../sql/users/delete.sql"),
-        find: load("../sql/users/find.sql"),
-        update: load("../sql/users/update.sql")
+        add: load('../sql/users/add.sql'),
+        delete: load('../sql/users/delete.sql'),
+        find: load('../sql/users/find.sql'),
+        update: load('../sql/users/update.sql')
     },
-    create: load("../sql/create.sql"),
-    init: load("../sql/init.sql"),
-    drop: load("../sql/drop.sql")
+    create: load('../sql/create.sql'),
+    init: load('../sql/init.sql'),
+    drop: load('../sql/drop.sql')
 ```
 
 You would only need to add your own `loadSql.js`, similar to this:
 
 ```js
-var QueryFile = require('pg-promise').QueryFile;
+const QueryFile = require('pg-promise').QueryFile;
 
 module.exports = function(file) {
     return new QueryFile(file, {minify: true});
