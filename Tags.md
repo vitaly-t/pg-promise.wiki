@@ -70,5 +70,5 @@ Handling and formatting all the query-related events can become a daunting task,
 And if you want to use a custom `tag` object, while allowing [pg-monitor] to log it as a text string, simply have that object implement function `toString` that would return the tag's name for the logging.
 
 [pg-monitor]:https://github.com/vitaly-t/pg-monitor
-[task]:http://vitaly-t.github.io/pg-promise/Database.html#.task
-[tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
+[task]:http://vitaly-t.github.io/pg-promise/Database.html#task
+[tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
