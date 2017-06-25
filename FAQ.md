@@ -104,6 +104,6 @@ It is quintessential to settle all the promises-queries created within your task
 [node-postgres]:https://github.com/brianc/node-postgres
 [pg-types]:https://github.com/brianc/node-pg-types
 [pg-promise]:https://github.com/vitaly-t/pg-promise
-[batch]:http://vitaly-t.github.io/pg-promise/Task.html#.batch
-[task]:http://vitaly-t.github.io/pg-promise/Database.html#.task
-[tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
+[batch]:http://vitaly-t.github.io/pg-promise/Task.html#batch
+[task]:http://vitaly-t.github.io/pg-promise/Database.html#task
+[tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
