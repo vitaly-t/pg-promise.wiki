@@ -66,7 +66,7 @@ db.task('my-task', async t => {
     });
 ```
 
-[task]:http://vitaly-t.github.io/pg-promise/Database.html#.task
-[tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
+[task]:http://vitaly-t.github.io/pg-promise/Database.html#task
+[tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
 [pg-monitor]:https://github.com/vitaly-t/pg-monitor
 [tags]:https://github.com/vitaly-t/pg-promise/wiki/Tags
