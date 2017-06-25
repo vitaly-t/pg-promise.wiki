@@ -127,8 +127,8 @@ Instead, I see it all over the place when [node-postgres] is referenced to from 
 Most developers do not get as far as going through the [Initialization Options] of the library, not to mention the use of [pg-monitor], even though those are the best parts of this library, ones that help you customize it, diagnose and log everything about your database.
 
 
-[tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
-[task]:http://vitaly-t.github.io/pg-promise/Database.html#.task
+[tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
+[task]:http://vitaly-t.github.io/pg-promise/Database.html#task
 [node-postgres]:https://github.com/brianc/node-postgres
 [FAQ]:https://github.com/vitaly-t/pg-promise/wiki/FAQ
 [Initialization Options]:https://github.com/vitaly-t/pg-promise#advanced
