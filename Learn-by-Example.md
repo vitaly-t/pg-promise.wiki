@@ -787,11 +787,11 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [Chaining Queries]:https://github.com/vitaly-t/pg-promise/wiki/chaining-queries
 [UNLISTEN]:https://www.postgresql.org/docs/9.5/static/sql-unlisten.html
 [poolIdleTimeout]:https://github.com/brianc/node-postgres/blob/master/lib/defaults.js#L44
-[connect]:http://vitaly-t.github.io/pg-promise/Database.html#.connect
-[func]:http://vitaly-t.github.io/pg-promise/Database.html#.func
-[proc]:http://vitaly-t.github.io/pg-promise/Database.html#.proc
-[map]:http://vitaly-t.github.io/pg-promise/Database.html#.map
-[each]:http://vitaly-t.github.io/pg-promise/Database.html#.each
+[connect]:http://vitaly-t.github.io/pg-promise/Database.html#connect
+[func]:http://vitaly-t.github.io/pg-promise/Database.html#func
+[proc]:http://vitaly-t.github.io/pg-promise/Database.html#proc
+[map]:http://vitaly-t.github.io/pg-promise/Database.html#map
+[each]:http://vitaly-t.github.io/pg-promise/Database.html#each
 [extend]:http://vitaly-t.github.io/pg-promise/global.html#event:extend
 [as.name]:http://vitaly-t.github.io/pg-promise/formatting.html#.name
 [QueryFile]:http://vitaly-t.github.io/pg-promise/QueryFile.html
@@ -800,22 +800,20 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
 [Open Values]:https://github.com/vitaly-t/pg-promise#open-values
 [SQL Names]:https://github.com/vitaly-t/pg-promise#sql-names
-[task]:http://vitaly-t.github.io/pg-promise/Database.html#.task
-[tx]:http://vitaly-t.github.io/pg-promise/Database.html#.tx
-[func]:http://vitaly-t.github.io/pg-promise/Database.html#.func
-[proc]:http://vitaly-t.github.io/pg-promise/Database.html#.proc
-[query]:http://vitaly-t.github.io/pg-promise/Database.html#.query
-[none]:http://vitaly-t.github.io/pg-promise/Database.html#.none
-[one]:http://vitaly-t.github.io/pg-promise/Database.html#.one
-[many]:http://vitaly-t.github.io/pg-promise/Database.html#.many
-[oneOrNone]:http://vitaly-t.github.io/pg-promise/Database.html#.oneOrNone
-[manyOrNone]:http://vitaly-t.github.io/pg-promise/Database.html#.manyOrNone
-[any]:http://vitaly-t.github.io/pg-promise/Database.html#.any
-[result]:http://vitaly-t.github.io/pg-promise/Database.html#.result
-[stream]:http://vitaly-t.github.io/pg-promise/Database.html#.stream
-[batch]:http://vitaly-t.github.io/pg-promise/Task.html#.batch
-[sequence]:http://vitaly-t.github.io/pg-promise/Task.html#.sequence
-[page]:http://vitaly-t.github.io/pg-promise/Task.html#.page
+[task]:http://vitaly-t.github.io/pg-promise/Database.html#task
+[tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
+[query]:http://vitaly-t.github.io/pg-promise/Database.html#query
+[none]:http://vitaly-t.github.io/pg-promise/Database.html#none
+[one]:http://vitaly-t.github.io/pg-promise/Database.html#one
+[many]:http://vitaly-t.github.io/pg-promise/Database.html#many
+[oneOrNone]:http://vitaly-t.github.io/pg-promise/Database.html#oneOrNone
+[manyOrNone]:http://vitaly-t.github.io/pg-promise/Database.html#manyOrNone
+[any]:http://vitaly-t.github.io/pg-promise/Database.html#any
+[result]:http://vitaly-t.github.io/pg-promise/Database.html#result
+[stream]:http://vitaly-t.github.io/pg-promise/Database.html#stream
+[batch]:http://vitaly-t.github.io/pg-promise/Task.html#batch
+[sequence]:http://vitaly-t.github.io/pg-promise/Task.html#sequence
+[page]:http://vitaly-t.github.io/pg-promise/Task.html#page
 [Generators]:https://github.com/vitaly-t/pg-promise#generators
 [ES6 generators]:https://github.com/vitaly-t/pg-promise#generators
 [Performance Boost]:https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost
