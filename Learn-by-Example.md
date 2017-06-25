@@ -177,7 +177,7 @@ See also: [ParameterizedQuery], [QueryFile].
 
 #### Raw Result
 
-When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L14) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L16) (number of affected rows) or the [fields](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L19) (column details), use method `result(query, values)` to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L6) object passed from [PG](https://github.com/brianc/node-postgres).
+When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L14) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L16) (number of affected rows) or the [fields](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L19) (column details), use method `result(query, values)` to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L14) object passed from [PG](https://github.com/brianc/node-postgres).
 
 ```js
 // delete all inactive users;
