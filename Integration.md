@@ -97,7 +97,7 @@ function comparePGPVersion(db, version) {
 }
 ```
 
-[db.$config]:http://vitaly-t.github.io/pg-promise/Database.html#.$config
+[db.$config]:http://vitaly-t.github.io/pg-promise/Database.html#$config
 [Promises/A+]:https://promisesaplus.com/
 [Database API]:http://vitaly-t.github.io/pg-promise/Database.html
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
