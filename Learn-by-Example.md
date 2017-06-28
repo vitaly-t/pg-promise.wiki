@@ -359,7 +359,7 @@ You can also pass an array as the return result from a function, if the array ne
 
 ## Tasks
 
-[Tasks](https://github.com/vitaly-t/pg-promise#tasks) are for executing multiple queries against the same connection. Also see [Chaining Queries].
+[Tasks](https://github.com/vitaly-t/pg-promise#tasks) are for executing multiple queries against the same connection. Also see method [task] and [Chaining Queries].
 
 ```js
 db.task(t => {
@@ -393,11 +393,11 @@ db.task(function * (t) {
     });
 ```
 
-A [task](https://github.com/vitaly-t/pg-promise#tasks) is very similar to a transaction, without the `BEGIN`->`COMMIT`/`ROLLBACK` part.
+See method [task].
 
 ## Transactions
 
-A transaction starts with [tx], and considered a [task](https://github.com/vitaly-t/pg-promise#tasks) surrounded by `BEGIN` and `COMMIT`/`ROLLBACK` queries. Also see [batch], [Chaining Queries].
+A transaction starts with [tx], and considered a [task](https://github.com/vitaly-t/pg-promise#tasks) surrounded by `BEGIN` and `COMMIT`/`ROLLBACK` queries. See method [tx], [Chaining Queries].
 
 Same as for tasks, the callback can be either a simple function or an ES6 generator.
 
@@ -439,6 +439,8 @@ db.tx(t => {
         // error
     });
 ```
+
+See method [tx].
 
 #### Nested
 
