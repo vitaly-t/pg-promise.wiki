@@ -2,16 +2,10 @@ Here are some to-do notes that I'm keeping for myself.
 
 ---
 
- - Consider adding support for custom exceptions, see https://github.com/vitaly-t/pg-promise/issues/259
-   UPDATE: It is a no go, as it is impossible to map event `notify` to the query that caused it.
- - Consider adding event `finish` with such query details as `duration`.
+- Do this document: https://github.com/vitaly-t/pg-promise/wiki/Data-Imports
+- Consider adding event `finish` with such query details as `duration`.
 - Consider adding support for prefixes when generating `helpers.sets`.
-- Add `$config` context to tasks/transactions.
-
-### For 6.x branch
-
- - Need to add on `error` handler on the pool level. **DONE.**
 
 ---
 
-Last updated: May 31, 2017
+Last updated: June 29, 2017
