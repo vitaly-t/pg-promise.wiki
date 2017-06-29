@@ -670,7 +670,10 @@ db.connect({direct: true})
             console.log('Received:', data);
             // data.payload = 'my payload string'
         });
-        sco.client.on('error', handler); // should handle connectivity errors in this scenario
+        sco.client.on('error', e => {
+            // you should handle connectivity errors for permanent connections,
+            // and to provide a way to re-create the connection when failed.
+        });
         return sco.none('LISTEN $1~', 'my-channel');
     })
     .catch(error => {
