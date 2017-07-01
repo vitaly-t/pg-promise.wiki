@@ -111,7 +111,9 @@ Here are some ways of how this can be done while connected to your local databas
 ```sql
 SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname='my-database-name';
 ```
+You must provide the correct database name in the query, and make sure to execute it from a connection to a different database, or else you will be killing the current connection, which is likely to crash your pgAdmin UI.
 
+* To permanently disconnect, locate your PostgreSQL Server service in the list of services, and stop it.
 
 
 [Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
