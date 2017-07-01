@@ -1,3 +1,7 @@
+Below is a complete demo application that shows how to automatically re-connect a global direct connection with permanent event listeners in it.
+
+The demo relies on option `onLost` of [Database.connect] that was introduced in v6.2.4
+
 ```js
 const cn = {
     // connection details
@@ -84,3 +88,5 @@ setInterval(() => {
     }
 }, 1000);
 ```
+
+[Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
