@@ -102,4 +102,16 @@ reconnect() // = same as reconnect(0, 1)
     });
 ```
 
+In order to test this code, you will need to artificially disrupt the connection.
+
+Here are some ways of how this can be done while connected to your local database server:
+
+* To temporarily kill all connections to your test database, execute the following SQL:
+
+```sql
+SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname='my-database-name';
+```
+
+
+
 [Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
