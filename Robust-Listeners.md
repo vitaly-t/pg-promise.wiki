@@ -4,16 +4,16 @@ The demo uses connection option `onLost` of [Database.connect] that was introduc
 
 ```js
 const cn = {
-    // connection details
+    // Connection Details
 };
 
 const pgp = require('pg-promise')({
     // Initialization Options
 });
 
-const db = pgp(cn); // database object
+const db = pgp(cn); // Database Object
 
-let connection; // global connection for event listeners
+let connection; // global connection for permanent event listeners
 
 function onNotification(data) {
     console.log('Received Payload:', data.payload);
@@ -23,7 +23,7 @@ function setListeners(client) {
     client.on('notification', onNotification);
     connection.none('LISTEN $1~', 'my-channel')
         .catch(error => {
-            console.log(error);
+            console.log(error); // this is unlikely to ever happen
         });
 }
 
@@ -33,13 +33,14 @@ function removeListeners(client) {
 
 function onConnectionLost(err, e) {
     console.log('Connectivity Problem:', err);
-    connection = null;
+    connection = null; // prevent use of the connection
     removeListeners(e.client);
     reconnect(5000, 10) // retry 10 times, every 5 seconds
         .then(obj => {
             console.log('Successfully Reconnected');
         })
         .catch(() => {
+            // failed after 10 attempts
             console.log('Connection Lost Permanently');
             process.exit(); // exiting the process
         });
@@ -70,7 +71,7 @@ function reconnect(delay, maxAttempts) {
     });
 }
 
-reconnect()
+reconnect() // = same as reconnect(0, 1)
     .then(obj => {
         console.log('Successful Initial Connection');
         // obj.done(); - releases the connection
@@ -79,11 +80,12 @@ reconnect()
         console.log('Failed Initial Connection:', error);
     });
 
+// send a notification to our listener every second:
 setInterval(() => {
     if (connection) {
         connection.none('NOTIFY $1~, $2', ['my-channel', 'my payload string'])
             .catch(error => {
-                console.log('Failed to Notify:', error);
+                console.log('Failed to Notify:', error); // unlikely to ever happen
             })
     }
 }, 1000);
