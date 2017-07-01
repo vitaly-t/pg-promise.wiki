@@ -661,7 +661,7 @@ db.none('NOTIFY $1~, $2', ['my-channel', 'my payload string'])
     });
 ```
 
-* **Permanent listener**, outside of the connection pool: listening will never stop, unless the physical connection fails, or if you call `sco.done()` to release it.
+* **Permanent listener**, outside of the connection pool: listening will never stop, unless the physical connection fails, or if you call `sco.done()` to release it. See also [Robust Listeners].
 
 ```js
 db.connect({direct: true})
@@ -678,7 +678,7 @@ db.connect({direct: true})
 ```
 i.e. the difference is that we use `{direct: true}` to create a separate `Client`, plus we never release the connection. 
 
-However, we can still save `sco` and call `sco.done()` at some point, if we want to shut down the channel. For example, if the physical connection fails, you will need to re-create the connection and set up your listeners again.
+However, we can still save `sco` and call `sco.done()` at some point, if we want to shut down the channel. For example, if the physical connection fails, you will need to re-create the connection and set up your listeners again. For a complete example, see [Robust Listeners].
 
 See also: [connect], [UNLISTEN]
 
@@ -819,3 +819,4 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [Generators]:https://github.com/vitaly-t/pg-promise#generators
 [ES6 generators]:https://github.com/vitaly-t/pg-promise#generators
 [Performance Boost]:https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost
+[Robust Listeners]:https://github.com/vitaly-t/pg-promise/wiki/Robust-Listeners
