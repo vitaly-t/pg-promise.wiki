@@ -30,6 +30,12 @@ function setListeners(client) {
 }
 
 function removeListeners(client) {
+    if(connection) {
+        connection.none('UNLISTEN $1~', 'my-channel')
+            .catch(error => {
+                console.log(error); // unlikely to happen
+            });
+    }
     client.removeListener('notification', onNotification);
 }
 
