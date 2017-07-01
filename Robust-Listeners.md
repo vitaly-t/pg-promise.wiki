@@ -1,6 +1,6 @@
 Below is a complete demo application that shows how to automatically re-connect a global direct connection with permanent event listeners in it, should the physical connection fail.
 
-The demo relies on option `onLost` of [Database.connect] that was introduced in v6.2.4
+The demo uses connection option `onLost` of [Database.connect] that was introduced in v6.2.4
 
 ```js
 const cn = {
