@@ -113,7 +113,9 @@ SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname='my-databas
 ```
 You must provide the correct database name in the query, and make sure to execute it from a connection to a different database, or else you will be killing the current connection, which is likely to crash your pgAdmin UI.
 
-* To permanently disconnect, locate your PostgreSQL Server service in the list of services, and stop it.
+* To permanently disconnect, locate your PostgreSQL Server in the list of services, and stop it.
+
+* There are many TCP utilities that can help you disrupt communications on TCP level for your database port. PostgreSQL default port number is 5432.
 
 
 [Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
