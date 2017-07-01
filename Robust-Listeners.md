@@ -25,7 +25,7 @@ function setListeners(client) {
     client.on('notification', onNotification);
     connection.none('LISTEN $1~', 'my-channel')
         .catch(error => {
-            console.log(error); // this is unlikely to ever happen
+            console.log(error); // unlikely to happen
         });
 }
 
@@ -87,7 +87,7 @@ setInterval(() => {
     if (connection) {
         connection.none('NOTIFY $1~, $2', ['my-channel', 'my payload string'])
             .catch(error => {
-                console.log('Failed to Notify:', error); // unlikely to ever happen
+                console.log('Failed to Notify:', error); // unlikely to happen
             })
     }
 }, 1000);
