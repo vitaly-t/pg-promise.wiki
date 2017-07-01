@@ -6,6 +6,8 @@
 
 [SQL Files](https://github.com/vitaly-t/pg-promise/wiki/SQL-Files) - organizing your external SQL files.
 
+[Robust Listeners](https://github.com/vitaly-t/pg-promise/wiki/Robust-Listeners) - fail-proof approach to global event listeners.
+
 [Performance Boost](https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost) - query performance optimization.
 
 [PG-Promise Demo](https://github.com/vitaly-t/pg-promise-demo) - an advanced demo app.
