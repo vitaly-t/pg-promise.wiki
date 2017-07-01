@@ -55,7 +55,7 @@ function reconnect(delay, maxAttempts) {
         setTimeout(() => {
             db.connect({direct: true, onLost: onConnectionLost})
                 .then(obj => {
-                    connection = obj;
+                    connection = obj; // global connection is now available
                     setListeners(obj.client);
                     resolve(obj);
                 })
