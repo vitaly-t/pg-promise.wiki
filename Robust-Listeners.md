@@ -2,7 +2,7 @@ Below is a complete demo application that shows how to automatically re-connect 
 
 The demo uses connection option `onLost` of [Database.connect] that was introduced in v6.2.4
 
-The application sets up one global connection with a `notification` listener in it, and keeps sending a notification into the channel every second, while the connection is available. When the connection breaks, it executes a simple strategy for restoring the connection, trying 10 times, after each 5 seconds, and if fails to restore the connection - exits the application.
+The application sets up one global connection with a `notification` listener in it, and keeps sending a notification into the channel every second, while the connection is available. When the connection breaks, it executes a simple strategy for restoring the connection, trying 10 times, after each 5 seconds, and if fails to restore the connection - exits the process.
 
 ```js
 const cn = {
