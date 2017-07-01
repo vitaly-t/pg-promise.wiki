@@ -79,24 +79,27 @@ function reconnect(delay, maxAttempts) {
     });
 }
 
+function sendNotifications() {
+    // send a notification to our listener every second:
+    setInterval(() => {
+        if (connection) {
+            connection.none('NOTIFY $1~, $2', ['my-channel', 'my payload string'])
+                .catch(error => {
+                    console.log('Failed to Notify:', error); // unlikely to happen
+                })
+        }
+    }, 1000);
+}
+
 reconnect() // = same as reconnect(0, 1)
     .then(obj => {
         console.log('Successful Initial Connection');
         // obj.done(); - releases the connection
+        sendNotifications();
     })
     .catch(error => {
         console.log('Failed Initial Connection:', error);
     });
-
-// send a notification to our listener every second:
-setInterval(() => {
-    if (connection) {
-        connection.none('NOTIFY $1~, $2', ['my-channel', 'my payload string'])
-            .catch(error => {
-                console.log('Failed to Notify:', error); // unlikely to happen
-            })
-    }
-}, 1000);
 ```
 
 [Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
