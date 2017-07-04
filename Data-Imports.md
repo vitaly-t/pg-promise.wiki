@@ -13,6 +13,11 @@ CREATE TABLE products(
 
 When inserting more than 1 record, you should use type [ColumnSet] to generate multi-row insert queries that are significantly better-performing than single-row inserts (see [Performance Boost]).
 
+For completeness, let's add some rules regarding the insert data:
+
+* Value for column `price` must come from property `cost`
+* When `units` property is missing completely, insert 1
+ 
 So you start with something like this:
 
 ```js
@@ -23,8 +28,13 @@ const pgp = require('pg-promise')({
 const db = pgp(/*connection details*/); // your database object
 
 // Creating a reusable / static ColumnSet for generating our INSERT queries:    
-const cs = new pgp.helpers.ColumnSet(['title', 'price', 'units'], {table: 'products'});
+const cs = new pgp.helpers.ColumnSet([
+    'title',
+    {name: 'price', prop: 'cost'},
+    {name: 'units', def: 1}
+], {table: 'products'});
 ```
+See class [Column] for how you can configure columns for any situation.
 
 The next part depends on how many records you are going to insert, or more accurately, how much of it is going to be inside your Node.js process.
 
@@ -111,5 +121,6 @@ db.tx('massive-insert', t => {
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
 [sequence]:http://vitaly-t.github.io/pg-promise/Task.html#sequence
 [ColumnSet]:http://vitaly-t.github.io/pg-promise/helpers.ColumnSet.html
+[Column]:http://vitaly-t.github.io/pg-promise/helpers.Column.html
 [pg-promise]:https://github.com/vitaly-t/pg-promise
 [Performance Boost]:https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost
