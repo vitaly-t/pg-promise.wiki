@@ -4,6 +4,8 @@
 
 [Chaining Queries](/vitaly-t/pg-promise/wiki/chaining-queries) - how to chain your queries properly.
 
+[Data Imports](https://github.com/vitaly-t/pg-promise/wiki/Data-Imports) - how to properly import data.
+
 [SQL Files](https://github.com/vitaly-t/pg-promise/wiki/SQL-Files) - organizing your external SQL files.
 
 [Robust Listeners](https://github.com/vitaly-t/pg-promise/wiki/Robust-Listeners) - fail-proof approach to global event listeners.
