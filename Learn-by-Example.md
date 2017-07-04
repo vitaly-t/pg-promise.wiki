@@ -482,9 +482,7 @@ Please be aware of the [limitations](https://github.com/vitaly-t/pg-promise#limi
 
 #### Massive
 
-Use method [sequence] when executing massive transactions, like bulk inserts, with way over 1,000 records.
-
-See [Data Imports] with a complete example.
+Use method [sequence] when executing massive transactions, like bulk inserts, with way over 1,000 records. See [Data Imports] with a complete example.
 
 ## Streaming
 
