@@ -42,11 +42,14 @@ If you are going to have 100% of data in the process before inserting the data, 
 
 ```js
 // data = array of objects that represent the input data:
-const data = [{title: 'apples', cost: 1.2, units: 1000}, {title: 'oranges', cost: 3.0}];
+const data = [
+               {title: 'red apples', cost: 2.35, units: 1000},
+               {title: 'large oranges', cost: 4.50}
+             ];
 
 const insert = pgp.helpers.insert(data, cs);
 //=> INSERT INTO "products"("title","price","units")
-//   VALUES('apples',1.2,1000),('oranges',3,1)
+//   VALUES('red apples',2.35,1000),('large oranges',4.5,1)
 
 db.none(insert)
     .then(() => {
