@@ -1,17 +1,28 @@
 Examples of how to do data imports, i.e. inserting multiple/many records of the same kind.
 
+Let's start by defining our destination table structure:
+```sql
+CREATE TABLE products(
+    id SERIAL PRIMARY KEY, -- auto-incremented product id
+    title TEXT NOT NULL, -- product title/name
+    price NUMERIC(15,6) NOT NULL, -- product price
+    units INT NOT NULL -- availability
+);
+```
+
 When inserting more than 1 record, you should use type [ColumnSet] to generate multi-row insert queries that are significantly better performing than single-row inserts (see [Performance Boost]).
 
-Proper way to do massive inserts:
+So you start with something like this:
 
 ```js
 const pgp = require('pg-promise')({
-    capSQL: true
+    capSQL: true // generate capitalized SQL 
 });
-    
-const db = pgp(/*connection details*/);
-    
-var cs = new pgp.helpers.ColumnSet([
+
+const db = pgp(/*connection details*/); // your database object
+
+// Creating a reusable / static ColumnSet for generating our INSERT queries:    
+const cs = new pgp.helpers.ColumnSet([
     'id',
     {name: 'points', cast: 'double precision[]'},
     {name: 'mid', cast: 'double precision[]'},
