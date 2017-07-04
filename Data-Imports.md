@@ -24,7 +24,12 @@ const db = pgp(/*connection details*/); // your database object
 
 // Creating a reusable / static ColumnSet for generating our INSERT queries:    
 const cs = new pgp.helpers.ColumnSet(['title', 'price', 'units'], {table: 'products'});
-    
+```
+
+The next part depends on how many records you are going to insert, or more accurately, how much of it is going to be inside your Node.js process.
+
+
+```js    
 function getNextInsertBatch(index) {
     // retrieves the next data batch, according to the index, and returns it
     // as an array of objects. A normal batch size: 1000 - 10,000 objects,
