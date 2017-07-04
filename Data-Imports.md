@@ -28,6 +28,19 @@ const cs = new pgp.helpers.ColumnSet(['title', 'price', 'units'], {table: 'produ
 
 The next part depends on how many records you are going to insert, or more accurately, how much of it is going to be inside your Node.js process.
 
+If you are going to have 100% of data in the process before inserting the data, that means you can generate a single multi-row query, and then execute as a single query:
+
+```js
+// data = array of objects that represent the input data
+const insert = pgp.helpers.insert(data, cs);
+db.none(insert)
+    .then(() => {
+        // success
+    })
+    .catch(error => {
+        // error
+    });
+```
 
 ```js    
 function getNextInsertBatch(index) {
