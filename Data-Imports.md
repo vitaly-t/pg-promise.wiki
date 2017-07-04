@@ -1,6 +1,6 @@
 Examples of how to do data imports, i.e. inserting multiple/many records of the same kind.
 
-We start by defining our destination table:
+Let's assume the following destination table for our examples:
 
 ```sql
 CREATE TABLE products(
