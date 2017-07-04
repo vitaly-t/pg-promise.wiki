@@ -44,7 +44,7 @@ db.none(insert)
 ```
 The best part - you do not even need to use a transaction here, because a multi-row insert is an atomic operation, and if one set of values fail, none will be inserted.
 
-However, you might still want to wrap it up inside a task, so in case the query-generation fails, the logic/handling for success/failure is unified and reported correctly:
+However, you might still want to wrap it up inside a [task], so in case the query-generation fails, the logic/handling for success/failure is unified and reported correctly:
 
 ```js
 db.task('inserting-products', t => {
@@ -108,6 +108,7 @@ return t.sequence(index => {
 });
 ```
 
+[task]:http://vitaly-t.github.io/pg-promise/Database.html#task
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
 [sequence]:http://vitaly-t.github.io/pg-promise/Task.html#sequence
 [ColumnSet]:http://vitaly-t.github.io/pg-promise/helpers.ColumnSet.html
