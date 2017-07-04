@@ -1,4 +1,4 @@
-Examples of how to do data imports, i.e. inserting many same-kind records.
+Examples of how to do data imports, i.e. inserting many records of the same kind.
 
 Examples on StackOverflow:
 
