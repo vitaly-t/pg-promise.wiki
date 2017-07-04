@@ -80,7 +80,7 @@ function getNextData(index) {
 }
 ```
 
-In our example with table `products` we can pull a whole 10,000 records in a single batch, because those records are small. But in your application that decision must be based on a number of factors, including:
+In our example with table `products` we can pull a whole 10,000 records in a single batch, because those records are tiny. But in your application that decision should be based on a number of factors, including:
 
 * How much time do I want to spend pulling each batch into the process?
 * How much memory will the batch occupy inside the process?
