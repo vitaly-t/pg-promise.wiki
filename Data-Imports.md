@@ -34,7 +34,7 @@ const cs = new pgp.helpers.ColumnSet([
     {name: 'units', def: 1}
 ], {table: 'products'});
 ```
-See class [Column] for how you can configure columns for any situation.
+See class [Column] about how you can configure columns for any situation/logic.
 
 The next part depends on how many records you are going to insert, or more accurately, how much of it is going to be inside your Node.js process.
 
