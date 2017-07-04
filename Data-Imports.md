@@ -1,6 +1,7 @@
 Examples of how to do data imports, i.e. inserting multiple/many records of the same kind.
 
-Let's start by defining our destination table structure:
+We start by defining our destination table:
+
 ```sql
 CREATE TABLE products(
     id SERIAL PRIMARY KEY, -- auto-incremented product id
@@ -22,12 +23,7 @@ const pgp = require('pg-promise')({
 const db = pgp(/*connection details*/); // your database object
 
 // Creating a reusable / static ColumnSet for generating our INSERT queries:    
-const cs = new pgp.helpers.ColumnSet([
-    'id',
-    {name: 'points', cast: 'double precision[]'},
-    {name: 'mid', cast: 'double precision[]'},
-    {name: 'occurences', cast: 'json[]'}
-], {table: 'currentcitynet'});
+const cs = new pgp.helpers.ColumnSet(['title', 'price', 'units'], {table: 'products'});
     
 function getNextInsertBatch(index) {
     // retrieves the next data batch, according to the index, and returns it
