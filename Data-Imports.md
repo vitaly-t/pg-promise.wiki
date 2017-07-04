@@ -48,6 +48,7 @@ db.tx('massive-insert', t => {
 
 And if `getNextInsertBatch` can only get the data asynchronously, then return a promise from it, and update the `sequence->source` callback accordingly:
 
+```js
 return t.sequence(index => {
     return getNextInsertBatch(index)
         .then(data => {
@@ -57,6 +58,7 @@ return t.sequence(index => {
             }
         });
 });
+```
 
 Related Links:
 
