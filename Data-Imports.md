@@ -28,7 +28,7 @@ const cs = new pgp.helpers.ColumnSet(['title', 'price', 'units'], {table: 'produ
 
 The next part depends on how many records you are going to insert, or more accurately, how much of it is going to be inside your Node.js process.
 
-If you are going to have 100% of data in the process before inserting the data, that means you can generate a single multi-row query, and then execute as a single query:
+If you are going to have 100% of data in the process before inserting the data, that means you can generate a single multi-row query, and then execute it as a single query:
 
 ```js
 // data = array of objects that represent the input data
@@ -41,6 +41,23 @@ db.none(insert)
         // error
     });
 ```
+The best part - you do not even need to use a transaction here, because a multi-row insert is an atomic operation, and if one set of values fail, none will be inserted.
+
+However, you might still want to wrap it up inside a task, so in case the query-generation fails, the logic/handling for success/failure is unified and reported correctly:
+
+```js
+db.task('inserting-products', t => {
+    const insert = pgp.helpers.insert(data, cs);
+    return db.none(insert);
+})
+    .then(() => {
+        // success
+    })
+    .catch(error => {
+        // error
+    });
+```
+
 
 ```js    
 function getNextInsertBatch(index) {
