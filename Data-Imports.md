@@ -126,7 +126,7 @@ db.tx('massive-insert', t => {
 
 We execute a [sequence] inside a transaction (method [tx]) that keeps pulling the data and inserting it. The [sequence] successfully ends when its callback either returns `undefined` or resolves with `undefined`, which is what happens when our `getNextData` resolves with `null`.
 
-Useful Links:
+Other Useful Links:
 
 * [Multi-row insert with pg-promise](https://stackoverflow.com/questions/37300997/multi-row-insert-with-pg-promise)
 
