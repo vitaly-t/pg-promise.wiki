@@ -57,12 +57,8 @@ return t.sequence(index => {
 });
 ```
 
-Related Links:
-
-* [tx](http://vitaly-t.github.io/pg-promise/Database.html#tx)
-* [sequence](http://vitaly-t.github.io/pg-promise/Task.html#sequence) / [spex.sequence](http://vitaly-t.github.io/spex/global.html#sequence)
-* [ColumnSet](http://vitaly-t.github.io/pg-promise/helpers.ColumnSet.html)
-* [Multi-row insert with pg-promise](https://stackoverflow.com/questions/37300997/multi-row-insert-with-pg-promise)
-
+[tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
+[sequence]:http://vitaly-t.github.io/pg-promise/Task.html#sequence
+[ColumnSet]:http://vitaly-t.github.io/pg-promise/helpers.ColumnSet.html
 [pg-promise]:https://github.com/vitaly-t/pg-promise
 [Performance Boost]:https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost
