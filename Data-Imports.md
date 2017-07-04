@@ -41,7 +41,9 @@ The next part depends on how many records you are going to insert, or more accur
 If you are going to have 100% of data in the process before inserting the data, that means you can generate a single multi-row query, and then execute it as a single query:
 
 ```js
-// data = array of objects that represent the input data
+// data = array of objects that represent the input data:
+const data = [{title: 'apples', cost: 1.0, units: 1000}, {title: 'oranges', cost: 1.0}];
+
 const insert = pgp.helpers.insert(data, cs);
 
 db.none(insert)
