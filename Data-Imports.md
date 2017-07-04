@@ -72,10 +72,10 @@ You need to implement a function that on each call will fetch next set of data r
 either in a sequential manner (like from a stream), or using a paging logic:
 
 ```js
-function getNextData(index) {
+function getNextData(pageIndex) {
     // 1. returns a promise that represents the next data that will be available
     // 2. retrieves the next data batch (array of objects), either sequentially or
-    //    according to the index, and resolves with that array of objects.
+    //    according to the pageIndex, and resolves with that array of objects.
     // 3. when no more data left, it must resolve with null
 }
 ```
@@ -85,7 +85,7 @@ In our example with table `products` we can pull a whole 10,000 records in a sin
 * How much time do I want to spend pulling each batch into the process?
 * How much memory will the batch occupy inside the process?
  
-And on to the main execution logic:
+And now the main implementation:
 
 ```js   
 db.tx('massive-insert', t => {
