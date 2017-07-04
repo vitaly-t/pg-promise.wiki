@@ -68,23 +68,33 @@ In such cases you need to implement a massive-insert operation, as explained bel
 
 ### massive inserts
 
-```js    
-function getNextInsertBatch(index) {
-    // retrieves the next data batch, according to the index, and returns it
-    // as an array of objects. A normal batch size: 1000 - 10,000 objects,
-    // depending on the size of the objects.
-    //
-    // returns null when there is no more data left.
+You need to implement a function that on each call will fetch next set of data rows from its source,
+either in a sequential manner (like from a stream), or using a paging logic:
+
+```js
+function getNextData(index) {
+    // 1. returns a promise that represents the data that will be available
+    // 2. retrieves the next data batch (array of objects), either sequentially or according to the index,
+    //    and resolves with that array of objects.
+    // 3. when no more data left, resolve with null
 }
-    
+
+In our example with table `products` we can pull a whole 10,000 records in a single batch, because those records are small. But in your application that decision must be based on a number of factors, including:
+
+* How much time do I want to spend pulling each batch into the process?
+* How much memory will the batch occupy inside the process?
+ 
+```js   
 db.tx('massive-insert', t => {
     return t.sequence(index => {
-        const data = getNextInsertBatch(index);
-        if (data) {
-            const inserts = pgp.helpers.insert(data, cs);
-            return t.none(inserts);
-        }
-     });
+        return getNextData(index)
+            .then(data => {
+                if (data) {
+                    const insert = pgp.helpers.insert(data, cs);
+                    return t.none(inserts);
+                }
+            });
+    });
 })
     .then(data => {
         console.log('Total batches:', data.total, ', Duration:', data.duration);
@@ -92,20 +102,6 @@ db.tx('massive-insert', t => {
     .catch(error => {
         console.log(error);
     });
-```
-
-And if `getNextInsertBatch` can only get the data asynchronously, then return a promise from it, and update the `sequence->source` callback accordingly:
-
-```js
-return t.sequence(index => {
-    return getNextInsertBatch(index)
-        .then(data => {
-            if (data) {
-                const inserts = pgp.helpers.insert(data, cs);
-                return t.none(inserts);
-            }
-        });
-});
 ```
 
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
