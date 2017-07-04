@@ -74,8 +74,8 @@ either in a sequential manner (like from a stream), or using a paging logic:
 ```js
 function getNextData(index) {
     // 1. returns a promise that represents the data that will be available
-    // 2. retrieves the next data batch (array of objects), either sequentially or according to the index,
-    //    and resolves with that array of objects.
+    // 2. retrieves the next data batch (array of objects), either sequentially or
+    //    according to the index, and resolves with that array of objects.
     // 3. when no more data left, resolve with null
 }
 ```
