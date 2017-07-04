@@ -11,7 +11,7 @@ CREATE TABLE products(
 );
 ```
 
-When inserting more than 1 record, you should use type [ColumnSet] to generate multi-row insert queries that are significantly better performing than single-row inserts (see [Performance Boost]).
+When inserting more than 1 record, you should use type [ColumnSet] to generate multi-row insert queries that are significantly better-performing than single-row inserts (see [Performance Boost]).
 
 So you start with something like this:
 
