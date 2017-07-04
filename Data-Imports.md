@@ -33,6 +33,7 @@ If you are going to have 100% of data in the process before inserting the data, 
 ```js
 // data = array of objects that represent the input data
 const insert = pgp.helpers.insert(data, cs);
+
 db.none(insert)
     .then(() => {
         // success
@@ -58,6 +59,14 @@ db.task('inserting-products', t => {
     });
 ```
 
+There are many situations when your data cannot be 100% located inside the process:
+
+* The data may be simply too large to be stored inside the process
+* The data needs to be imported into the process asynchronously, in bulks
+
+In this case you need to implement a massive-insert operation, as explained below.
+
+### massive inserts
 
 ```js    
 function getNextInsertBatch(index) {
