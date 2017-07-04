@@ -45,7 +45,8 @@ If you are going to have 100% of data in the process before inserting the data, 
 const data = [{title: 'apples', cost: 1.2, units: 1000}, {title: 'oranges', cost: 3.0}];
 
 const insert = pgp.helpers.insert(data, cs);
-//=> INSERT INTO "products"("title","price","units") VALUES('apples',1.2,1000),('oranges',3,1)
+//=> INSERT INTO "products"("title","price","units")
+//   VALUES('apples',1.2,1000),('oranges',3,1)
 
 db.none(insert)
     .then(() => {
