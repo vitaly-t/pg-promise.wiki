@@ -85,7 +85,7 @@ In such cases you need to implement a massive-insert operation, as explained bel
 
 ### massive inserts
 
-You need to implement a function that on each call will fetch next set of data rows from its source,
+You need to implement a function that on each call will fetch the next set of data rows from its source,
 either in a sequential manner (like from a stream), or using a paging logic:
 
 ```js
