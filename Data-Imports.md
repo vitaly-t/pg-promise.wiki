@@ -1,6 +1,6 @@
 Examples of how to do data imports, i.e. inserting multiple/many records of the same kind.
 
-When inserting more than 1 record, you should use type [ColumnSet] to generate multi-row insert queries that are significantly better performing than single-row inserts. See [Performance Boost] for explanations.
+When inserting more than 1 record, you should use type [ColumnSet] to generate multi-row insert queries that are significantly better performing than single-row inserts (see [Performance Boost]).
 
 Proper way to do massive inserts:
 
