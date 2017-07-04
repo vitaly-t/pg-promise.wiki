@@ -484,53 +484,7 @@ Please be aware of the [limitations](https://github.com/vitaly-t/pg-promise#limi
 
 Use method [sequence] when executing massive transactions, like bulk inserts, with way over 1,000 records.
 
-```js
-function source(index) {   
-    // create and return a promise object dynamically,
-    // based on the index passed;
-    if (index < 100000) {
-        return this.any('INSERT INTO test(name) VALUES($1)', 'name-' + index);
-    }
-    // returning or resolving with undefined ends the sequence;
-    // throwing an error will result in a reject;
-}
-
-db.tx(t => {
-    // `t` and `this` here are the same;
-    return this.sequence(source);
-})
-    .then(data => {
-        // success;
-    })
-    .catch(error => {
-        console.log('ERROR:', error);
-    });
-```
-
-The same example, but using ES6 generators, and with preset `limit`:
-
-```js
-function * source(index) {
-    return yield this.any('INSERT INTO test(name) VALUES($1)', 'name-' + index);
-}
-
-db.tx(t => {
-        // `t` and `this` here are the same;
-        return this.sequence(source, {limit: 100000});
-    })
-    .then(data => {
-        // success;
-    })
-    .catch(error => {
-        // error
-    });
-```
-
-Note that we use `this.any` as opposed to `this.none` only because `this.none` resolves with `nothing`, which in this case terminates the sequence.
-
-For super-massive transactions support (millions of queries), see chapter [Synchronous Transactions](https://github.com/vitaly-t/pg-promise#synchronous-transactions). 
-
-**UPDATE:** Article [Performance Boost] offers a newer and way better-performing approach.
+See [Data Imports] with a complete example.
 
 ## Streaming
 
@@ -820,3 +774,4 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [ES6 generators]:https://github.com/vitaly-t/pg-promise#generators
 [Performance Boost]:https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost
 [Robust Listeners]:https://github.com/vitaly-t/pg-promise/wiki/Robust-Listeners
+[Data Imports]:https://github.com/vitaly-t/pg-promise/wiki/Data-Imports
