@@ -78,12 +78,15 @@ function getNextData(index) {
     //    and resolves with that array of objects.
     // 3. when no more data left, resolve with null
 }
+```
 
 In our example with table `products` we can pull a whole 10,000 records in a single batch, because those records are small. But in your application that decision must be based on a number of factors, including:
 
 * How much time do I want to spend pulling each batch into the process?
 * How much memory will the batch occupy inside the process?
  
+And on to the main execution logic:
+
 ```js   
 db.tx('massive-insert', t => {
     return t.sequence(index => {
