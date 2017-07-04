@@ -124,7 +124,7 @@ db.tx('massive-insert', t => {
     });
 ```
 
-We execute a [sequence] inside a transaction (method [tx]) that keeps pulling the data till none left.
+We execute a [sequence] inside a transaction (method [tx]) that keeps pulling the data and inserting it. The [sequence] successfully ends when its callback either returns `undefined` or resolves with `undefined`, which is what happens when our `getNextData` resolves with `null`.
 
 Useful Links:
 
