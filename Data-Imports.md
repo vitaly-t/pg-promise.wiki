@@ -94,7 +94,7 @@ There are many situations when your data cannot be fully inside the process:
 In such cases you need to implement a massive-insert operation, as explained below.
 
 The key element here is a function that on each call will fetch the next set of data rows from its source,
-either in a sequential manner (like from a stream), or using a paging logic:
+either in a sequential manner (like from a stream), or using a paging logic (from an index):
 
 ```js
 function getNextData(pageIndex) {
