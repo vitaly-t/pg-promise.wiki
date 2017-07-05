@@ -195,6 +195,8 @@ You should be able to get much better performance figures with a dedicated Postg
 
 ## extras
 
+...being written.
+
 [Multi-row insert with pg-promise]:https://stackoverflow.com/questions/37300997/multi-row-insert-with-pg-promise
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
