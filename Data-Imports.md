@@ -1,6 +1,11 @@
 A complete example of importing data, from just a few records to a 100 million and beyond.
 
----
+* [example](#example)
+* [massive inserts](#massive-inserts)
+* [super-massive inserts](#super-massive-inserts)
+* [performance](#performance)
+
+### example
 
 Let's use the following destination table for our example:
 
