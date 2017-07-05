@@ -2,7 +2,7 @@ A complete example of importing data, from just a few records to a 100 million a
 
 ---
 
-Let's assume the following destination table for our examples:
+Let's use the following destination table for our example:
 
 ```sql
 CREATE TABLE products(
