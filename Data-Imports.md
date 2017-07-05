@@ -4,6 +4,7 @@ A complete example of importing data, from just a few records to a 100 million a
 * [massive inserts](#massive-inserts)
 * [super-massive inserts](#super-massive-inserts)
 * [performance](#performance)
+* [extras](#extras)
 
 ### example
 
@@ -191,6 +192,8 @@ See below the figures for such logic, with the environment as follows:
 During the whole test, Node.js process never used more than 6% of the CPU, or never more than 80MB of RAM. And all inserts were done within a single transaction, exactly as shown in our example.
 
 You should be able to get much better performance figures with a dedicated PostgreSQL server.
+
+### extras
 
 [Multi-row insert with pg-promise]:https://stackoverflow.com/questions/37300997/multi-row-insert-with-pg-promise
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
