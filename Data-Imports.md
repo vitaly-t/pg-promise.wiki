@@ -172,9 +172,9 @@ Below are figures for such logic, with the environment as follows:
 * The PC hardware: i7-4770K, 32GB RAM, SSD Samsung 840 Pro 256GB
 * Software: Windows 10 64-bit, PostgreSQL 9.5, Node.js 8.1.3
 
-| records/time |    10    |   100   |    1k   |    10k   |   100k   |   1m   |   10m  |   100m  |
+|   records    |    10    |   100   |    1k   |    10k   |   100k   |   1m   |   10m  |   100m  |
 |:------------:|:--------:|:-------:|:-------:|:--------:|:--------:|:------:|:------:|:-------:|
-|    	       |    <1ms  |    5ms  |   16ms  |   112ms  |  1050ms  |  10.6s |  105s  | 17.4m   |
+|    time      |    <1ms  |    5ms  |   16ms  |   112ms  |  1050ms  |  10.6s |  105s  | 17.4m   |
 
 During the whole test, Node.js process never used more than 6% of the CPU, or never more than 80MB of RAM. And all inserts were done within a single transaction, exactly as shown in our example.
 
