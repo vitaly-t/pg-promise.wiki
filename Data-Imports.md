@@ -197,7 +197,7 @@ You should be able to get much better performance figures with a dedicated Postg
 
 In the code above we only used `pageIndex` to pull the data. But the fuller syntax of method [spex.sequence] supports 3 parameters, with the second one being the previously resolved value.
 
-And if inside your `getNextData` you need a special value to be able to request the next set of records, you can modify your code to the following:
+And if inside your `getNextData` function you need a special value to be able to request the next set of records, you can modify your code to the following:
 
 ```js
 function getNextData(index, nextPageInfo) {
