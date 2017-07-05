@@ -114,7 +114,7 @@ db.tx('massive-insert', t => {
             .then(data => {
                 if (data) {
                     const insert = pgp.helpers.insert(data, cs);
-                    return t.none(inserts);
+                    return t.none(insert);
                 }
             });
     });
