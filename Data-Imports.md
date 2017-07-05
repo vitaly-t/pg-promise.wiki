@@ -131,9 +131,11 @@ db.tx('massive-insert', t => {
     });
 })
     .then(data => {
+        // COMMIT has been executed
         console.log('Total batches:', data.total, ', Duration:', data.duration);
     })
     .catch(error => {
+        // ROLLBACK has been executed
         console.log(error);
     });
 ```
@@ -229,9 +231,11 @@ db.tx('massive-insert', t => {
     });
 })
     .then(data => {
+        // COMMIT has been executed
         console.log('Total batches:', data.total, ', Duration:', data.duration);
     })
     .catch(error => {
+        // ROLLBACK has been executed
         console.log(error);
     });
 ```
