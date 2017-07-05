@@ -145,7 +145,7 @@ How fast is this solution?
 
 For obvious reasons, we can only offer a figure that does not include the time needed to pull the data from the source within the `getNextData` function.
 
-We will be generating the data inside the function, so we can evaluate the whole thing objectively:
+We will have to simply generate the data, to make our evaluation possible:
 
 ```js
 // Generating 10,000 records 1000 times, for the total of 10 million records:
