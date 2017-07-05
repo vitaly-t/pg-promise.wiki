@@ -9,7 +9,7 @@ CREATE TABLE products(
     id SERIAL PRIMARY KEY, -- auto-incremented product id
     title TEXT NOT NULL, -- product title/name
     price NUMERIC(15,6) NOT NULL, -- product price
-    units INT NOT NULL -- availability
+    units INT NOT NULL -- availability / quantity
 );
 ```
 
@@ -55,15 +55,16 @@ const insert = pgp.helpers.insert(data, cs);
 
 db.none(insert)
     .then(() => {
-        // success
+        // success, all records inserted
     })
     .catch(error => {
         // error
     });
 ```
+
 The best part - you do not even need to use a transaction here, because a multi-row insert is an atomic operation, i.e. if one set of values fails, none will be inserted.
 
-However, you might still want to wrap it up inside a [task], so in case the query-generation fails, all error reporting is unified through the task:
+However, you might still want to wrap it up inside a [task], so in case the query-generation fails, all error reporting is unified/tunneled through the task:
 
 ```js
 db.task('inserting-products', t => {
@@ -71,7 +72,7 @@ db.task('inserting-products', t => {
     return db.none(insert);
 })
     .then(() => {
-        // success
+        // success, all records inserted
     })
     .catch(error => {
         // error
