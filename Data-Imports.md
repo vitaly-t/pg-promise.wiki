@@ -137,7 +137,7 @@ The solution showed earlier is still perfectly valid. But you would want to add 
 
 The easiest approach is to have your function `getNextData` check for such a large threshold, and to be able to pick it up for a new transaction next time from where it last ended.
 
-This will make super-massive data imports manageable, both logically and from the hardware point of view.
+This will make huge data imports manageable, both logically and from the hardware point of view.
 
 ### performance
 
