@@ -166,7 +166,7 @@ function getNextData(pageIndex) {
 }
 ```
 
-Below are figures for such logic, with the environment as follows:
+See below the figures for such logic, with the environment as follows:
 
 * Both the import process and PostgreSQL server are running on the same PC
 * The PC hardware: i7-4770K, 32GB RAM, SSD Samsung 840 Pro 256GB
@@ -178,7 +178,7 @@ Below are figures for such logic, with the environment as follows:
 
 During the whole test, Node.js process never used more than 6% of the CPU, or never more than 80MB of RAM. And all inserts were done within a single transaction, exactly as shown in our example.
 
-You should be able to get much better figures with a dedicated PostgreSQL server.
+You should be able to get much better performance figures with a dedicated PostgreSQL server.
 
 ---
 
