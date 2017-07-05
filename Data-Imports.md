@@ -78,6 +78,8 @@ db.task('inserting-products', t => {
     });
 ```
 
+### massive inserts
+
 There are many situations when your data cannot be fully inside the process:
 
 * The data may be simply too large to be stored inside the process at once
@@ -85,9 +87,7 @@ There are many situations when your data cannot be fully inside the process:
 
 In such cases you need to implement a massive-insert operation, as explained below.
 
-### massive inserts
-
-You need to implement a function that on each call will fetch the next set of data rows from its source,
+The key element here is a function that on each call will fetch the next set of data rows from its source,
 either in a sequential manner (like from a stream), or using a paging logic:
 
 ```js
