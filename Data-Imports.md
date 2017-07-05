@@ -195,7 +195,42 @@ You should be able to get much better performance figures with a dedicated Postg
 
 ## extras
 
-...being written.
+In the code above we only used `pageIndex` to pull the data. But the fuller syntax of method [sequence] supports 3 parameters, with the second one being the previously resolved value.
+
+And if inside your `getNextData` you need a special value to be able to request the next set of records, you can modify your code to the following:
+
+function getNextData(index, nextPageInfo) {
+    // NOTE: nextPageInfo = undefined when index = 0
+
+    return new Promise((resolve, reject) {
+
+        /* pull the next data, according to prevData */
+    
+        if(/* there is still data left*/) {
+            resolve({data, nextPageInfo: whateverDetails});
+        } else {
+            resolve(null);
+        }   
+    });
+}
+
+db.tx('massive-insert', t => {
+    return t.sequence((index, data) => {
+        return getNextData(index, data)
+            .then(a => {
+                if (a) {
+                    const insert = pgp.helpers.insert(a.data, cs);
+                    return t.none(insert).then(() => a.nextPageInfo);
+                }
+            })
+    });
+})
+    .then(data => {
+        console.log('Total batches:', data.total, ', Duration:', data.duration);
+    })
+    .catch(error => {
+        console.log(error);
+    });
 
 [Multi-row insert with pg-promise]:https://stackoverflow.com/questions/37300997/multi-row-insert-with-pg-promise
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
