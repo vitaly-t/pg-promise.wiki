@@ -15,7 +15,7 @@ CREATE TABLE products(
 
 When inserting more than 1 record, you should use type [ColumnSet] to generate multi-row insert queries that are significantly better-performing than single-row inserts (see [Performance Boost]).
 
-For completeness, let's add some rules regarding the insert data:
+For completeness, let's throw in some data-changing rules for the import data:
 
 * Value for column `price` must come from property `cost`
 * When `units` property is missing completely, insert 1
