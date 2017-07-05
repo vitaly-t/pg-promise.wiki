@@ -129,6 +129,8 @@ db.tx('massive-insert', t => {
 
 We execute a [sequence] inside a transaction (method [tx]) that keeps pulling the data and inserting it. The [sequence] successfully ends when its callback either returns `undefined` or resolves with `undefined`, which is what happens when our `getNextData` resolves with `null`.
 
+It is worth noting that function `getNextData` can be an ES6 Generator, if you like, which method [sequence] supports automatically.
+
 ### super-massive inserts
 
 Think way north of 100 million records, to a 100 billion records and beyond, and you may find yourself in a situation when it is simply too much to fit into a single transaction, typically due to the hardware limitations. Sometimes that number can be much smaller, if your records are large, like containing binary data, for example.
