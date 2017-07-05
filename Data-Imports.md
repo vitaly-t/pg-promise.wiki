@@ -195,7 +195,7 @@ You should be able to get much better performance figures with a dedicated Postg
 
 ## extras
 
-In the code above we only used `pageIndex` to pull the data. But the fuller syntax of method [sequence] supports 3 parameters, with the second one being the previously resolved value.
+In the code above we only used `pageIndex` to pull the data. But the fuller syntax of method [spex.sequence] supports 3 parameters, with the second one being the previously resolved value.
 
 And if inside your `getNextData` you need a special value to be able to request the next set of records, you can modify your code to the following:
 
@@ -238,6 +238,7 @@ db.tx('massive-insert', t => {
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
 [sequence]:http://vitaly-t.github.io/pg-promise/Task.html#sequence
+[spex.sequence]:http://vitaly-t.github.io/spex/global.html#sequence
 [ColumnSet]:http://vitaly-t.github.io/pg-promise/helpers.ColumnSet.html
 [Column]:http://vitaly-t.github.io/pg-promise/helpers.Column.html
 [pg-promise]:https://github.com/vitaly-t/pg-promise
