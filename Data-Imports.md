@@ -205,10 +205,10 @@ function getNextData(index, nextPageInfo) {
 
     return new Promise((resolve, reject) {
 
-        /* pull the next data, according to prevData */
+        /* pull the next data, according to nextPageInfo */
     
         if(/* there is still data left*/) {
-            resolve({data, nextPageInfo: whateverDetails});
+            resolve({data, nextPageInfo: whateverNextDetails});
         } else {
             resolve(null);
         }   
