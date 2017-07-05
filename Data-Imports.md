@@ -199,6 +199,7 @@ In the code above we only used `pageIndex` to pull the data. But the fuller synt
 
 And if inside your `getNextData` you need a special value to be able to request the next set of records, you can modify your code to the following:
 
+```js
 function getNextData(index, nextPageInfo) {
     // NOTE: nextPageInfo = undefined when index = 0
 
@@ -231,6 +232,7 @@ db.tx('massive-insert', t => {
     .catch(error => {
         console.log(error);
     });
+```
 
 [Multi-row insert with pg-promise]:https://stackoverflow.com/questions/37300997/multi-row-insert-with-pg-promise
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
