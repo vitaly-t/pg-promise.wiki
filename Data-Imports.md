@@ -90,7 +90,7 @@ db.task('inserting-products', t => {
     });
 ```
 
-### massive inserts
+## massive inserts
 
 There are many situations when your data cannot be fully inside the process:
 
@@ -142,7 +142,7 @@ We execute a [sequence] inside a transaction (method [tx]) that keeps pulling th
 
 It is worth noting that function `getNextData` can be an ES6 Generator, if you like, which method [sequence] supports automatically.
 
-### super-massive inserts
+## super-massive inserts
 
 Think way north of 100 million records, to a 100 billion records and beyond, and you may find yourself in a situation when it is simply too much to fit into a single transaction, typically due to the hardware limitations. Sometimes that number can be much smaller, if your records are large, like containing binary data, for example.
 
@@ -152,7 +152,7 @@ The easiest approach is to have your function `getNextData` check for such a lar
 
 This will make huge data imports manageable, both logically and from the hardware point of view.
 
-### performance
+## performance
 
 How fast is this solution?
 
@@ -193,7 +193,7 @@ During the whole test, Node.js process never used more than 6% of the CPU, or ne
 
 You should be able to get much better performance figures with a dedicated PostgreSQL server.
 
-### extras
+## extras
 
 [Multi-row insert with pg-promise]:https://stackoverflow.com/questions/37300997/multi-row-insert-with-pg-promise
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
