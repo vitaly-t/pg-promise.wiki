@@ -181,7 +181,7 @@ See below the figures for such logic, with the environment as follows:
 
 |   records    |    10    |   100   |    1k   |    10k   |   100k   |   1m   |   10m  |   100m  |
 |:------------:|:--------:|:-------:|:-------:|:--------:|:--------:|:------:|:------:|:-------:|
-|    time      |    <1ms  |    5ms  |   16ms  |   112ms  |  1050ms  |  10.6s |  105s  | 17.4m   |
+|    time      |    <1ms  |    4ms  |   15ms  |   110ms  |  1040ms  |  10.5s |  105s  | 17.4m   |
 
 During the whole test, Node.js process never used more than 6% of the CPU, or never more than 80MB of RAM. And all inserts were done within a single transaction, exactly as shown in our example.
 
