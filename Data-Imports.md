@@ -13,7 +13,10 @@ CREATE TABLE products(
 );
 ```
 
-When inserting more than 1 record, you should use type [ColumnSet] to generate multi-row insert queries that are significantly better-performing than single-row inserts (see [Performance Boost]).
+When inserting more than 1 record, you should use type [ColumnSet] to generate multi-row insert queries that are significantly better-performing than single-row inserts. See also:
+
+* [Performance Boost]
+* [Multi-row insert with pg-promise]
 
 For completeness, let's throw in some data-changing rules for the import data:
 
@@ -182,12 +185,7 @@ During the whole test, Node.js process never used more than 6% of the CPU, or ne
 
 You should be able to get much better performance figures with a dedicated PostgreSQL server.
 
----
-
-Other Useful Links:
-
-* [Multi-row insert with pg-promise](https://stackoverflow.com/questions/37300997/multi-row-insert-with-pg-promise)
-
+[Multi-row insert with pg-promise]:https://stackoverflow.com/questions/37300997/multi-row-insert-with-pg-promise
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
 [sequence]:http://vitaly-t.github.io/pg-promise/Task.html#sequence
