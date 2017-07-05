@@ -129,6 +129,14 @@ db.tx('massive-insert', t => {
 
 We execute a [sequence] inside a transaction (method [tx]) that keeps pulling the data and inserting it. The [sequence] successfully ends when its callback either returns `undefined` or resolves with `undefined`, which is what happens when our `getNextData` resolves with `null`.
 
+### super-massive inserts
+
+Think way north of 100 million records, possibly several billion records, and you may find yourself in a situation when it is simply too much to fit into a single transaction, typically due to the hardware limitations. Sometimes that number can be much smaller, if your records are large, like containing binary data, for example.
+
+The solution showed earlier is still perfectly valid. But you would want to add logical partitioning to the data being inserted. You would execute multiple transactions, with each up to 100 million records, for example.
+
+The easiest approach is to have your function `getNextData` check for such a large threshold, and to be able to pick up next time from where it last ended.
+
 Other Useful Links:
 
 * [Multi-row insert with pg-promise](https://stackoverflow.com/questions/37300997/multi-row-insert-with-pg-promise)
