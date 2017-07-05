@@ -139,6 +139,7 @@ The easiest approach is to have your function `getNextData` check for such a lar
 
 This will make super-massive data imports manageable, both logically and from the hardware point of view.
 
+---
 
 Other Useful Links:
 
