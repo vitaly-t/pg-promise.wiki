@@ -1,4 +1,4 @@
-Examples of how to do data imports, i.e. inserting multiple/many records of the same kind.
+Complete examples of importing data, from just a few records to a 100 million and beyond.
 
 ---
 
