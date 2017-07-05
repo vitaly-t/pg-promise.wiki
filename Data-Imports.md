@@ -135,7 +135,7 @@ Think way north of 100 million records, to a 100 billion records and beyond, and
 
 The solution showed earlier is still perfectly valid. But you would want to add logical partitioning to the data being inserted. You would execute multiple transactions, with each up to 100 million records, for example.
 
-The easiest approach is to have your function `getNextData` check for such a large threshold, and to be able to pick up next time from where it last ended.
+The easiest approach is to have your function `getNextData` check for such a large threshold, and to be able to pick it up for a new transaction next time from where it last ended.
 
 This will make super-massive data imports manageable, both logically and from the hardware point of view.
 
