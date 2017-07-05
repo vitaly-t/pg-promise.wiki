@@ -1,5 +1,7 @@
 Examples of how to do data imports, i.e. inserting multiple/many records of the same kind.
 
+---
+
 Let's assume the following destination table for our examples:
 
 ```sql
