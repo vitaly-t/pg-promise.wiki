@@ -212,6 +212,8 @@ function getNextData(index, nextPageInfo) {
         /* do reject(error) on an error, to ROLLBACK changes */
     
         if(/* there is still data left*/) {
+            // if whateverNextDetails = undefined, the data will be inserted,
+            // but the sequence will end there (as success).
             resolve({data, nextPageInfo: whateverNextDetails});
         } else {
             resolve(null);
