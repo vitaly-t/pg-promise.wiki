@@ -170,7 +170,7 @@ Below are figures for such logic, with the environment as follows:
 
 * Both the import process and PostgreSQL server are running on the same PC
 * The PC hardware: i7-4770K, 32GB RAM, SSD Samsung 840 Pro 256GB
-* Software: Windows 10 64-bit, PostgreSQL 9.5, Node.js 8.1.3
+* Software: Windows 10 64-bit, PostgreSQL 9.5, Node.js 8.1.3, [pg-promise] v6.3.1
 
 |   records    |    10    |   100   |    1k   |    10k   |   100k   |   1m   |   10m  |   100m  |
 |:------------:|:--------:|:-------:|:-------:|:--------:|:--------:|:------:|:------:|:-------:|
