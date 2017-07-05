@@ -176,7 +176,7 @@ Below are figures for such logic, with the environment as follows:
 |:------------:|:--------:|:-------:|:-------:|:--------:|:--------:|:------:|:------:|:-------:|
 |    	       |    <1ms  |    5ms  |   16ms  |   112ms  |  1050ms  |  10.6s |  105s  | 17.4m   |
 
-During the whole test, Node.js process never used more than 6% of the CPU, or never more than 80MB of RAM.
+During the whole test, Node.js process never used more than 6% of the CPU, or never more than 80MB of RAM. And all inserts were done within a single transaction, exactly as shown in our example.
 
 ---
 
