@@ -174,7 +174,7 @@ Below are figures for such logic, with the environment as follows:
 
 | records/time |    10    |   100   |    1k   |    10k   |   100k   |   1m   |   10m  |   100m  |
 |:------------:|:--------:|:-------:|:-------:|:--------:|:--------:|:------:|:------:|:-------:|
-|    	       |     ?	  |    ?    |     ?   |    ? 	 |    ?     |        |        |         |
+|    	       |    <1ms  |    5ms  |   16ms  |   112ms  |  1050ms  |  10.6s |  105s  | ...testing        |
 
 ---
 
