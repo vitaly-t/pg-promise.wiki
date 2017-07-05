@@ -63,7 +63,7 @@ db.none(insert)
 ```
 The best part - you do not even need to use a transaction here, because a multi-row insert is an atomic operation, i.e. if one set of values fails, none will be inserted.
 
-However, you might still want to wrap it up inside a [task], so in case the query-generation fails, the logic/handling for success/failure is unified and reported correctly:
+However, you might still want to wrap it up inside a [task], so in case the query-generation fails, all error reporting is unified through the task:
 
 ```js
 db.task('inserting-products', t => {
