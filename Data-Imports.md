@@ -166,11 +166,15 @@ function getNextData(pageIndex) {
 }
 ```
 
-Below are figures for such logic, with environment as follows:
+Below are figures for such logic, with the environment as follows:
 
 * Both the import process and PostgreSQL server are running on the same PC
-* The PC hardware: i7-4770K, 32GB of RAM, SSD: Samsung 840 Pro 256GB
+* The PC hardware: i7-4770K, 32GB RAM, SSD Samsung 840 Pro 256GB
 * PostgreSQL 9.5, Node.js 8.1.3
+
+| records/time |    10    |   100   |    1k   |    10k   |   100k   |   1m   |   10m  |   100m  |
+|:------------:|:--------:|:-------:|:-------:|:--------:|:--------:|:------:|:------:|:-------:|
+|    	       |     ?	  |    ?    |     ?   |    ? 	 |    ?     |        |        |         |
 
 ---
 
