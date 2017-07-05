@@ -40,7 +40,7 @@ See class [Column] about how you can configure columns for any situation/logic.
 
 The next part depends on how many records you are going to insert, or more accurately, how much of it is going to be inside your Node.js process at once.
 
-If you are going to have 100% of data in the process before inserting the data, that means you can generate a single multi-row query, and then execute it as a single query:
+If you are going to have 100% of data in the process before inserting it, that means you can insert all the data through a single multi-row insert query:
 
 ```js
 // data = array of objects that represent the import data:
