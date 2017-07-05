@@ -13,7 +13,9 @@ CREATE TABLE products(
 );
 ```
 
-When inserting more than 1 record, you should use type [ColumnSet] to generate multi-row insert queries that are significantly better-performing than single-row inserts. See also:
+When inserting more than 1 record, you should use type [ColumnSet] to generate multi-row insert queries that are significantly better-performing than single-row inserts.
+
+See also:
 
 * [Performance Boost]
 * [Multi-row insert with pg-promise]
