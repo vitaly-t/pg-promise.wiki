@@ -178,6 +178,8 @@ Below are figures for such logic, with the environment as follows:
 
 During the whole test, Node.js process never used more than 6% of the CPU, or never more than 80MB of RAM. And all inserts were done within a single transaction, exactly as shown in our example.
 
+You should be able to get much better figures, with a proper PostgreSQL server.
+
 ---
 
 Other Useful Links:
