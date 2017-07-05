@@ -1,4 +1,4 @@
-Complete examples of importing data, from just a few records to a 100 million and beyond.
+A complete example of importing data, from just a few records to a 100 million and beyond.
 
 ---
 
