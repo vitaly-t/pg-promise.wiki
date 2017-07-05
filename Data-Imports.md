@@ -139,6 +139,39 @@ The easiest approach is to have your function `getNextData` check for such a lar
 
 This will make super-massive data imports manageable, both logically and from the hardware point of view.
 
+### performance
+
+How fast is this solution?
+
+For obvious reasons, we can only offer a figure that does not include the time needed to pull the data from the source within the `getNextData` function.
+
+We will be generating the data inside the function, so we can evaluate the whole thing objectively:
+
+```js
+// Generating 10,000 records 1000 times, for the total of 10 million records:
+function getNextData(pageIndex) {
+    let data = null;
+    if (pageIndex < 1000) {
+        data = [];
+        for (let i = 0; i < 10000; i++) {
+            const idx = pageIndex * 10000 + i; // to insert unique product names
+            data.push({
+                title: 'product-' + idx,
+                cost: 123.456,
+                units: 5
+            });
+        }
+    }
+    return Promise.resolve(data);
+}
+```
+
+Below are figures for such logic, with environment as follows:
+
+* Both the import process and PostgreSQL server are running on the same PC
+* The PC hardware: i7-4770K, 32GB of RAM, SSD: Samsung 840 Pro 256GB
+* PostgreSQL 9.5, Node.js 8.1.3
+
 ---
 
 Other Useful Links:
