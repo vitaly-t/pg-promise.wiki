@@ -206,6 +206,8 @@ function getNextData(index, nextPageInfo) {
     return new Promise((resolve, reject) {
 
         /* pull the next data, according to nextPageInfo */
+        
+        /* do reject(error) on an error, to ROLLBACK changes */
     
         if(/* there is still data left*/) {
             resolve({data, nextPageInfo: whateverNextDetails});
