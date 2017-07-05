@@ -6,7 +6,7 @@ A complete example of importing data, from just a few records to a 100 million a
 * [performance](#performance)
 * [extras](#extras)
 
-### example
+## example
 
 Let's use the following destination table for our example:
 
