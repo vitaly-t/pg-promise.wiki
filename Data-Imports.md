@@ -104,6 +104,8 @@ either in a sequential manner (like from a stream), or using a paging logic (fro
 
 ```js
 function getNextData(pageIndex) {
+    // this = database transaction protocol
+
     // 1. returns a promise that represents the next data that will be available
     // 2. retrieves the next data batch (array of objects), either sequentially or
     //    according to the pageIndex, and resolves with that array of objects.
@@ -203,6 +205,8 @@ And if inside your `getNextData` function you need a special value to be able to
 
 ```js
 function getNextData(index, nextPageInfo) {
+    // this = database transaction protocol
+
     // NOTE: nextPageInfo = undefined when index = 0
 
     return new Promise((resolve, reject) {
