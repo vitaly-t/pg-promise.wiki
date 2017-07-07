@@ -23,19 +23,13 @@ function onNotification(data) {
 
 function setListeners(client) {
     client.on('notification', onNotification);
-    connection.none('LISTEN $1~', 'my-channel')
+    return connection.none('LISTEN $1~', 'my-channel')
         .catch(error => {
             console.log(error); // unlikely to happen
         });
 }
 
 function removeListeners(client) {
-    if (connection) {
-        connection.none('UNLISTEN $1~', 'my-channel')
-            .catch(error => {
-                console.log(error); // unlikely to happen
-            });
-    }
     client.removeListener('notification', onNotification);
 }
 
@@ -44,7 +38,7 @@ function onConnectionLost(err, e) {
     connection = null; // prevent use of the connection
     removeListeners(e.client);
     reconnect(5000, 10) // retry 10 times, every 5 seconds
-        .then(obj => {
+        .then(() => {
             console.log('Successfully Reconnected');
         })
         .catch(() => {
@@ -55,15 +49,15 @@ function onConnectionLost(err, e) {
 }
 
 function reconnect(delay, maxAttempts) {
-    delay = delay > 0 ? delay : 0;
-    maxAttempts = maxAttempts > 0 ? maxAttempts : 1;
+    delay = delay > 0 ? parseInt(delay) : 0;
+    maxAttempts = maxAttempts > 0 ? parseInt(maxAttempts) : 1;
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             db.connect({direct: true, onLost: onConnectionLost})
                 .then(obj => {
                     connection = obj; // global connection is now available
-                    setListeners(obj.client);
                     resolve(obj);
+                    return setListeners(obj.client);
                 })
                 .catch(error => {
                     console.log('Error Connecting:', error);
