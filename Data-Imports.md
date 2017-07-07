@@ -103,8 +103,8 @@ The key element here is a function that on each call will fetch the next set of 
 either in a sequential manner (like from a stream), or using a paging logic (from an index):
 
 ```js
-function getNextData(pageIndex) {
-    // this = database transaction protocol
+function getNextData(t, pageIndex) {
+    // t = database transaction protocol
 
     // 1. returns a promise that represents the next data that will be available
     // 2. retrieves the next data batch (array of objects), either sequentially or
@@ -123,7 +123,7 @@ And now the main implementation:
 ```js   
 db.tx('massive-insert', t => {
     return t.sequence(index => {
-        return getNextData(index)
+        return getNextData(t, index)
             .then(data => {
                 if (data) {
                     const insert = pgp.helpers.insert(data, cs);
@@ -166,7 +166,7 @@ We will have to simply generate the data, to make our evaluation possible:
 
 ```js
 // Generating 10,000 records 1000 times, for the total of 10 million records:
-function getNextData(pageIndex) {
+function getNextData(t, pageIndex) {
     let data = null;
     if (pageIndex < 1000) {
         data = [];
@@ -204,8 +204,8 @@ In the code above we only used `pageIndex` to pull the data. But the fuller synt
 And if inside your `getNextData` function you need a special value to be able to request the next set of records, you can modify your code to the following:
 
 ```js
-function getNextData(index, nextPageInfo) {
-    // this = database transaction protocol
+function getNextData(t, index, nextPageInfo) {
+    // t = database transaction protocol
 
     // NOTE: nextPageInfo = undefined when index = 0
 
@@ -227,7 +227,7 @@ function getNextData(index, nextPageInfo) {
 
 db.tx('massive-insert', t => {
     return t.sequence((index, data) => {
-        return getNextData(index, data)
+        return getNextData(t, index, data)
             .then(a => {
                 if (a) {
                     const insert = pgp.helpers.insert(a.data, cs);
