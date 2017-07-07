@@ -104,7 +104,7 @@ either in a sequential manner (like from a stream), or using a paging logic (fro
 
 ```js
 function getNextData(t, pageIndex) {
-    // t = database transaction protocol
+    // t = database transaction protocol, if you need to execute queries
 
     // 1. returns a promise that represents the next data that will be available
     // 2. retrieves the next data batch (array of objects), either sequentially or
