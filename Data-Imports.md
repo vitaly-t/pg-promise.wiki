@@ -269,7 +269,6 @@ db.tx('massive-insert', t => {
     }, {track: true});
 })
     .then(data => {
-        // COMMIT has been executed
         // data = array of integers - number of records inserted with each query
     })
 ```
@@ -291,7 +290,6 @@ db.tx('massive-insert', t => {
     }).then(() => total);
 })
     .then(data => {
-        // COMMIT has been executed
         // data = total number of records inserted
     })
 ```
