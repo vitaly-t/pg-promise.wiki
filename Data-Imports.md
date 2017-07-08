@@ -254,7 +254,7 @@ Please note that since we are chaining the result from `getNextData` to the valu
 
 If you want to count how many records in total has been inserted, you can do it in 2 ways:
  
-1) You can use the ability of method [sequence] to track all the resolved records, via option `track`:
+1) You can use the ability of method [sequence] to track all the resolved records (option `track`):
 
 ```js
 db.tx('massive-insert', t => {
@@ -270,11 +270,11 @@ db.tx('massive-insert', t => {
 })
     .then(data => {
         // COMMIT has been executed
-        // data = array of integers - number of records inserted per page
+        // data = array of integers - number of records inserted with each query
     })
 ```
 
-2) You can simply count that yourself:
+2) You can simply count records yourself:
 
 ```js
 db.tx('massive-insert', t => {
