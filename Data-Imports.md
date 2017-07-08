@@ -199,6 +199,8 @@ You should be able to get much better performance figures with a dedicated Postg
 
 ## extras
 
+### paging context
+
 In the code above we only used `pageIndex` to pull the data. But the fuller syntax of method [spex.sequence] supports 3 parameters, with the second one being the previously resolved value.
 
 And if inside your `getNextData` function you need a special value to be able to request the next set of records, you can modify your code to the following:
@@ -247,6 +249,53 @@ db.tx('massive-insert', t => {
 ```
 
 Please note that since we are chaining the result from `getNextData` to the value of `nextPageInfo`, then if its value is `undefined`, it will end the sequence (as success).
+
+### counting records
+
+If you want to count how many records in total has been inserted, you can do it in 2 ways:
+ 
+1) You can use the ability of method [sequence] to track all the resolved records, via option `track`:
+
+```js
+db.tx('massive-insert', t => {
+    return t.sequence((index, data) => {
+        return getNextData(t, index, data)
+            .then(a => {
+                if (a) {
+                    const insert = pgp.helpers.insert(a.data, cs);
+                    return t.none(insert).then(() => a.data.length);
+                }
+            })
+    }, {track: true});
+})
+    .then(data => {
+        // COMMIT has been executed
+        // data = array of integers - number of records inserted per page
+    })
+```
+
+2) You can simply count that yourself:
+
+```js
+db.tx('massive-insert', t => {
+    let total = 0;
+    return t.sequence((index, data) => {
+        return getNextData(t, index, data)
+            .then(a => {
+                if (a) {
+                    total += a.data.length;
+                    const insert = pgp.helpers.insert(a.data, cs);
+                    return t.none(insert);
+                }
+            })
+    }).then(() => total);
+})
+    .then(data => {
+        // COMMIT has been executed
+        // data = total number of records inserted
+    })
+```
+
 
 [Multi-row insert with pg-promise]:https://stackoverflow.com/questions/37300997/multi-row-insert-with-pg-promise
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
