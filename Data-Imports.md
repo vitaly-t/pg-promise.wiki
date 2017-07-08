@@ -6,7 +6,7 @@ A complete example of importing data, from just a few records to a 100 million a
 * [performance](#performance)
 * [extras](#extras)
 
-## example
+# example
 
 Let's use the following destination table for our example:
 
@@ -90,7 +90,7 @@ db.task('inserting-products', t => {
     });
 ```
 
-## massive inserts
+# massive inserts
 
 There are many situations when your data cannot be fully inside the process:
 
@@ -156,7 +156,7 @@ The easiest approach is to have your function `getNextData` check for such a lar
 
 This will make huge data imports manageable, both logically and from the hardware point of view.
 
-## performance
+# performance
 
 How fast is this solution?
 
@@ -197,7 +197,7 @@ During the whole test, Node.js process never used more than 6% of the CPU, or ne
 
 You should be able to get much better performance figures with a dedicated PostgreSQL server.
 
-## extras
+# extras
 
 ### paging context
 
