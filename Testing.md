@@ -1,4 +1,4 @@
-# testing the library
+## Testing the library
 
 * Clone the repository (or download, if you prefer):
 
@@ -32,4 +32,12 @@ $ npm test
 
 ```
 $ npm run coverage
+```
+
+## Documentation
+
+To generate documentation, you can run:
+
+```
+$ npm run doc
 ```
