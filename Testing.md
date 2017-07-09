@@ -47,3 +47,11 @@ To generate documentation, you can run:
 ```
 $ npm run doc
 ```
+
+## ESLint
+
+You can run all ESLint checks via the following command:
+
+```
+$ npm run lint
+```
