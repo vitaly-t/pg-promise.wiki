@@ -28,6 +28,12 @@ $ node test/db/init.js
 $ npm test
 ```
 
+* To run all tests while using the Native Bindings, run:
+
+```
+$ npm run test-native
+```
+
 * To run all tests with coverage:
 
 ```
