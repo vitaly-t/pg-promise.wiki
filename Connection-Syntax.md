@@ -10,7 +10,7 @@ Most of the connection parameters are optional. See the [default values](https:/
 - _string_ **user** - user name
 - _string_ **password** - user password
 - _boolean_ **ssl** - use SSL
-- _boolean_ **binary**
+- _boolean_ **binary** - binary result mode
 - _string_ **client_encoding**
 - _string_ **application_name**
 - _string_ **fallback_application_name**
