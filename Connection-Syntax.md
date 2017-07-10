@@ -42,15 +42,19 @@ Setting `poolSize` = N is the same as setting `max` = N, plus `min` = 0.
 
 ## Connection String
 
+Connection strings support only a subset of connection parameters as show below:
+
 ```
 postgres://username:password@host:port/database?ssl=false&application_name=name
 &fallback_application_name=name
 ```
 
+No other parameters are supported.
+
 **Example:**
 
 ```js
-const db = pgp('postgres://john:123@localhost:5432/products');
+const db = pgp('postgres://john:pass123@localhost:5432/products');
 ```
 
 See also:
