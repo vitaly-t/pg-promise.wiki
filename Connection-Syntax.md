@@ -49,8 +49,6 @@ postgres://username:password@host:port/database?ssl=false&application_name=name
 &fallback_application_name=name
 ```
 
-No other parameters are supported.
-
 **Example:**
 
 ```js
