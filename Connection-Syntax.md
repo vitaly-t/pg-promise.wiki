@@ -33,7 +33,7 @@ const db = pgp(cn);
 
 See also: [Connection Parameters](https://github.com/brianc/node-postgres/wiki/Client#parameters)
 
-Version 6.x of the library makes use of the external connection pool where parameter `poolSize` has been deprecated in favor of two new ones, though you can still use `poolSize` safely:
+Version 6.x of the library switched over to an [external connection pool] where parameter `poolSize` has been deprecated in favor of two new ones, though you can still use `poolSize` safely:
 
 * _number_ `max` - maximum number of connections in the pool
 * _number_ `min` - minimum number of connections in the pool
@@ -59,3 +59,4 @@ See also:
 
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [node-postgres]:https://github.com/brianc/node-postgres
+[external connection pool]:https://github.com/brianc/node-pg-pool
