@@ -4,18 +4,18 @@ Most of the connection parameters are optional. See their [default values](https
 
 ## Configuration Object
 
-- _string_ **host** - server name or IP address
-- _number_ **port** - server port number
-- _string_ **database** - database name
-- _string_ **user** - user name
-- _string_ **password** - user password
-- _boolean_ **ssl** - use SSL
-- _boolean_ **binary** - binary result mode
-- _string_ **client_encoding**
-- _string_ **application_name**
-- _string_ **fallback_application_name**
-- _number_ **poolSize** - maximum size of the connection pool
-- _number_ **poolIdleTimeout** - lifespan for unused connections
+- _string_ `host` - server name or IP address
+- _number_ `port` - server port number
+- _string_ `database` - database name
+- _string_ `user` - user name
+- _string_ `password` - user password
+- _boolean_ `ssl` - use SSL
+- _boolean_ `binary` - binary result mode
+- _string_ `client_encoding`
+- _string_ `application_name`
+- _string_ `fallback_application_name`
+- _number_ `poolSize` - maximum size of the connection pool
+- _number_ `poolIdleTimeout` - lifespan for unused connections
 
 **Example:**
 
