@@ -46,7 +46,7 @@ Connection strings support only a subset of connection parameters as show below:
 
 ```
 postgres://username:password@host:port/database?ssl=false&application_name=name
-&fallback_application_name=name
+&fallback_application_name=name&client_encoding=encoding
 ```
 
 **Example:**
