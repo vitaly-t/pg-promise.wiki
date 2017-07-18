@@ -2,12 +2,10 @@ Here are some to-do notes that I'm keeping for myself.
 
 ---
 
-- Write this document: https://github.com/vitaly-t/pg-promise/wiki/Data-Imports
-- Sort the issue of unreliable error reporting against the direct connections, possibly add an auto-restore feature.
+For version 7.x of the `node-postgres` driver.
 
-- Consider adding event `finish` with such query details as `duration`.
-- Consider adding support for prefixes when generating `helpers.sets`.
+* Add support for multi-result. Posisbly, add new method `multi`, or even a new result mask.
 
 ---
 
-Last updated: June 29, 2017
+Last updated: July 18, 2017
