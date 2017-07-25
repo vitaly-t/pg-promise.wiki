@@ -12,11 +12,11 @@ const adapter = new pgpLib.PromiseAdapter({
     all: iterable => Promise.all(iterable)
 });
 
-const options = {
+const initOptions = {
     promiseLib: adapter
 };
 
-const pgp = pgpLib(options);
+const pgp = pgpLib(initOptions);
 ```
 
 See also: [promiseLib](https://github.com/vitaly-t/pg-promise#promiselib) property.
