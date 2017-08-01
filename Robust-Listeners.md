@@ -96,7 +96,7 @@ reconnect() // = same as reconnect(0, 1)
     });
 ```
 
-In order to test this code, you will need to artificially disrupt the communications.
+In order to test this code, you will need to manually disrupt the communications.
 
 Here are some ways of how this can be done while connected to your local database server:
 
