@@ -31,7 +31,7 @@ For completeness, let's throw in some data-changing rules for the import data:
 * Value for column `price` must come from property `cost`
 * When `units` property is missing completely, insert 1
  
-So you start with something like this:
+So we will start with something like this:
 
 ```js
 const pgp = require('pg-promise')({
