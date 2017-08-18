@@ -63,10 +63,8 @@ function Inserts(template, data) {
     if (!(this instanceof Inserts)) {
         return new Inserts(template, data);
     }
-    this._rawDBType = true;
-    this.formatDBType = function () {
-        return data.map(d=>'(' + pgp.as.format(template, d) + ')').join();
-    };
+    this._rawType = true;
+    this.toPostgres = () => data.map(d=>'(' + pgp.as.format(template, d) + ')').join();
 }
 ``` 
 See method [helpers.insert] as a better alternative.
@@ -80,10 +78,10 @@ var users = [{name: 'John', age: 23}, {name: 'Mike', age: 30}, {name: 'David', a
 var values = new Inserts('${name}, ${age}', users); // using Inserts as a type;
 
 db.none('INSERT INTO Users(name, age) VALUES $1', values)
-    .then(data=> {
+    .then(data => {
         // OK, all records have been inserted
     })
-    .catch(error=> {
+    .catch(error => {
         // Error, no records inserted
     });
 ```
@@ -96,10 +94,10 @@ var users = [['John', 23], ['Mike', 30], ['David', 18]];
 // We can use Inserts as an inline function also:
 
 db.none('INSERT INTO Users(name, age) VALUES $1', Inserts('$1, $2', users))
-    .then(data=> {
+    .then(data => {
         // OK, all records have been inserted
     })
-    .catch(error=> {
+    .catch(error => {
         // Error, no records inserted
     });
 ```
@@ -129,19 +127,19 @@ The lesson learned here doesn't end with insert queries. This optimization appro
 Let's consider a simple transaction with three queries:
 
 ```js
-db.tx(t=> {
+db.tx(t => {
         return t.batch([
             t.none('INSERT INTO Users(name, age) VALUES($1, $2)', ['John', 23]),
             t.none('DELETE FROM Log WHERE userName = $1', 'John'),
             t.one('SELECT count(*) FROM Users')
         ]);
     })
-    .then(data=> {
+    .then(data => {
         // data[0] = undefined;
         // data[1] = undefined;
         // data[2].count = number of users;
     })
-    .catch(error=> {
+    .catch(error => {
         // Error
     });
 ```
@@ -156,7 +154,7 @@ Below is a reusable helper for concatenating query strings. New applications sho
 // - a text string for a query without formatting parameters;
 // - object {query, values}, where 'values' is optional.
 function joinQueries(queries) {
-    return queries.map(m=> {
+    return queries.map(m => {
         if (typeof m === 'string') {
             // a query string without parameters:
             return m;
@@ -172,18 +170,18 @@ function joinQueries(queries) {
 Now we can re-implement our transaction like this:
 
 ```js
-db.tx(t=> {
+db.tx(t => {
         return t.any(joinQueries([
             {query: 'INSERT INTO Users(name, age) VALUES($1, $2)', values: ['John', 23]},
             {query: 'DELETE FROM Log WHERE userName = $1', values: 'John'},
             'SELECT count(*) FROM Users'
         ]));
     })
-    .then(data=> {
+    .then(data => {
         // only the last query returns data, that's why data.length = 1
         // data[0].count = number of users;
     })
-    .catch(error=> {
+    .catch(error => {
         // error
     });
 ```
