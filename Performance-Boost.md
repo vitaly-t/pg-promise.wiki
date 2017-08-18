@@ -25,16 +25,16 @@ Here's what this kind of transaction usually looks like:
 // You can easily have some 10,000 objects like these:
 var users = [{name: 'John', age:23}, {name: 'Mike', age: 30}, {name: 'David', age: 18}];
 
-db.tx(t=> {
-        var queries = users.map(u=> {
+db.tx(t => {
+        var queries = users.map(u => {
             return t.none('INSERT INTO Users(name, age) VALUES(${name}, ${age})', u);
         });
         return t.batch(queries);
     })
-    .then(data=> {
+    .then(data => {
         // OK
     })
-    .catch(error=> {
+    .catch(error => {
         // Error
     });
 ```
@@ -64,7 +64,7 @@ function Inserts(template, data) {
         return new Inserts(template, data);
     }
     this._rawType = true;
-    this.toPostgres = () => data.map(d=>'(' + pgp.as.format(template, d) + ')').join();
+    this.toPostgres = () => data.map(d => '(' + pgp.as.format(template, d) + ')').join();
 }
 ``` 
 See method [helpers.insert] as a better alternative.
