@@ -67,7 +67,7 @@ function Inserts(template, data) {
     this.toPostgres = () => data.map(d => '(' + pgp.as.format(template, d) + ')').join();
 }
 ``` 
-See method [helpers.insert] as a better alternative.
+**NOTE:** This approach is obsolete now, replaced by [helpers.insert].
 
 With the help of this custom type we can automatically generate inserts using either [Named Parameters] or regular formatting variables `$1`, `$2`, etc. See the examples below.
 
