@@ -1,6 +1,6 @@
 Here are some to-do notes that I'm keeping for myself.
 
-* Add support for the latest pg-query-stream: https://github.com/vitaly-t/pg-promise/issues/383
+* Add support for the latest `pg-query-stream`: https://github.com/vitaly-t/pg-promise/issues/383
 
 ---
 
