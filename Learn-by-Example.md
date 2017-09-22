@@ -533,7 +533,7 @@ function receiver(_, data) {
         return this.none('INSERT INTO primes VALUES($1)', data);
     }
 
-    return this.sequence(source, dest);
+    return this.sequence(source, {dest});
 }
 
 db.tx(t => {
