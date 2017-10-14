@@ -19,7 +19,5 @@ const initOptions = {
 const pgp = pgpLib(initOptions);
 ```
 
-See also: [promiseLib](https://github.com/vitaly-t/pg-promise#promiselib) property.
-
 [PromiseAdapter]:http://vitaly-t.github.io/pg-promise/PromiseAdapter.html
 
