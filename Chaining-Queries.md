@@ -41,7 +41,7 @@ If you do not follow the advised approach, your application will perform better 
 **ES6**
 
 ```js
-db.task('my-task', function * (t) => {
+db.task('my-es6-task', function * (t) => {
     let user = yield t.one('SELECT id FROM Users WHERE name = $1', 'John');
     return yield t.any('SELECT * from Events WHERE userId = $1', user.id);
 })
@@ -56,7 +56,7 @@ db.task('my-task', function * (t) => {
 **ES7**
 
 ```js
-db.task('my-task', async t => {
+db.task('my-es7-task', async t => {
     let user = await t.one('SELECT id FROM Users WHERE name = $1', 'John');
     return await t.any('SELECT * from Events WHERE userId = $1', user.id);
 })
