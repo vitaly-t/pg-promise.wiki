@@ -10,7 +10,10 @@ db.one('select * from users where id = $1', 123)
     });
 ```
 
-But when you execute more than 1 query at a time, you should do it as a task - method [task], to share the connection, or method [tx], if your code also requires a transaction.
+All methods use [query], which allocates and releases the connection, so if you chain them like this, it will result in 
+bad performance and scalability.
+
+Instead, you should use method [task], which automatically provides a connection context suitable for executing multiple queries:
 
 ```js
 db.task(t => {
@@ -27,11 +30,11 @@ db.task(t => {
     });
 ```
 
-The key difference is that each query on the database level acquires its own connection from the pool, while a task/transaction acquires only one connection, to be used by all queries inside.
+And if the task represents a transaction, use method [tx] instead.
 
 If you do not follow the advised approach, your application will perform better under a small load, due to more connections allocated in parallel, but under a heavy load it will quickly deplete the connection pool, crippling performance and scalability of your application.
 
-### EXTRA
+### EXTRAS
 
 * Tasks also simplify the use of the new ES6/ES7 syntax...
 * Tagged tasks and transactions are easier to read and monitor via [pg-monitor], see [tags].
@@ -66,6 +69,7 @@ db.task('my-task', async t => {
     });
 ```
 
+[query]:http://vitaly-t.github.io/pg-promise/Database.html#query
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
 [pg-monitor]:https://github.com/vitaly-t/pg-monitor
