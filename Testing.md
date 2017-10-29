@@ -28,7 +28,7 @@ $ node test/db/init.js
 $ npm test
 ```
 
-* To run all tests while using the Native Bindings, run:
+* To run all tests while using the [Native Bindings], run:
 
 ```
 $ npm run test-native
@@ -55,3 +55,5 @@ You can run all ESLint checks via the following command:
 ```
 $ npm run lint
 ```
+
+[Native Bindings]:https://node-postgres.com/features/native
