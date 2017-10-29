@@ -37,12 +37,6 @@ This tutorial is to be used for quick reference and to help first time users get
 
 ## Basics
 
-Query method names reflect how many rows the query is expected to return: [none], [one], [many], [oneOrNone], [manyOrNone] = [any]. Do not confuse it with the number of rows affected by the query, which is a different thing.
-
-There is also a generic [query] method, plus a few specialized methods: [multi], [result], [multiResult], [task], [tx], [stream], [map], [each], [func] and [proc]. And while inside task/transaction/connection, there are additional methods [batch], [sequence] and [page].
-
-The protocol is fully customizable / extendable via event [extend].
-
 You can use the [complete examples](https://github.com/vitaly-t/pg-promise/tree/master/examples) for a quick copy'n paste of the code snippets provided here. For all recommended reads see the [project's WiKi](https://github.com/vitaly-t/pg-promise/wiki).
 
 #### Simple SELECT
