@@ -15,7 +15,7 @@ Most of the connection parameters are optional. See their [default values](https
 - _string_ `application_name`
 - _string_ `fallback_application_name`
 - _number_ `poolSize` - maximum size of the connection pool
-- _number_ `poolIdleTimeout` - lifespan for unused connections
+- _number_ `idleTimeoutMillis` - lifespan for unused connections
 
 **Example:**
 
