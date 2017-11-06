@@ -571,7 +571,7 @@ db.stream(qs, s => {
 
 #### LISTEN / NOTIFY
 
-* **Temporary listener**, using the connection pool: listening will stop when the connection pool releases the physical connection, due to inactivity (see [poolIdleTimeout]) or a connectivity error.
+* **Temporary listener**, using the connection pool: listening will stop when the connection pool releases the physical connection, due to inactivity (see [idleTimeoutMillis]) or a connectivity error.
 
 ```js
 let sco; // shared connection object
@@ -734,7 +734,7 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 
 [Chaining Queries]:https://github.com/vitaly-t/pg-promise/wiki/chaining-queries
 [UNLISTEN]:https://www.postgresql.org/docs/9.5/static/sql-unlisten.html
-[poolIdleTimeout]:https://github.com/brianc/node-postgres/blob/master/lib/defaults.js#L44
+[idleTimeoutMillis]:https://github.com/brianc/node-postgres/blob/master/lib/defaults.js#L46
 [connect]:http://vitaly-t.github.io/pg-promise/Database.html#connect
 [func]:http://vitaly-t.github.io/pg-promise/Database.html#func
 [proc]:http://vitaly-t.github.io/pg-promise/Database.html#proc
