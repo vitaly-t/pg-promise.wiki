@@ -12,7 +12,7 @@ db.one('select * from users where id = $1', 123)
 
 All methods underneath use method [query], which allocates and releases the connection, so chaining them directly will result in poor connection usage, compromising performance and scalability.
 
-Instead, you should use method [task], which allocates and releases the connection only once, providing a connection context well suited for executing multiple queries:
+Instead, you should use method [task], which allocates and releases the connection only once, providing a connection context well suited for executing multiple queries at once:
 
 ```js
 db.task(t => {
