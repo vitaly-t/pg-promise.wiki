@@ -1,4 +1,4 @@
-When executing a single query, you normally use query methods of the database object directly:
+When executing a single query, you normally use query methods of the [Database] object directly:
 
 ```js
 db.one('select * from users where id = $1', 123)
@@ -68,6 +68,7 @@ db.task('my-es7-task', async t => {
     });
 ```
 
+[Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [query]:http://vitaly-t.github.io/pg-promise/Database.html#query
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
