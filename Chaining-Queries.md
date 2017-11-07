@@ -68,6 +68,8 @@ db.task('my-es7-task', async t => {
     });
 ```
 
+See also: [SELECT ⇒ INSERT example](https://github.com/vitaly-t/pg-promise/blob/master/examples/select-insert.md).
+
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [query]:http://vitaly-t.github.io/pg-promise/Database.html#query
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
