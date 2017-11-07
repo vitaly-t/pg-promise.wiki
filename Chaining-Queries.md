@@ -29,7 +29,7 @@ db.task(t => {
     });
 ```
 
-And if the task represents a transaction, use method [tx] instead.
+And if the task requires a transaction, use method [tx] instead.
 
 If you do not follow the advised approach, your application will perform better under a small load, due to more connections allocated in parallel, but under a heavy load it will quickly deplete the connection pool, crippling performance and scalability of your application.
 
