@@ -80,7 +80,7 @@ However, you might still want to wrap it up inside a [task], so in case the quer
 ```js
 db.task('inserting-products', t => {
     const insert = pgp.helpers.insert(data, cs);
-    return db.none(insert);
+    return t.none(insert);
 })
     .then(() => {
         // success, all records inserted
