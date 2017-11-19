@@ -5,6 +5,8 @@ A complete example of importing data, from just a few records to a 100 million a
 * [super-massive inserts](#super-massive-inserts)
 * [performance](#performance)
 * [extras](#extras)
+  - [paging context](#paging-context)
+  - [counting records](#counting-records)
 
 # example
 
