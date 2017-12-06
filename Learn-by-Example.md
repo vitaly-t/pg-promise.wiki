@@ -283,7 +283,7 @@ where `*` is any of: `{}`, `()`, `[]`, `<>`, `//`.
 
 ```js
 // using variable $1#
-db.any('SELECT * FROM users WHERE name LIKE '%$1#%'', 'John')
+db.any('SELECT * FROM users WHERE name LIKE \'%$1#%\'', 'John')
     .then(data => {
         // success;
     })
