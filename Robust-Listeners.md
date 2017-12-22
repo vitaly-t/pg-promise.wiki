@@ -35,7 +35,7 @@ function removeListeners(client) {
 
 function onConnectionLost(err, e) {
     console.log('Connectivity Problem:', err);
-    connection = null; // prevent use of the connection
+    connection = null; // prevent use of the broken connection
     removeListeners(e.client);
     reconnect(5000, 10) // retry 10 times, with 5-second intervals
         .then(() => {
