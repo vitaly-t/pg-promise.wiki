@@ -1,7 +1,7 @@
 When executing a single query, you normally use query methods of the [Database] object directly:
 
 ```js
-db.one('select * from users where id = $1', 123)
+db.oneOrNone('select * from users where id = $1', 123)
     .then(data => {
         // success;
     })
