@@ -16,9 +16,12 @@ Instead, you should use method [task], which allocates and releases the connecti
 
 ```js
 db.task(t => {
-    return t.one('SELECT id FROM Users WHERE name = $1', 'John')
+    return t.oneOrNone('SELECT id FROM Users WHERE name = $1', 'John')
         .then(user => {
-            return t.any('SELECT * from Events WHERE userId = $1', user.id);
+            if(user) {
+                return t.any('SELECT * from Events WHERE userId = $1', user.id);
+            }
+            return []; // user not found, so no events
         });
 })
     .then(events => {
@@ -42,8 +45,11 @@ If you do not follow the advised approach, your application will perform better 
 
 ```js
 db.task('my-es6-task', function * (t) => {
-    const user = yield t.one('SELECT id FROM Users WHERE name = $1', 'John');
-    return yield t.any('SELECT * from Events WHERE userId = $1', user.id);
+    const user = yield t.oneOrNone('SELECT id FROM Users WHERE name = $1', 'John');
+    if(user) {
+        return yield t.any('SELECT * from Events WHERE userId = $1', user.id);
+    }
+    return []; // user not found, so no events
 })
     .then(events => {
         // success
@@ -57,8 +63,11 @@ db.task('my-es6-task', function * (t) => {
 
 ```js
 db.task('my-es7-task', async t => {
-    const user = await t.one('SELECT id FROM Users WHERE name = $1', 'John');
-    return await t.any('SELECT * from Events WHERE userId = $1', user.id);
+    const user = await t.oneOrNone('SELECT id FROM Users WHERE name = $1', 'John');
+    if(user) {
+        return await t.any('SELECT * from Events WHERE userId = $1', user.id);
+    }
+    return []; // user not found, so no events
 })
     .then(events => {
         // success
