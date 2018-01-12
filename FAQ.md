@@ -93,7 +93,7 @@ When executing queries via methods [task] or [tx], it is done with a shared conn
 
 If your call into `promise.all` rejects, the containing method ([task] or [tx]) releases the shared connection at once. Any query request that hasn't been settled yet will continue executing against the released connection, resulting in errors.
 
-The most typical error in this case is: `Loose request outside an expired connection.`
+The most typical error in this case is: `Querying against a released or lost connection.`
 
 It is quintessential to settle all the promises-queries created within your task or transaction, before the connection is released, which is exactly what method [batch] makes sure of, by settling all the promises.
 
