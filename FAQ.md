@@ -98,7 +98,7 @@ The most typical error in this case is: `Querying against a released or lost con
 It is quintessential to settle all the promises-queries created within your task or transaction, before the connection is released, which is exactly what method [batch] makes sure of, by settling all the promises.
 
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
-[Native Bindings]:https://github.com/brianc/node-postgres#native-bindings
+[Native Bindings]:https://node-postgres.com/features/native
 [pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
 [pg-native]:https://github.com/brianc/node-pg-native
 [node-postgres]:https://github.com/brianc/node-postgres
