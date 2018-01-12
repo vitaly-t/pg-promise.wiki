@@ -26,7 +26,7 @@ WARNING: Creating a duplicate database object for the same connection.
 
 Yes.
 
-Similar to the [original instructions](https://github.com/brianc/node-postgres#native-bindings), you need to add [pg-native] to your project's dependencies.
+Similar to the [original instructions](https://node-postgres.com/features/native), you need to add [pg-native] to your project's dependencies.
 
 And then you can pass in initialization option [pgNative]=`true` to activate use of [Native Bindings].
 
