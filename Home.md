@@ -1,5 +1,3 @@
-[Support & Sponsorship](support-sponsorship)
-
 [Learn by Example](/vitaly-t/pg-promise/wiki/Learn-by-Example) - quick-start tutorial, based on examples.
 
 [Protocol API](http://vitaly-t.github.io/pg-promise) - the latest API documentation of the library.
@@ -29,8 +27,3 @@
 ---
 
 [PostgreSQL & Node.js](http://blog.vitalytomilov.com/) - my blog about PostgreSQL and Node.js.
-
-
-
-
-# Support & Sponsorship
