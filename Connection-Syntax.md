@@ -14,8 +14,11 @@ Most of the connection parameters are optional. See their [default values](https
 - _string_ `client_encoding`
 - _string_ `application_name`
 - _string_ `fallback_application_name`
-- _number_ `poolSize` - maximum size of the connection pool
 - _number_ `idleTimeoutMillis` - lifespan for unused connections
+- _number_ `poolSize` - legacy property, same as `max` below
+- _number_ `max` - maximum size of the connection pool
+- _number_ `min` - minimum size of the connection pool
+- _boolean_ `keepAlive` - keep TCP alive
 
 **Example:**
 
