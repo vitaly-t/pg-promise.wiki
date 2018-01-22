@@ -20,6 +20,8 @@ Most of the connection parameters are optional. See their [default values](https
 - _number_ `min` - minimum size of the connection pool
 - _boolean_ `keepAlive` - keep TCP alive
 
+etc, here more advanced parameters - `reapIntervalMillis`, `returnToHead`, `poolLog`, `parseInputDatesAsUTC`, `rows` and `statement_timeout`. Check with the underlying driver for their use.
+
 **Example:**
 
 ```js
@@ -33,8 +35,6 @@ const cn = {
 
 const db = pgp(cn);
 ```
-
-See also: [Connection Parameters](https://github.com/brianc/node-postgres/wiki/Client#parameters)
 
 Version 6.x of the library switched over to an [external connection pool] where parameter `poolSize` has been deprecated in favor of two new ones, though you can still use `poolSize` safely:
 
