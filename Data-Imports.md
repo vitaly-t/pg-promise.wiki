@@ -51,7 +51,7 @@ const cs = new pgp.helpers.ColumnSet([
 ```
 See class [Column] about how you can configure columns for any situation/logic.
 
-The next part depends on how many records you are going to insert, or more specifically, how much of it is going to be inside your Node.js process at once.
+The next part depends on how many records you are going to insert, or more specifically, how many of them are going to be inside your Node.js process at once.
 
 If you are going to have 100% of data in the process before inserting it, that means you can insert all the data through a single multi-row insert query:
 
