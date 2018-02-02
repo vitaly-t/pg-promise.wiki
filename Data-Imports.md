@@ -42,7 +42,7 @@ const pgp = require('pg-promise')({
 
 const db = pgp(/*connection details*/); // your database object
 
-// Creating a reusable / static ColumnSet for generating INSERT queries:    
+// Creating a reusable/static ColumnSet for generating INSERT queries:    
 const cs = new pgp.helpers.ColumnSet([
     'title',
     {name: 'price', prop: 'cost'},
