@@ -79,7 +79,7 @@ db.task('my-es7-task', async t => {
         // error
     });
 ```
-<details>
+</details>
 
 ---
 
