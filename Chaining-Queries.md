@@ -41,7 +41,8 @@ If you do not follow the advised approach, your application will perform better 
 * Tasks also simplify the use of the new ES6/ES7 syntax...
 * Tagged tasks and transactions are easier to read and monitor via [pg-monitor], see [tags].
 
-**ES6**
+<details>
+<summary><b>ES6 example</b></summary>
 
 ```js
 db.task('my-es6-task', function * (t) => {
@@ -58,8 +59,10 @@ db.task('my-es6-task', function * (t) => {
         // error
     });
 ```
+</details>
 
-**ES7**
+<details>
+<summary><b>ES7 example</b></summary>
 
 ```js
 db.task('my-es7-task', async t => {
@@ -76,6 +79,7 @@ db.task('my-es7-task', async t => {
         // error
     });
 ```
+<details>
 
 See also: [SELECT ⇒ INSERT example](https://github.com/vitaly-t/pg-promise/blob/master/examples/select-insert.md).
 
