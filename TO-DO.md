@@ -2,9 +2,8 @@ Here are some to-do notes that I'm keeping for myself.
 
 ---
 
-Absolutely nothing outstanding! :)
+Before publishing version 8.0.0, need to update `pg-monitor` to display tags as numbers.
 
 ---
 
-Last updated: Oct 15, 2017
-
+Last updated: Feb 18, 2018
