@@ -1,18 +1,46 @@
-Everything in the library is exposed via a flexible system of events, each providing a complete context. Tags extend such context for tasks and transactions, so they can be easily tracked and logged with complete details.
+Everything in the library is exposed via a flexible system of events, each providing complete context. Tags extend such context for tasks and transactions, so they can be easily tracked and logged with complete details. Module [pg-monitor] makes the best use of tags and other details reported by `pg-promise` events.
 
-Tags can be provided in 3 different ways, with a certain priority.
+A tag can be set either explicitly, as an option for the corresponding method, or implicitly, with a named callback function. The explicit declaration has the higher priority.
 
-The top priority is when the `tag` is provided in-line during task or transaction execution:
+<details>
+<summary><b>Explicit direct tagging</b></summary>
+
+An explicit tag can be passed in directly, when it is a simple `string` or `number`:
 
 ```js
-db.task('myTask', t => {
+db.task('my-task', t => {
 
 });
 
-db.tx('myTransaction', t => {
+db.tx('my-transaction', t => {
+
+});
+
+db.txIf('my-task-or-transaction', t => {
 
 });
 ```
+</details><br/>
+
+<details>
+<summary><b>Explicit property tagging</b></summary>
+
+```js
+db.task({tag: 'my-task'}, t => {
+
+});
+
+db.tx({tag: 'my-transaction'}, t => {
+
+});
+
+db.txIf({tag: 'my-task-or-transaction'}, t => {
+
+});
+```
+
+</details>
+
 i.e. the `tag` is inserted just before the callback function (for better code readability).
 
 The second priority is when your callback function has its default `tag` set:
