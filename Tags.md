@@ -5,7 +5,7 @@ A tag can be set either explicitly, as an option for the corresponding method, o
 <details>
 <summary><b>Explicit direct tagging</b></summary>
 <br/>
-An explicit tag can be passed in directly, when it is a simple <emp>string</emp> or `number`:
+An explicit tag can be passed in directly, when it is a simple <i>string</i> or <i>number</i>:
 
 ```js
 db.task('my-task', t => {
