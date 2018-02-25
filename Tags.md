@@ -25,7 +25,7 @@ db.txIf('my-task-or-transaction', t => {
 <details>
 <summary><b>Explicit property tagging</b></summary>
 <br/>
-The tag can be set explicitly as an option for the method.
+The tag can be set explicitly as an option for the method:
 
 ```js
 db.task({tag: 'my-task'}, t => {
