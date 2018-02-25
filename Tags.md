@@ -4,7 +4,7 @@ A tag can be set either explicitly, as an option for the corresponding method, o
 
 <details>
 <summary><b>Explicit direct tagging</b></summary>
-
+<br/>
 An explicit tag can be passed in directly, when it is a simple `string` or `number`:
 
 ```js
@@ -24,7 +24,7 @@ db.txIf('my-task-or-transaction', t => {
 
 <details>
 <summary><b>Explicit property tagging</b></summary>
-
+<br/>
 The tag can be set explicitly as an option for the method.
 
 ```js
