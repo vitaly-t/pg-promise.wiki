@@ -106,7 +106,7 @@ While in most cases for your `tag` you would use just a text string for logging,
 
 Handling and formatting all the query-related events can be a daunting task, and therefore it is recommended that you use [pg-monitor] for that.
 
-And if you want to use a custom `tag` object, while allowing [pg-monitor] to log it as a text string, simply have that object implement function `toString` that would return the tag's name for logging.
+And if you want to use a custom `tag` object, while allowing [pg-monitor] to log it as a text string, add `toString` function to the object to return the tag's name for logging.
 
 [pg-monitor]:https://github.com/vitaly-t/pg-monitor
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
