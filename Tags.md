@@ -102,11 +102,11 @@ var options = {
 ```
 </details><br/>
 
-While in most cases for your `tag` you would use just a text string for logging, the `tag` can in fact be of any type, the library doesn't care what the `tag` really is.
-
-Handling and formatting all the query-related events can be a daunting task, and therefore it is recommended that you use [pg-monitor] for that.
+In most cases for your `tag` you would use a text string for logging, but the `tag` can be of any type, the library doesn't care what the `tag` really is.
 
 And if you want to use a custom `tag` object, while allowing [pg-monitor] to log it as a text string, add `toString` function to the object to return the tag's name for logging.
+
+Handling and formatting all query-related events can be a daunting task, and therefore it is recommended that you use [pg-monitor] for that.
 
 [pg-monitor]:https://github.com/vitaly-t/pg-monitor
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
