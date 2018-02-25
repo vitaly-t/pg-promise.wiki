@@ -43,6 +43,29 @@ db.txIf({tag: 'my-task-or-transaction'}, t => {
 
 </details><br/>
 
+<details>
+<summary><b>Implicit tagging</b></summary>
+<br/>
+
+Name of the callback function implicitly sets the tag name:
+
+```js
+db.task(function myTask(t) {
+
+});
+
+db.tx(function myTransaction(t) {
+
+});
+
+db.txIf(function myTaskOrTransaction(t) {
+
+});
+```
+</details><br/>
+
+The explicit tag declaration will always override the implicit one.
+
 When no `tag` is provided via the previous methods, the library will attempt to use the name of the callback function. In the example above, if we skip `myTask.tag = 'MyTaskFunction';`, then it is the same as having `myTask.tag = 'myTask';` instead. And if the callback function is nameless, only then there will be no tag provided.
 
 When handling events [task](http://vitaly-t.github.io/pg-promise/global.html#event:task), [transact](http://vitaly-t.github.io/pg-promise/global.html#event:transact), [query](http://vitaly-t.github.io/pg-promise/global.html#event:query) and [receive](http://vitaly-t.github.io/pg-promise/global.html#event:receive) you are given the complete context, including the `tag`, to allow detailed, context-linked logging.
