@@ -25,6 +25,8 @@ db.txIf('my-task-or-transaction', t => {
 <details>
 <summary><b>Explicit property tagging</b></summary>
 
+The tag can be set explicitly as an option for the method.
+
 ```js
 db.task({tag: 'my-task'}, t => {
 
@@ -39,19 +41,7 @@ db.txIf({tag: 'my-task-or-transaction'}, t => {
 });
 ```
 
-</details>
-
-i.e. the `tag` is inserted just before the callback function (for better code readability).
-
-The second priority is when your callback function has its default `tag` set:
-
-```js
-var myTask = t => {
-
-};
-
-myTask.tag = 'MyTaskFunction'; // default tag for the task;
-```
+</details><br/>
 
 When no `tag` is provided via the previous methods, the library will attempt to use the name of the callback function. In the example above, if we skip `myTask.tag = 'MyTaskFunction';`, then it is the same as having `myTask.tag = 'myTask';` instead. And if the callback function is nameless, only then there will be no tag provided.
 
