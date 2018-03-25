@@ -641,7 +641,7 @@ db.any('SELECT * FROM table WHERE id IN ($1:csv)', [data])
         console.log('ERROR:', error);
     });
 ```
-NOTE: `data` must be a parameter inside an array.
+NOTE: `data` must be a parameter inside an array. See [CSV Filter].
 
 #### INSERT Special Numbers
 Floating-point types can accept special strings: `NaN`, `+Infinity` and `-Infinity`:
@@ -747,6 +747,7 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [PreparedStatement]:http://vitaly-t.github.io/pg-promise/PreparedStatement.html
 [pgNative]:http://vitaly-t.github.io/pg-promise/module-pg-promise.html
 [Open Values]:https://github.com/vitaly-t/pg-promise#open-values
+[CSV Filter]:https://github.com/vitaly-t/pg-promise#csv-filter
 [SQL Names]:https://github.com/vitaly-t/pg-promise#sql-names
 [task]:http://vitaly-t.github.io/pg-promise/Database.html#task
 [tx]:http://vitaly-t.github.io/pg-promise/Database.html#tx
