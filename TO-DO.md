@@ -2,7 +2,7 @@ Here are some to-do notes that I'm keeping for myself.
 
 ---
 
-Nothing for now.
+* Replace `TSSLConfig` with a definition from `@types/node`
 
 ---
 
