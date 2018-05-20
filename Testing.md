@@ -56,4 +56,13 @@ You can run all ESLint checks via the following command:
 $ npm run lint
 ```
 
+## TSLint
+
+If you are making changes to the [TypeScript] part of the library, make sure to run this:
+
+```
+$ npm run tslint
+```
+
 [Native Bindings]:https://node-postgres.com/features/native
+[TypeScript]:https://github.com/vitaly-t/pg-promise/tree/master/typescript
