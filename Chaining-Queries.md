@@ -38,7 +38,7 @@ If you do not follow the advised approach, your application will perform better 
 
 ### EXTRAS
 
-* Tasks also simplify the use of the new ES6/ES7 syntax...
+* Tasks also simplify usage of the new ES6/ES7 syntax...
 * Tagged tasks and transactions are easier to read and monitor via [pg-monitor], see [tags].
 
 <details>
