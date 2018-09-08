@@ -45,7 +45,7 @@ If you do not follow the advised approach, your application will perform better 
 <summary><b>ES6 example</b></summary>
 
 ```js
-db.task('my-es6-task', function * (t) => {
+db.task('my-es6-task', function * (t) {
     const user = yield t.oneOrNone('SELECT id FROM Users WHERE name = $1', 'John');
     if(user) {
         return yield t.any('SELECT * from Events WHERE userId = $1', user.id);
