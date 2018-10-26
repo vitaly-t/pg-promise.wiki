@@ -9,7 +9,7 @@ Most of the connection parameters are optional. See their [default values](https
 - _string_ `database` - database name
 - _string_ `user` - user name
 - _string_ `password` - user password
-- _boolean_ `ssl` - use SSL (it can also be a [TSSLConfig] object)
+- _boolean_ `ssl` - use SSL (it also can be a [TSSLConfig] object)
 - _boolean_ `binary` - binary result mode
 - _string_ `client_encoding`
 - _string_ `application_name`
