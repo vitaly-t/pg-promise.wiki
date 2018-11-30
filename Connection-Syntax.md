@@ -18,6 +18,7 @@ Most of the connection parameters are optional. See their [default values](https
 - _number_ `poolSize` - legacy property, same as `max` below
 - _number_ `max` - maximum size of the connection pool
 - _number_ `min` - minimum size of the connection pool
+- _number_ `query_timeout` - query execution timeout
 - _boolean_ `keepAlive` - keep TCP alive
 
 etc, there are more advanced parameters - `reapIntervalMillis`, `returnToHead`, `poolLog`, `parseInputDatesAsUTC`, `rows` and `statement_timeout`. Check the [driver](https://github.com/brianc/node-postgres) for their usage.
