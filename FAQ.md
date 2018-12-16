@@ -9,9 +9,6 @@
 
 #### WARNING: Creating a duplicate database object for the same connection.
 
-* Global event listeners, to prevent application crash when the database server goes offline
-* A warning when creating duplicate [Database] instances for the same connection
-
 As per the [Database] API, you should not create more than one [Database] object for the same connection, as it will only slow down your application and consume more memory.
 
 If you keep creating a new [Database] object for the same connection, you will be seeing this warning in development environment:
