@@ -2,8 +2,8 @@ Here are some to-do notes that I'm keeping for myself.
 
 ---
 
-Nothing.
+* Rename `default` into `def` for the formatting options.
 
----
 
-Last updated: Dec 21, 2018
+
+
