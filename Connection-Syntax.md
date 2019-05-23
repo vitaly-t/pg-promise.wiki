@@ -46,8 +46,8 @@ postgres://username:password@host:port/database?ssl=false&application_name=name
 ```
 
 Other parameters are also supported, similar to the ones within the connection object, but
-not all of them. For example, `ssl` can be an object with many options, which is not
-supported within the connection string.
+not all of them. For example, when `ssl` needs to be an object, it is not supported by the
+connection string.
 
 **Example:**
 
