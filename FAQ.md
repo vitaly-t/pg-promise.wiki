@@ -45,7 +45,7 @@ or to change the default size of the connection pool:
 
 ```js
 const pgp = require('pg-promise')(/*options*/);
-pgp.pg.defaults.poolSize = 20;
+pgp.pg.defaults.max = 20;
 ```
 
 The reason property `pg` is available after initialization and not from the root of the library is because it depends on initialization option `pgNative`, which when set, automatically changes property `pg` to represent the [Native Bindings].
