@@ -36,13 +36,6 @@ const cn = {
 const db = pgp(cn);
 ```
 
-Version 6.x of the library switched over to an [external connection pool] where parameter `poolSize` has been deprecated in favor of two new ones, though you can still use `poolSize` safely:
-
-* _number_ `max` - maximum number of connections in the pool
-* _number_ `min` - minimum number of connections in the pool
-
-Setting `poolSize` = N is the same as setting `max` = N, plus `min` = 0.
-
 ## Connection String
 
 Connection strings support only a subset of connection parameters as show below:
