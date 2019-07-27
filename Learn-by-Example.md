@@ -715,7 +715,7 @@ db.none('INSERT INTO users(info) VALUES(${this})', user)
 ## Event Monitoring
 
 This library provides a flexible event system for you to be able to track every aspect of the query execution, while [pg-monitor](https://github.com/vitaly-t/pg-monitor) makes full use of it:
-[![matrix](http://s2.postimg.org/4hgqhkzih/matrix.gif)](https://github.com/vitaly-t/pg-monitor)
+[![matrix](https://raw.githubusercontent.com/vitaly-t/pg-monitor/master/.github/images/matrix.png)](https://raw.githubusercontent.com/vitaly-t/pg-monitor/master/.github/images/matrix.png)
 
 See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/examples/monitor.js).
 
