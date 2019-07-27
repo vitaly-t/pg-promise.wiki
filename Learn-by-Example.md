@@ -53,18 +53,6 @@ db.any('SELECT * FROM users WHERE active = $1', [true])
     });
 ```
 
-* ES6
-
-```js
-try {
-    const users = yield db.any('SELECT * FROM users WHERE active = $1', [true]);
-    // success
-} 
-catch(e) {
-   // error
-}
-```
-
 * ES7
 
 ```js
@@ -130,11 +118,9 @@ See: [proc]
 
 #### Prepared Statements
 
-[Postgres Prepared Statements](http://www.postgresql.org/docs/9.4/static/sql-prepare.html) serve two purposes:
+[Postgres Prepared Statements](http://www.postgresql.org/docs/9.6/static/sql-prepare.html) serve two purposes:
  1. Performance optimization (for complex queries only), via cached execution plan;
  2. [SQL injection](https://en.wikipedia.org/wiki/SQL_injection) prevention, as data and queries are passed in separately.
-
-Using the [syntax supported by node-postgres](https://github.com/brianc/node-postgres/wiki/Parameterized-queries-and-Prepared-Statements#prepared-statements):
 
 ```js
 db.one({
@@ -153,8 +139,6 @@ See also: [PreparedStatement], [QueryFile].
 
 #### Parameterized Queries
 
-Using the [syntax supported by node-postgres](https://github.com/brianc/node-postgres/wiki/Parameterized-queries-and-Prepared-Statements#parameterized-queries):
-
 ```js
 db.one({
     text: 'SELECT * FROM users WHERE id = $1', // can also be a QueryFile object
@@ -171,7 +155,7 @@ See also: [ParameterizedQuery], [QueryFile].
 
 #### Raw Result
 
-When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L14) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L16) (number of affected rows) or the [fields](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L19) (column details), use method `result(query, values)` to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L14) object passed from [PG](https://github.com/brianc/node-postgres).
+When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L15) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L17) (number of affected rows) or the [fields](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L20) (column details), use method `result(query, values)` to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L14) object passed from [PG](https://github.com/brianc/node-postgres).
 
 ```js
 // delete all inactive users;
