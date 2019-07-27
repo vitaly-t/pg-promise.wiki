@@ -23,7 +23,3 @@
 [Tags](https://github.com/vitaly-t/pg-promise/wiki/tags) - better coding for tasks and transactions.
 
 [Integration](https://github.com/vitaly-t/pg-promise/wiki/integration) - guidelines for integrating with reusable libraries.
-
----
-
-[PostgreSQL & Node.js](http://blog.vitalytomilov.com/) - my blog about PostgreSQL and Node.js.
