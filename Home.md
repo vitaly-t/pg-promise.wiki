@@ -6,8 +6,6 @@
 
 [Data Imports](https://github.com/vitaly-t/pg-promise/wiki/Data-Imports) - how to properly import data.
 
-[SQL Files](https://github.com/vitaly-t/pg-promise/wiki/SQL-Files) - organizing your external SQL files.
-
 [Robust Listeners](https://github.com/vitaly-t/pg-promise/wiki/Robust-Listeners) - fail-proof approach to global event listeners.
 
 [Performance Boost](https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost) - query performance optimization.
