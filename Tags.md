@@ -71,8 +71,8 @@ When handling events [task](http://vitaly-t.github.io/pg-promise/global.html#eve
 
 ```js
 // Initialization Options;
-var options = {
-    query: e => {
+const options = {
+    query(e) {
         if (e.ctx) {
             // e.ctx.tag - is the tag set;
             // the query is part of a task or transaction;
@@ -84,14 +84,14 @@ var options = {
         }
         console.log('QUERY:', e.query);
     },
-    task: e => {
+    task(e) {
         if (e.ctx.finish) {
             console.log('Task/Finish:', e.ctx.tag);
         } else {
             console.log('Task/Start:', e.ctx.tag);
         }
     },
-    transact: e => {
+    transact(e) {
         if (e.ctx.finish) {
             console.log('TX/Finish:', e.ctx.tag);
         } else {
