@@ -700,7 +700,7 @@ db.none('INSERT INTO users(info) VALUES(${obj})', {
     });
 ```
 
-* via [`this` reference](https://github.com/vitaly-t/pg-promise#this-reference):
+* via `this` reference:
 
 ```js
 db.none('INSERT INTO users(info) VALUES(${this})', user)
