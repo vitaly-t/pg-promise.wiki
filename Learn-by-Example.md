@@ -214,7 +214,7 @@ db.any('SELECT * FROM users WHERE name = ${name} AND active = $/active/',
     });
 ```
 
-Property with name `this` refers to the formatting object itself, to be injected as a JSON-formatted string (see [this reference](https://github.com/vitaly-t/pg-promise#this-reference)).
+Property with name `this` refers to the formatting object itself, to be injected as a JSON-formatted string.
 
 Combinations of different open-close symbols are not allowed.
 
