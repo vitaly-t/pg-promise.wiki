@@ -38,28 +38,8 @@ If you do not follow the advised approach, your application will perform better 
 
 ### EXTRAS
 
-* Tasks also simplify usage of the new ES6/ES7 syntax...
+* Tasks and transactions are much easier to use with the new ES7 syntax.
 * Tagged tasks and transactions are easier to read and monitor via [pg-monitor], see [tags].
-
-<details>
-<summary><b>ES6 example</b></summary>
-
-```js
-db.task('my-es6-task', function * (t) {
-    const user = yield t.oneOrNone('SELECT id FROM Users WHERE name = $1', 'John');
-    if(user) {
-        return yield t.any('SELECT * from Events WHERE userId = $1', user.id);
-    }
-    return []; // user not found, so no events
-})
-    .then(events => {
-        // success
-    })
-    .catch(error => {
-        // error
-    });
-```
-</details>
 
 <details>
 <summary><b>ES7 example</b></summary>
@@ -68,7 +48,7 @@ db.task('my-es6-task', function * (t) {
 db.task('my-es7-task', async t => {
     const user = await t.oneOrNone('SELECT id FROM Users WHERE name = $1', 'John');
     if(user) {
-        return await t.any('SELECT * from Events WHERE userId = $1', user.id);
+        return t.any('SELECT * from Events WHERE userId = $1', user.id);
     }
     return []; // user not found, so no events
 })
