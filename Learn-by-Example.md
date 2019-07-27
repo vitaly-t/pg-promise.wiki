@@ -155,7 +155,7 @@ See also: [ParameterizedQuery], [QueryFile].
 
 #### Raw Result
 
-When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L15) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L17) (number of affected rows) or the [fields](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L20) (column details), use method `result(query, values)` to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L14) object passed from [PG](https://github.com/brianc/node-postgres).
+When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L15) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L17) (number of affected rows) or the [fields](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L20) (column details), use method `result(query, values)` to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L15) object passed from [PG](https://github.com/brianc/node-postgres).
 
 ```js
 // delete all inactive users;
@@ -239,6 +239,7 @@ db.none('INSERT INTO activity VALUES(${balance}, ${total})', account)
         // error;
     });
 ```
+
 Functions are good for returning any type of value that needs to be created in-line.
 
 #### Raw Text
@@ -304,6 +305,7 @@ See also: [as.name]
 #### Passing Arrays
 
 - as a property of an object:
+
 ```js
 db.none('INSERT INTO data(point) VALUES(${vector})',
     {
@@ -333,6 +335,7 @@ db.none('INSERT INTO data(labels) VALUES($1)',
         // error;    
     });
 ```
+
 You can also pass an array as the return result from a function, if the array needs to be created in-line.
 
 ## Tasks
@@ -355,13 +358,13 @@ db.task(t => {
     });
 ```
 
-The same example, using [ES6 generators]:
+The same example, using ES7 syntax:
 
 ```js
-db.task(function * (t) {
-        // this.ctx = task config + state context;
-        let user = yield t.one('SELECT * FROM users WHERE id = $1', 123);
-        return yield t.any('SELECT * FROM events WHERE login = $1', user.name);
+db.task(async t => {
+        // t.ctx = task config + state context;
+        let user = await t.one('SELECT * FROM users WHERE id = $1', 123);
+        return t.any('SELECT * FROM events WHERE login = $1', user.name);
     })
     .then(events => {
         // success;
@@ -376,8 +379,6 @@ See method [task].
 ## Transactions
 
 A transaction starts with [tx], and considered a [task](https://github.com/vitaly-t/pg-promise#tasks) surrounded by `BEGIN` and `COMMIT`/`ROLLBACK` queries. See method [tx], [Chaining Queries].
-
-Same as for tasks, the callback can be either a simple function or an ES6 generator.
 
 #### Simple
 
@@ -446,6 +447,7 @@ db.tx(t1 => {
         console.log('ERROR:', error);
     });
 ```
+
 NOTE: You can use `this` instead of parameters `t1` and `t2`.
 
 And if [Bluebird](https://github.com/petkaantonov/bluebird) is your promise library, you can replace the last `then` section with:
@@ -628,6 +630,7 @@ db.any('SELECT * FROM table WHERE id IN ($1:csv)', [data])
 NOTE: `data` must be a parameter inside an array. See [CSV Filter].
 
 #### INSERT Special Numbers
+
 Floating-point types can accept special strings: `NaN`, `+Infinity` and `-Infinity`:
 
 ```js
