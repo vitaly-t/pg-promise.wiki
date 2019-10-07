@@ -50,7 +50,7 @@ pgp.as.format('${this:csv}', {
 The same large numerical above is rounded to 53 bits for `number` and to 64 bits for [BigInt].
 
 And when formatting data as JSON, with either [JSON Filter], or directly via [as.json] function,
-any [BigInt] is formatted the same as `number`, while supporting the extra 11 bits of length.
+any [BigInt] is formatted the same as `number`, but with the extra 11 bits of length.
 
 **example:**
 
