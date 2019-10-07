@@ -63,7 +63,7 @@ const obj = {
 pgp.as.json(obj); //=> '{"num1":123456789012345680,"num2":123456789012345678}'
 ```
 
-It is important to know that the standard `JSON.stringify` does not support [BigInt] today,
+It is important to know that the standard `JSON.stringify` does not support [BigInt] by default,
 so if you want to format JSON manually, with support for [BigInt], then function [as.json] should be used.
 
 [BigInt]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
