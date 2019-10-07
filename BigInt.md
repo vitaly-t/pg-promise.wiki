@@ -41,13 +41,13 @@ by all [Formatting Filters].
 
 ```ts
 pgp.as.format('${this:csv}', {
-    small: 123_456_789_012_345_678,
-    large: 123_456_789_012_345_678n
+    a: 123_456_789_012_345_678,
+    b: 123_456_789_012_345_678n
 });
 //=> 123456789012345680,123456789012345678
 ```
 
-The same numerical above is rounded to 53 bits for `number` and to 64 bits for [BigInt].
+The same large numerical above is rounded to 53 bits for `number` and to 64 bits for [BigInt].
 
 [BigInt]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
 [Formatting Filters]:https://github.com/vitaly-t/pg-promise#formatting-filters
