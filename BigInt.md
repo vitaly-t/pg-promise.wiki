@@ -8,7 +8,7 @@ In order to make the driver feed PostreSQL 64-bit types (such as `BIGINT` and `B
 pgp.pg.types.setTypeParser(20, BigInt); // Type Id 20 = BIGINT | BIGSERIAL
 ```
 
-**Test:**
+**test:**
 
 ```js
 await db.one('SELECT 123::bigint as value'); //=> {value: 123n}
@@ -22,7 +22,7 @@ const parseBigIntArray = pgp.pg.types.getTypeParser(1016);
 pgp.pg.types.setTypeParser(1016, a => parseBigIntArray(a).map(BigInt));
 ```
 
-**Test:**
+**test:**
 
 ```js
 await db.one('SELECT ARRAY[1, 2]::bigint[] as values'); //=> {values: [1n, 2n]}
