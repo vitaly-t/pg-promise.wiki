@@ -2,22 +2,24 @@
 
 [Protocol API](http://vitaly-t.github.io/pg-promise) - the latest API documentation of the library.
 
+[BigInt](/vitaly-t/pg-promise/wiki/BigInt) - working with 64-bit numbers.
+
 [Chaining Queries](/vitaly-t/pg-promise/wiki/chaining-queries) - how to chain your queries properly.
 
-[Data Imports](https://github.com/vitaly-t/pg-promise/wiki/Data-Imports) - how to properly import data.
+[Data Imports](/vitaly-t/pg-promise/wiki/Data-Imports) - how to properly import data.
 
-[Robust Listeners](https://github.com/vitaly-t/pg-promise/wiki/Robust-Listeners) - fail-proof approach to global event listeners.
+[Robust Listeners](/vitaly-t/pg-promise/wiki/Robust-Listeners) - fail-proof approach to global event listeners.
 
-[Performance Boost](https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost) - query performance optimization.
+[Performance Boost](/vitaly-t/pg-promise/wiki/Performance-Boost) - query performance optimization.
 
 [PG-Promise Demo](https://github.com/vitaly-t/pg-promise-demo) - an advanced demo app.
 
 [FAQ](/vitaly-t/pg-promise/wiki/FAQ) - Frequently Asked Questions.
 
-[Common Mistakes](https://github.com/vitaly-t/pg-promise/wiki/Common-Mistakes) - bad coding to avoid.
+[Common Mistakes](/vitaly-t/pg-promise/wiki/Common-Mistakes) - bad coding to avoid.
 
-[Promise Adapter](https://github.com/vitaly-t/pg-promise/wiki/Promise-Adapter) - advanced support for promises.
+[Promise Adapter](/vitaly-t/pg-promise/wiki/Promise-Adapter) - advanced support for promises.
 
-[Tags](https://github.com/vitaly-t/pg-promise/wiki/tags) - better coding for tasks and transactions.
+[Tags](/vitaly-t/pg-promise/wiki/tags) - better coding for tasks and transactions.
 
-[Integration](https://github.com/vitaly-t/pg-promise/wiki/integration) - guidelines for integrating with reusable libraries.
+[Integration](/vitaly-t/pg-promise/wiki/integration) - guidelines for integrating with reusable libraries.
