@@ -4,7 +4,7 @@ This means that explicit type conversion from strings into something else by the
 
 ### Receiving Data
 
-In order to make the driver supply PostreSQL 64-bit types (such as `BIGINT` and `BIGSERIAL`) as [BigInt], rather than strings, you need to set the corresponding type parser:
+In order to make the driver supply PostreSQL 64-bit types (such as `BIGINT` and `BIGSERIAL`) as [BigInt], rather than strings, you need to set the following type parser:
 
 ```js
 pgp.pg.types.setTypeParser(20, BigInt); // Type Id 20 = BIGINT | BIGSERIAL
