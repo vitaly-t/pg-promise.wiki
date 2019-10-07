@@ -63,6 +63,9 @@ const obj = {
 pgp.as.json(obj); //=> '{"num1":123,"num2":456}'
 ```
 
+It is important to know that the standard `JSON.stringify` does not support [BigInt] today,
+so if you want to format JSON manually, with support for [BigInt], then [as.json] should be used.
+
 [BigInt]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
 [Formatting Filters]:https://github.com/vitaly-t/pg-promise#formatting-filters
 [JSON Filter]:https://github.com/vitaly-t/pg-promise#json-filter
