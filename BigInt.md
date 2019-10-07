@@ -1,6 +1,6 @@
 `Node.js` v10.4 made support for type [BigInt] official, and `pg-promise` v9.3 started supporting it.
 
-This means that explicit type conversion from strings into something else by the client is no longer necessary ([see this popular question](https://stackoverflow.com/questions/39168501/pg-promise-returns-integers-as-strings)) in either directions.
+This means that explicit type conversion from strings into something else by the client is no longer necessary ([see this popular question](https://stackoverflow.com/questions/39168501/pg-promise-returns-integers-as-strings)), in either directions.
 
 ### Receiving Data
 
