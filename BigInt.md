@@ -49,5 +49,17 @@ pgp.as.format('${this:csv}', {
 
 The same large numerical above is rounded to 53 bits for `number` and to 64 bits for [BigInt].
 
+And when formatting data as JSON, with either [JSON Filter], or directly via [as.json] function,
+any [BigInt] is formatted the same as `number`, while supporting the extra 11 bits of length.
+
+**example:**
+
+```ts
+
+```
+
 [BigInt]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
 [Formatting Filters]:https://github.com/vitaly-t/pg-promise#formatting-filters
+[JSON Filter]:https://github.com/vitaly-t/pg-promise#json-filter
+[as.json]:https://vitaly-t.github.io/pg-promise/formatting.html#.json
+
