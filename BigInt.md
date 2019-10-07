@@ -39,7 +39,7 @@ by all [Formatting Filters].
 
 **example:**
 
-```js
+```ts
 pgp.as.format('${this:csv}', {
     small: 1234567890123456789,
     large: 1234567890123456789n
