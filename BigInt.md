@@ -47,11 +47,7 @@ pgp.as.format('${this:csv}', {
 //=> 1234567890123456800,1234567890123456789
 ```
 
-Regular `number` above is rounded to 53 bits, while [BigInt] uses all 64 bits.
-
-
-
-> To be continued...
+The same numerical above is rounded to 53 bits for `number` and to 64 bits for [BigInt].
 
 [BigInt]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
 [Formatting Filters]:https://github.com/vitaly-t/pg-promise#formatting-filters
