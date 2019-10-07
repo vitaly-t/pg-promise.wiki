@@ -25,7 +25,7 @@ pgp.pg.types.setTypeParser(1016, a => parseBigIntArray(a).map(BigInt));
 **test:**
 
 ```js
-await db.one('SELECT ARRAY[1, 2]::bigint[] as values'); //=> {values: [1n, 2n]}
+await db.one('SELECT ARRAY[1, 2]::bigint[] as value'); //=> {value: [1n, 2n]}
 ```
 
 [BigInt]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
