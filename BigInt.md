@@ -41,10 +41,10 @@ by all [Formatting Filters].
 
 ```ts
 pgp.as.format('${this:csv}', {
-    small: 1234567890123456789,
-    large: 1234567890123456789n
+    small: 123_456_789_012_345_678,
+    large: 123_456_789_012_345_678n
 });
-//=> 1234567890123456800,1234567890123456789
+//=> 123456789012345680,123456789012345678
 ```
 
 The same numerical above is rounded to 53 bits for `number` and to 64 bits for [BigInt].
