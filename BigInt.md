@@ -55,7 +55,12 @@ any [BigInt] is formatted the same as `number`, while supporting the extra 11 bi
 **example:**
 
 ```ts
+const obj = {
+    num1: 123, // regular number
+    num2: 456n // BigInt number
+};
 
+pgp.as.json(obj); //=> '{"num1":123,"num2":456}'
 ```
 
 [BigInt]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
