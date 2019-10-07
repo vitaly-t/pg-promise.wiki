@@ -30,4 +30,10 @@ pgp.pg.types.setTypeParser(1016, a => parseBigIntArray(a).map(BigInt));
 await db.one('SELECT ARRAY[1, 2]::bigint[] as value'); //=> {value: [1n, 2n]}
 ```
 
+### Sending Data
+
+Query-formatting engine in `pg-promise` has been upgraded to support [BigInt] everywhere.
+
+To be continued...
+
 [BigInt]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
