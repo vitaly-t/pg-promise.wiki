@@ -8,9 +8,12 @@ In order to make the driver feed PostreSQL 64-bit types (such as `BIGINT` and `B
 pgp.pg.types.setTypeParser(20, BigInt); // Type Id 20 = BIGINT | BIGSERIAL
 ```
 
-This means you can both receive and send data of type [BigInt], without any conversion needed.
+And if you are planning to execute queries that return an array of native [BigInt]-s, you will need a separate type converter for that:
 
-
-
+```js
+// 1016 = Type Id for arrays of BigInt values
+const parseBigIntArray = pgp.pg.types.getTypeParser(1016);
+pgp.pg.types.setTypeParser(1016, a => parseBigIntArray(a).map(BigInt));
+```
 
 [BigInt]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
