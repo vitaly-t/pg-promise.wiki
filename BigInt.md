@@ -56,11 +56,11 @@ any [BigInt] is formatted the same as `number`, but with the extra 11 bits of le
 
 ```ts
 const obj = {
-    num1: 123, // regular number
-    num2: 456n // BigInt number
+    num1: 123_456_789_012_345_678, // regular number
+    num2: 123_456_789_012_345_678n // BigInt number
 };
 
-pgp.as.json(obj); //=> '{"num1":123,"num2":456}'
+pgp.as.json(obj); //=> '{"num1":123456789012345680,"num2":123456789012345678}'
 ```
 
 It is important to know that the standard `JSON.stringify` does not support [BigInt] today,
