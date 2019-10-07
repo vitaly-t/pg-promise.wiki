@@ -34,6 +34,24 @@ await db.one('SELECT ARRAY[1, 2]::bigint[] as value'); //=> {value: [1n, 2n]}
 
 Query-formatting engine in `pg-promise` has been upgraded to support [BigInt] everywhere.
 
+It means you can now supply [BigInt] as a formatting value for any query, and it is supported
+by all [Formatting Filters].
+
+**example:**
+
+```js
+pgp.as.format('${this:csv}', {
+    small: 1234567890123456789,
+    large: 1234567890123456789n
+});
+//=> 1234567890123456800,1234567890123456789
+```
+
+In the example above you can see that a regular `number` gets value rounded, because it is limited by 53 bits, while the second one is using full 64 bits.
+
+
+
 > To be continued...
 
 [BigInt]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
+[Formatting Filters]:https://github.com/vitaly-t/pg-promise#formatting-filters
