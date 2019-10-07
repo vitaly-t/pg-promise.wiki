@@ -47,7 +47,7 @@ pgp.as.format('${this:csv}', {
 //=> 1234567890123456800,1234567890123456789
 ```
 
-In the example above you can see that a regular `number` gets value rounded, because it is limited by 53 bits, while the second one is using full 64 bits.
+Regular `number` above is rounded to 53 bits, while [BigInt] uses all 64 bits.
 
 
 
