@@ -2,7 +2,7 @@
 
 This means that explicit type conversion from strings into something else by the client is no longer necessary ([see this popular question](https://stackoverflow.com/questions/39168501/pg-promise-returns-integers-as-strings)) in either directions.
 
-In order to make the driver feed PostreSQL 64-bit types (such as `BIGINT` and `BIGSERIAL`) as [BigInt], rather than strings, you need to enable the corresponding type conversion:
+In order to make the driver feed PostreSQL 64-bit types (such as `BIGINT` and `BIGSERIAL`) as [BigInt], rather than strings, you need to enable the corresponding type parser:
 
 ```js
 pgp.pg.types.setTypeParser(20, BigInt); // Type Id 20 = BIGINT | BIGSERIAL
@@ -14,7 +14,7 @@ pgp.pg.types.setTypeParser(20, BigInt); // Type Id 20 = BIGINT | BIGSERIAL
 await db.one('SELECT 123::bigint as value'); //=> {value: 123n}
 ```
 
-And if you are planning to execute queries that return an array of [BigInt]-s, you will need a separate type converter for that:
+And if you are planning to execute queries that return an array of [BigInt]-s, you will need a separate type parser for that:
 
 ```js
 // 1016 = Type Id for arrays of BigInt values
