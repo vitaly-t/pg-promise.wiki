@@ -1,6 +1,6 @@
 `Node.js` v10.4.0 made support for type [BigInt] official, and `pg-promise` v9.3.0 started fully supporting it.
 
-This means you no longer need to do any conversion from strings yourself ([see this popular question](https://stackoverflow.com/questions/39168501/pg-promise-returns-integers-as-strings)).
+This means type conversion by the client is no longer necessary ([see this popular question](https://stackoverflow.com/questions/39168501/pg-promise-returns-integers-as-strings)).
 
 In order to make the driver feed PostreSQL 64-bit (such as `BIGINT` and `BIGSERIAL`) as type [BigInt] rather than strings, you need to enable the corresponding type conversion:
 
