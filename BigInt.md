@@ -34,6 +34,6 @@ await db.one('SELECT ARRAY[1, 2]::bigint[] as value'); //=> {value: [1n, 2n]}
 
 Query-formatting engine in `pg-promise` has been upgraded to support [BigInt] everywhere.
 
-To be continued...
+> To be continued...
 
 [BigInt]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
