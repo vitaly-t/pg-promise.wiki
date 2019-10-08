@@ -64,7 +64,7 @@ pgp.as.json(obj); //=> '{"num1":123456789012345680,"num2":123456789012345678}'
 ```
 
 It is important to know that the standard `JSON.stringify` cannot support [BigInt] as open values,
-and that for manual formatting you need to use [as.json] instead.
+and you need to use either [JSON Filter] or [as.json] for that.
 
 [BigInt]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
 [Formatting Filters]:https://github.com/vitaly-t/pg-promise#formatting-filters
