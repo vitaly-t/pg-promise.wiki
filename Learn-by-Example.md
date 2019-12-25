@@ -647,6 +647,8 @@ db.none('INSERT INTO test VALUES($1, $2, $3, $4)', [123, NaN, 1/0, -1/0])
 
 #### INSERT Binary
 
+The library automatically handles type `Buffer`, for columns of type `bytea`.
+
 ```js
 const fs = require('fs');
 
