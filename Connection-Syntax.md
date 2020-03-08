@@ -1,6 +1,6 @@
 Connection details syntax to be used when creating a [Database] object.
 
-Most of the connection parameters are optional. See their [default values](https://github.com/brianc/node-postgres/blob/master/lib/defaults.js).
+Most of the connection parameters are optional. See their [default values](https://github.com/brianc/node-postgres/blob/master/packages/pg/lib/defaults.js).
 
 ## Configuration Object
 
