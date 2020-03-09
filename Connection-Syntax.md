@@ -1,7 +1,7 @@
 Connection details syntax to be used when creating a [Database] object.
 
 Most of the connection parameters are optional. See their [default values](https://github.com/brianc/node-postgres/blob/master/packages/pg/lib/defaults.js). Please note that overriding defaults via `pg.defaults`
-doesn't not work for all parameters (see #699), and should be avoided. Instead, you should pass those parameters
+doesn't not work for all parameters (see [#699]), and should be avoided. Instead, you should pass those parameters
 within the connection details.
 
 ## Configuration Object
@@ -64,3 +64,4 @@ See also:
 [node-postgres]:https://github.com/brianc/node-postgres
 [external connection pool]:https://github.com/brianc/node-pg-pool
 [ISSLConfig]:https://github.com/vitaly-t/pg-promise/blob/master/typescript/pg-subset.d.ts#L62
+[#699]:https://github.com/vitaly-t/pg-promise/issues/699
