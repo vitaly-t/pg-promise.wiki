@@ -60,6 +60,8 @@ const cn = {
     connectionString: 'postgres://...',
     max: 30
 };
+
+const db = pgp(cn);
 ```
 
 The default connection strings are limited by what [pg-connection-string] can support,
