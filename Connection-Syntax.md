@@ -67,7 +67,7 @@ const db = pgp(cn);
 The default connection strings are limited by what [pg-connection-string] can support,
 which is used by [the driver] internally.
 
-But you can use the generic [connection-string] instead, to let it parse any parameters you want,
+But you can use the generic [connection-string] library instead, to let it parse any parameters you want,
 and then generate your configuration object from those, as shown in [the examples](https://github.com/vitaly-t/connection-string/wiki/Adapters).
 
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
