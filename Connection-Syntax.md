@@ -47,17 +47,26 @@ postgres://username:password@host:port/database?ssl=false&application_name=name
 &fallback_application_name=name&client_encoding=encoding
 ```
 
-However, it is limited as to what parameters can be passed in, as per [pg-connection-string],
-used by [the driver] internally, when you pass in a connection string directly.
-
-You can use the generic [connection-string] instead, to let it parse any parameters you want,
-and then generate your configuration object from those, as shown in [the examples](https://github.com/vitaly-t/connection-string/wiki/Adapters).
-
-**Example:**
+It can be passed in either directly:
 
 ```js
 const db = pgp('postgres://john:pass123@localhost:5432/products');
 ```
+
+or as a parameters within configuration object (which then combines the parameters):
+
+```js
+const cn = {
+    connectionString: 'postgres://...',
+    max: 30
+};
+```
+
+The default connection strings are limited by what [pg-connection-string] can support,
+which is used by [the driver] internally.
+
+But you can use the generic [connection-string] instead, to let it parse any parameters you want,
+and then generate your configuration object from those, as shown in [the examples](https://github.com/vitaly-t/connection-string/wiki/Adapters).
 
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [node-postgres]:https://github.com/brianc/node-postgres
