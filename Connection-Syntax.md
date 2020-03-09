@@ -40,22 +40,18 @@ const db = pgp(cn);
 
 ## Connection String
 
-Connection strings support only a subset of connection parameters, as show below:
+General syntax for the connection string is as shown below:
 
 ```
 postgres://username:password@host:port/database?ssl=false&application_name=name
 &fallback_application_name=name&client_encoding=encoding
 ```
 
-That's what [pg-connection-string] allows, and is used by [the driver] internally, if you
-pass it a connection string directly.
+However, it is limited as to what parameters can be passed in, as per [pg-connection-string],
+used by [the driver] internally, when you pass in a connection string directly.
 
-Alternatively, you can use the generic [connection-string] that can parse any parameters
-for you, from which you can then format a proper connection object.
-
-Other parameters are also supported, similar to the ones within the connection object, but
-not all of them. For example, when `ssl` needs to be an object, it is not supported by the
-connection string.
+You can use the generic [connection-string] instead, to let it parse any parameters you want,
+and then generate your configuration object from those, as it shows in [the examples](https://github.com/vitaly-t/connection-string/wiki/Adapters).
 
 **Example:**
 
