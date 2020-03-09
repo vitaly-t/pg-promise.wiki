@@ -21,7 +21,7 @@ within the connection details.
 - _number_ `query_timeout` - query execution timeout
 - _boolean_ `keepAlive` - keep TCP alive
 
-etc, there are more advanced parameters - `reapIntervalMillis`, `returnToHead`, `poolLog`, `parseInputDatesAsUTC`, `rows` and `statement_timeout`. Check the [driver](https://github.com/brianc/node-postgres) for their usage.
+etc, there are more advanced parameters - `reapIntervalMillis`, `returnToHead`, `poolLog`, `parseInputDatesAsUTC`, `rows` and `statement_timeout`. You can check the [driver](https://github.com/brianc/node-postgres) for their usage.
 
 **Example:**
 
@@ -31,7 +31,8 @@ const cn = {
     port: 5432,
     database: 'my-database-name',
     user: 'user-name',
-    password: 'user-password'
+    password: 'user-password',
+    max: 30 // use up to 30 connections
 };
 
 const db = pgp(cn);
