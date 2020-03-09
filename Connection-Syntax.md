@@ -53,7 +53,7 @@ It can be passed in either directly:
 const db = pgp('postgres://john:pass123@localhost:5432/products');
 ```
 
-or as a parameters within configuration object (which then combines the values):
+or as a parameter within configuration object (which then combines the values):
 
 ```js
 const cn = {
