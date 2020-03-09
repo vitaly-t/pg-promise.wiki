@@ -40,7 +40,7 @@ const db = pgp(cn);
 
 ## Connection String
 
-General syntax for the connection string is as shown below:
+General syntax for connection strings is as shown below:
 
 ```
 postgres://username:password@host:port/database?ssl=false&application_name=name
