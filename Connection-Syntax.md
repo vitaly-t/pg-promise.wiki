@@ -51,7 +51,7 @@ However, it is limited as to what parameters can be passed in, as per [pg-connec
 used by [the driver] internally, when you pass in a connection string directly.
 
 You can use the generic [connection-string] instead, to let it parse any parameters you want,
-and then generate your configuration object from those, as it shows in [the examples](https://github.com/vitaly-t/connection-string/wiki/Adapters).
+and then generate your configuration object from those, as shown in [the examples](https://github.com/vitaly-t/connection-string/wiki/Adapters).
 
 **Example:**
 
