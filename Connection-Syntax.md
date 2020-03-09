@@ -2,7 +2,7 @@ Connection details syntax to be used when creating a [Database] object.
 
 Most of the connection parameters are optional. See their [default values](https://github.com/brianc/node-postgres/blob/master/packages/pg/lib/defaults.js). Please note that overriding defaults via `pg.defaults`
 does not work for all parameters (see [#699]), and should be avoided. Instead, you should pass those parameters
-within the connection details (configuration object).
+with configuration object, as below.
 
 ## Configuration Object
 
