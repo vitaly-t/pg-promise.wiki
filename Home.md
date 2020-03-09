@@ -1,5 +1,7 @@
 [Learn by Example](/vitaly-t/pg-promise/wiki/Learn-by-Example) - quick-start tutorial, based on examples.
 
+[Connection Syntax](https://github.com/vitaly-t/pg-promise/wiki/Connection-Syntax) - how to connect to the database.
+
 [Protocol API](http://vitaly-t.github.io/pg-promise) - the latest API documentation of the library.
 
 [BigInt](/vitaly-t/pg-promise/wiki/BigInt) - working with 64-bit numbers.
