@@ -59,10 +59,6 @@ and then generate your configuration object from those, as it shows in [the exam
 const db = pgp('postgres://john:pass123@localhost:5432/products');
 ```
 
-See also:
-
-* [pg-connection-string source](https://github.com/iceddev/pg-connection-string/blob/master/index.js)
-
 [Database]:http://vitaly-t.github.io/pg-promise/Database.html
 [node-postgres]:https://github.com/brianc/node-postgres
 [the driver]:https://github.com/brianc/node-postgres
