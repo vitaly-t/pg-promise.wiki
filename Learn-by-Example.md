@@ -383,14 +383,12 @@ A transaction starts with [tx], and considered a [task](https://github.com/vital
 #### Simple
 
 ```js
-db.tx(t => {
+db.tx(async t => {
         // this.ctx = transaction config + state context;
-        return t.batch([
-            t.none('UPDATE users SET active = $1 WHERE id = $2', [true, 123]),
-            t.none('INSERT INTO audit(status, id) VALUES($1, $2)', ['active', 123])
-        ]);
+        await t.none('UPDATE users SET active = $1 WHERE id = $2', [true, 123]);
+        await t.none('INSERT INTO audit(status, id) VALUES($1, $2)', ['active', 123]);
     })
-    .then(data => {
+    .then(() => {
         // success;
     })
     .catch(error => {
@@ -401,18 +399,18 @@ db.tx(t => {
 #### With Results
 
 ```js
-db.tx(t => {
+db.tx(async t => {
         // `t` and `this` here are the same;
         // this.ctx = transaction config + state context;
-        return t.batch([
-            t.one('INSERT INTO users(name) VALUES($1) RETURNING id', 'John'),
-            t.one('INSERT INTO events(code) VALUES($1) RETURNING id', 123)
-        ]);
+
+        const userId = await t.one('INSERT INTO users(name) VALUES($1) RETURNING id', 'John', a => a.id);
+        const eventId = await t.one('INSERT INTO events(code) VALUES($1) RETURNING id', 123, a => a.id);
+
+        return {userId, eventId};
     })
-    // using .spread(function(user, event)) is best here, if supported;
     .then(data => {
-        console.log(data[0].id); // print new user id;
-        console.log(data[1].id); // print new event id;
+        console.log(data.userId);
+        console.log(data.eventId);
     })
     .catch(error => {
         // error
@@ -424,24 +422,21 @@ See method [tx].
 #### Nested
 
 ```js
-db.tx(t1 => {
-        // this = t1 = transaction protocol context;
-        // this.ctx = transaction config + state context;
-        return this.batch([
-            t1.none('UPDATE users SET active = $1 WHERE id = $2', [true, 123]),
-            t1.none('INSERT INTO audit(status, id) VALUES($1, $2)', ['active', 123]),
-            t1.tx(t2 => {
-                // t2 = this != t1
-                return this.batch([
-                    t2.one('INSERT INTO users(name) VALUES($1) RETURNING id', 'John'),
-                    t2.one('INSERT INTO events(code) VALUES($1) RETURNING id', 123)
-                ]);
-            })
-        ]);
-    })
+db.tx(async t1 => {
+    // this = t1 = transaction protocol context;
+    // this.ctx = transaction config + state context;
+    await t1.none('UPDATE users SET active = $1 WHERE id = $2', [true, 123]);
+    await t1.none('INSERT INTO audit(status, id) VALUES($1, $2)', ['active', 123]);
+    return t1.tx(async t2 => {
+        // t2 = this != t1
+        const userId = await t2.one('INSERT INTO users(name) VALUES($1) RETURNING id', 'John', a => a.id);
+        const eventId = await t2.one('INSERT INTO events(code) VALUES($1) RETURNING id', 123, a => a.id);
+        return {userId, eventId};
+    });
+})
     .then(data => {
-        console.log(data[2][0].id); // print new user id;
-        console.log(data[2][1].id); // print new event id;
+        console.log(data.userId);
+        console.log(data.eventId);
     })
     .catch(error => {
         console.log('ERROR:', error);
@@ -450,14 +445,6 @@ db.tx(t1 => {
 
 NOTE: You can use `this` instead of parameters `t1` and `t2`.
 
-And if [Bluebird](https://github.com/petkaantonov/bluebird) is your promise library, you can replace the last `then` section with:
-```js
-    .get(2)
-    .spread((user, event) => {
-        console.log(user.id); // print new user id;
-        console.log(event.id); // print new event id;
-    })
-```
 Please be aware of the [limitations](https://github.com/vitaly-t/pg-promise#limitations) in the nested transactions support.
 
 #### Massive
