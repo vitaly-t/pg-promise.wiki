@@ -343,29 +343,11 @@ You can also pass an array as the return result from a function, if the array ne
 [Tasks](https://github.com/vitaly-t/pg-promise#tasks) are for executing multiple queries against the same connection. Also see method [task] and [Chaining Queries].
 
 ```js
-db.task(t => {
-        // this.ctx = task config + state context;
-        return t.one('SELECT * FROM users WHERE id = $1', 123)
-            .then(user => {
-                return t.any('SELECT * FROM events WHERE login = $1', user.name);
-            });
-    })
-    .then(events => {
-        // success;
-    })
-    .catch(error => {
-        // error;
-    });
-```
-
-The same example, using ES7 syntax:
-
-```js
 db.task(async t => {
-        // t.ctx = task config + state context;
-        let user = await t.one('SELECT * FROM users WHERE id = $1', 123);
-        return t.any('SELECT * FROM events WHERE login = $1', user.name);
-    })
+    // t.ctx = task config + state context;
+    const user = await t.one('SELECT * FROM users WHERE id = $1', 123);
+    return t.any('SELECT * FROM events WHERE login = $1', user.name);
+})
     .then(events => {
         // success;
     })
@@ -384,10 +366,10 @@ A transaction starts with [tx], and considered a [task](https://github.com/vital
 
 ```js
 db.tx(async t => {
-        // this.ctx = transaction config + state context;
-        await t.none('UPDATE users SET active = $1 WHERE id = $2', [true, 123]);
-        await t.none('INSERT INTO audit(status, id) VALUES($1, $2)', ['active', 123]);
-    })
+    // t.ctx = transaction config + state context;
+    await t.none('UPDATE users SET active = $1 WHERE id = $2', [true, 123]);
+    await t.none('INSERT INTO audit(status, id) VALUES($1, $2)', ['active', 123]);
+})
     .then(() => {
         // success;
     })
@@ -400,14 +382,14 @@ db.tx(async t => {
 
 ```js
 db.tx(async t => {
-        // `t` and `this` here are the same;
-        // this.ctx = transaction config + state context;
+    // `t` and `this` here are the same;
+    // this.ctx = transaction config + state context;
 
-        const userId = await t.one('INSERT INTO users(name) VALUES($1) RETURNING id', 'John', a => a.id);
-        const eventId = await t.one('INSERT INTO events(code) VALUES($1) RETURNING id', 123, a => a.id);
+    const userId = await t.one('INSERT INTO users(name) VALUES($1) RETURNING id', 'John', a => a.id);
+    const eventId = await t.one('INSERT INTO events(code) VALUES($1) RETURNING id', 123, a => a.id);
 
-        return {userId, eventId};
-    })
+    return {userId, eventId};
+})
     .then(data => {
         console.log(data.userId);
         console.log(data.eventId);
@@ -423,12 +405,12 @@ See method [tx].
 
 ```js
 db.tx(async t1 => {
-    // this = t1 = transaction protocol context;
-    // this.ctx = transaction config + state context;
+    // t1 = transaction protocol context;
+    // t1.ctx = transaction config + state context;
     await t1.none('UPDATE users SET active = $1 WHERE id = $2', [true, 123]);
     await t1.none('INSERT INTO audit(status, id) VALUES($1, $2)', ['active', 123]);
     return t1.tx(async t2 => {
-        // t2 = this != t1
+        // t2 != t1
         const userId = await t2.one('INSERT INTO users(name) VALUES($1) RETURNING id', 'John', a => a.id);
         const eventId = await t2.one('INSERT INTO events(code) VALUES($1) RETURNING id', 123, a => a.id);
         return {userId, eventId};
@@ -443,7 +425,7 @@ db.tx(async t1 => {
     });
 ```
 
-NOTE: You can use `this` instead of parameters `t1` and `t2`.
+NOTE: You can use `this` instead of parameters `t1` and `t2`, when using a regular function.
 
 Please be aware of the [limitations](https://github.com/vitaly-t/pg-promise#limitations) in the nested transactions support.
 
