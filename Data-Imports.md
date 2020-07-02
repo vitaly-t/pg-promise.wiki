@@ -109,15 +109,13 @@ And now the main implementation:
 
 ```js   
 db.tx('massive-insert', t => {
-    return t.sequence(index => {
-        return getNextData(t, index)
-            .then(data => {
-                if (data) {
-                    const insert = pgp.helpers.insert(data, cs);
-                    return t.none(insert);
-                }
-            });
-    });
+    const processData = data => {
+        if (data) {
+            const insert = pgp.helpers.insert(data, cs);
+            return t.none(insert);
+        }
+    };
+    return t.sequence(index => getNextData(t, index).then(processData));
 })
     .then(data => {
         // COMMIT has been executed
