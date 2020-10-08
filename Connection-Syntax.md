@@ -33,6 +33,8 @@ const cn = {
     user: 'user-name',
     password: 'user-password',
     max: 30 // use up to 30 connections
+
+    // types - in case you want to set custom type parsers on the pool level
 };
 
 const db = pgp(cn);
