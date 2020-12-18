@@ -538,7 +538,7 @@ db.connect()
             console.log('Received:', data);
             // data.payload = 'my payload string'
         });
-        return sco.none('LISTEN $1~', 'my-channel');
+        return sco.none('LISTEN $1:name', 'my-channel');
     })
     .catch(error => {
         console.log('Error:', error);
@@ -553,7 +553,7 @@ db.connect()
 Sending a notification example:
 
 ```js
-db.none('NOTIFY $1~, $2', ['my-channel', 'my payload string'])
+db.none('NOTIFY $1:name, $2', ['my-channel', 'my payload string'])
     .then(() => {
         console.log('Notification sent.');
     })
@@ -571,7 +571,7 @@ db.connect({direct: true})
             console.log('Received:', data);
             // data.payload = 'my payload string'
         });
-        return sco.none('LISTEN $1~', 'my-channel');
+        return sco.none('LISTEN $1:name', 'my-channel');
     })
     .catch(error => {
         console.log('Error:', error);
