@@ -437,7 +437,7 @@ Use method [sequence] when executing massive transactions, like bulk inserts, wi
 
 #### From Database
 
-You can use [pg-query-stream](https://github.com/brianc/node-pg-query-stream) - high-performance, read-only query streaming via cursor (doesn't work with [pgNative] option). Its [code example](https://github.com/brianc/node-pg-query-stream#use) can be re-implemented via **pg-promise** as follows:
+You can use [pg-query-stream](https://github.com/brianc/node-pg-query-stream) - high-performance, read-only query streaming via cursor (doesn't work with [pgNative] option). Its [code example](https://github.com/brianc/node-postgres/tree/master/packages/pg-query-stream) can be re-implemented via **pg-promise** as follows:
 
 ```js
 const QueryStream = require('pg-query-stream');
