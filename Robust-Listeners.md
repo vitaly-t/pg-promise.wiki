@@ -110,7 +110,7 @@ You must provide the correct database name in the query, and make sure to execut
 
 * To permanently disconnect, locate your PostgreSQL Server in the list of services, and stop it.
 
-* There are many TCP utilities that can help you disrupt communications on TCP level for your database port. PostgreSQL default port number is 5432.
+* There are many TCP utilities that can help you disrupt communications on TCP level for your database port.
 
 
 [Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
