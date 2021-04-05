@@ -77,7 +77,8 @@ function sendNotifications() {
     // send a notification to our listener every second:
     setInterval(() => {
         if (connection) {
-            connection.none('NOTIFY $1~, $2', ['my-channel', 'my payload string'])
+            // We execute LISTEN here just to emulate what's normally done by the server:
+            connection.none('NOTIFY $1:name, $2', ['my-channel', 'my payload string'])
                 .catch(error => {
                     console.log('Failed to Notify:', error); // unlikely to ever happen
                 })
