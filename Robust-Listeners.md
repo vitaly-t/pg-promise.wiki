@@ -21,9 +21,9 @@ function onNotification(data) {
     console.log('Received Payload:', data.payload);
 }
 
-function setListeners(client) {
+function setupListeners(client) {
     client.on('notification', onNotification);
-    return connection.none('LISTEN $1~', 'my-channel')
+    return connection.none('LISTEN $1:name', 'my-channel')
         .catch(error => {
             console.log(error); // unlikely to ever happen
         });
@@ -57,7 +57,7 @@ function reconnect(delay, maxAttempts) {
                 .then(obj => {
                     connection = obj; // global connection is now available
                     resolve(obj);
-                    return setListeners(obj.client);
+                    return setupListeners(obj.client);
                 })
                 .catch(error => {
                     console.log('Error Connecting:', error);
