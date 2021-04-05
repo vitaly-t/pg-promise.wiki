@@ -15,15 +15,17 @@ const pgp = require('pg-promise')({
 
 const db = pgp(cn); // Database Object
 
+const channel = 'my-channel'; // LISTEN - channel name
 let connection; // global connection for permanent event listeners
+let counter = 0; // payload counter, just for kicks
 
 function onNotification(data) {
-    console.log('Received Payload:', data.payload);
+    console.log(`Received Payload ${++counter}: ${data.payload}`);
 }
 
 function setupListeners(client) {
     client.on('notification', onNotification);
-    return connection.none('LISTEN $1:name', 'my-channel')
+    return connection.none('LISTEN ${channel:name}', {channel})
         .catch(error => {
             console.log(error); // unlikely to ever happen
         });
@@ -78,7 +80,9 @@ function sendNotifications() {
     setInterval(() => {
         if (connection) {
             // We execute LISTEN here just to emulate what's normally done by the server:
-            connection.none('NOTIFY $1:name, $2', ['my-channel', 'my payload string'])
+            const d = new Date();
+            const payload = `my-payload (${d.getHours()}:${d.getMinutes()}:${d.getSeconds()})`;
+            connection.none('NOTIFY ${channel:name}, ${payload}', {channel, payload})
                 .catch(error => {
                     console.log('Failed to Notify:', error); // unlikely to ever happen
                 })
