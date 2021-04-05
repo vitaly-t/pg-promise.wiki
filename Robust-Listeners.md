@@ -6,7 +6,7 @@ The application sets up one global connection with a `notification` listener in 
 
 ```js
 const cn = {
-    // Connection Details
+    // your connection details
 };
 
 const pgp = require('pg-promise')({
