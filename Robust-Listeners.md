@@ -60,7 +60,7 @@ function reconnect(delay, maxAttempts) {
                     return setupListeners(obj.client);
                 })
                 .catch(error => {
-                    console.log('Error Connecting:', error);
+                    console.log('Error Reconnecting:', error);
                     if (--maxAttempts) {
                         reconnect(delay, maxAttempts)
                             .then(resolve)
