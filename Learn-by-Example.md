@@ -439,26 +439,38 @@ Use method [sequence] when executing massive transactions, like bulk inserts, wi
 
 You can use [pg-query-stream](https://github.com/brianc/node-postgres/tree/master/packages/pg-query-stream) - high-performance, read-only query streaming via cursor (doesn't work with [pgNative] option). Its [code example](https://github.com/brianc/node-postgres/tree/master/packages/pg-query-stream) can be re-implemented via **pg-promise** as follows:
 
-```js
-const QueryStream = require('pg-query-stream');
-const JSONStream = require('JSONStream');
+```ts
+import QueryStream from 'pg-query-stream';
+import JSONStream from 'JSONStream';
 
 // you can also use pgp.as.format(query, values, options)
 // to format queries properly, via pg-promise;
 const qs = new QueryStream('SELECT * FROM users');
 
-db.stream(qs, s => {
-        // initiate streaming into the console:
-        s.pipe(JSONStream.stringify()).pipe(process.stdout);
-    })
-    .then(data => {
-        console.log('Total rows processed:', data.processed,
-            'Duration in milliseconds:', data.duration);
-    })
-    .catch(error => {
-        console.log('ERROR:', error);
-    });
+await db.stream(qs, s => {
+    s.pipe(JSONStream.stringify()).pipe(process.stdout);
+});
+//=> resolves with: {processed, duration}
 ```
+
+Here's another example, of streaming a query result into a CSV file:
+
+```ts
+import QueryStream from 'pg-query-stream';
+import CsvWriter from 'csv-write-stream';
+import {createWriteStream} from 'fs';
+
+const csv = new CsvWriter();
+const file = createWriteStream('out.csv');
+
+const qs = new QueryStream('select * from my_table');
+
+await db.stream(query, s => {
+    s.pipe(csv).pipe(file);
+});
+//=> resolves with: {processed, duration}
+```
+
 This can be very useful for large data outputs, like table exports. See [stream].
 
 #### Into Database
