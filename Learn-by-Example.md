@@ -477,10 +477,11 @@ This can be very useful for large data outputs, like table exports. See [stream]
 
 If you want to stream data into the database, have a look at [stream](http://vitaly-t.github.io/spex/tutorial-streaming.html) support within the [spex](https://github.com/vitaly-t/spex) library. Here's an example:
 
-```js
-const fs = require('fs');
+```ts
+import {createReadStream} from 'fs';
+
 const streamRead = pgp.spex.stream.read;
-const rs = fs.createReadStream('primes.txt');
+const rs = createReadStream('primes.txt');
 
 function receiver(_, data) {
     
@@ -497,15 +498,7 @@ function receiver(_, data) {
     return this.sequence(source, {dest});
 }
 
-db.tx(t => {
-    return streamRead.call(t, rs, receiver);
-})
-    .then(data => {
-        console.log('DATA:', data);
-    })
-    .catch(error => {
-        console.log('ERROR:', error);
-    });
+await db.tx(t => streamRead.call(t, rs, receiver));
 ```
 
 And you should be aware of the considerations made in the [Performance Boost].
