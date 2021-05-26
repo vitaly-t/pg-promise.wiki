@@ -26,7 +26,6 @@ This tutorial is to be used for quick reference and to help first time users get
 * [Streaming](#streaming)
   - [From Database](#from-database)
   - [Into Database](#into-database)
-  - [Mixing Up](#mixing-up)
 * [Other Recipes](#other-recipes)
   - [LISTEN / NOTIFY](#listen--notify)
   - [WHERE col IN (values)](#where-col-in-values)
@@ -502,30 +501,6 @@ await db.tx(t => streamRead.call(t, rs, receiver));
 ```
 
 And you should be aware of the considerations made in the [Performance Boost].
-
-#### Mixing Up
-
-Let's throw in together pg-promise streaming + [stream reading](http://vitaly-t.github.io/spex/tutorial-streaming.html) within [spex](https://github.com/vitaly-t/spex) and output the list of users into the console. The code example will look like this:
-
-```js
-const QueryStream = require('pg-query-stream');
-const streamRead = pgp.spex.stream.read;
-const qs = new QueryStream('SELECT * FROM users');
-
-function receiver(_, data) {
-    console.log('USER:', data[0]);
-}
-
-db.stream(qs, s => {
-        return streamRead(s, receiver);
-    })
-    .then(data => {
-        // success;
-    })
-    .catch(function (error) {
-        // error;
-    });
-```
 
 ## Other Recipes
 
