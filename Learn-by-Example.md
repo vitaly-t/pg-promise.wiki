@@ -471,7 +471,7 @@ await db.stream(query, s => {
 //=> resolves with: {processed, duration}
 ```
 
-This can be very useful for large data outputs, like table exports. See [stream].
+This can be very useful for large data outputs, like table exports. See [stream] method.
 
 #### Into Database
 
