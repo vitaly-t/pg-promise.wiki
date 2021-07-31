@@ -20,6 +20,7 @@ with configuration object, as below.
 - _number_ `max` - maximum size of the connection pool
 - _number_ `query_timeout` - query execution timeout
 - _boolean_ `keepAlive` - keep TCP alive
+- _boolean_ `allowExitOnIdle` - let process exit when pool is idle
 
 etc, there are more advanced parameters - `reapIntervalMillis`, `returnToHead`, `poolLog`, `parseInputDatesAsUTC`, `rows` and `statement_timeout`. You can check [the driver] for their usage.
 
