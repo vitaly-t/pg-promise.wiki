@@ -34,7 +34,7 @@ db.task(t => {
 
 And if the task requires a transaction, use method [tx] instead.
 
-If you do not follow the advised approach, your application will perform better under a light load, due to more connections allocated in parallel, but under a heavy load it will quickly deplete the connection pool, crippling scalability and thus performance of your application.
+If you do not follow the advised approach, your application will perform better under a light load, due to more connections allocated in parallel, but under a heavy load it will quickly deplete the connection pool, crippling scalability and performance of your application.
 
 ### EXTRAS
 
