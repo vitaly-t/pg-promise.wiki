@@ -79,7 +79,7 @@ function sendNotifications() {
     // send a notification to our listener every second:
     setInterval(() => {
         if (connection) {
-            // We execute LISTEN here just to emulate what's normally done by the server:
+            // We execute NOTIFY here just to emulate what's normally done by the server:
             const d = new Date();
             const payload = `my-payload (${d.getHours()}:${d.getMinutes()}:${d.getSeconds()})`;
             connection.none('NOTIFY ${channel:name}, ${payload}', {channel, payload})
