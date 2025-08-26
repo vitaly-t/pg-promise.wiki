@@ -41,32 +41,6 @@ You can support `pg-promise` through explicit dependencies (for the default), an
 
 ## extras
 
-**promises**
-
-When using `pg-promise` via `db` parameter, you have access to the underlying layer of promises:
-
-* `db.$config.promiseLib` - the promise library as configured by the client
-* `db.$config.promise` - the basic promise interface as used by `pg-promise`
-
-If you want to provide compatibility with any promise library configured by `pg-promise` client, you have to rely on the available basic promise interface:
-
-```js
-const $p = db.$config.promise; // your basic promise interface
-
-// for a new promise object:
-return $p(function(resolve, reject) {
-   // call resolve/reject as needed
-});
-
-// for a resolved promise:
-return $p.resolve(value);
-
-// for a rejected promise:
-return $p.reject(reason);
-```
-
-There are no other methods in the basic promise interface beside the ones shown above.
-
 **version**
 
 If you want to enforce the minimum-version requirement on the `db` parameter, you can use the following function:
