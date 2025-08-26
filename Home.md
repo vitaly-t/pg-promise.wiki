@@ -20,8 +20,6 @@
 
 [Common Mistakes](/vitaly-t/pg-promise/wiki/Common-Mistakes) - bad coding to avoid.
 
-[Promise Adapter](/vitaly-t/pg-promise/wiki/Promise-Adapter) - advanced support for promises.
-
 [Tags](/vitaly-t/pg-promise/wiki/tags) - better coding for tasks and transactions.
 
 [Integration](/vitaly-t/pg-promise/wiki/integration) - guidelines for integrating with reusable libraries.
