@@ -116,5 +116,16 @@ You must provide the correct database name in the query, and make sure to execut
 
 * There are many TCP utilities that can help you disrupt communications on TCP level for your database port.
 
+## UPDATE
+
+A basic listener in TypeScript, via `pg-promise`, would look like this:
+
+```ts
+async function listen(channel: string, cb: (data: string) => void): Promise<null> {
+    const sco = await db.connect({direct: true, onLost: () => listen(channel, cb)});
+    sco.client.on('notification', ({payload}) => cb(payload));
+    return sco.none('LISTEN $1~', channel);
+}
+```
 
 [Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
