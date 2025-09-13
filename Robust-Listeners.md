@@ -118,7 +118,7 @@ You must provide the correct database name in the query, and make sure to execut
 
 ## UPDATE
 
-A basic listener in TypeScript, via `pg-promise`, would look like this:
+A basic listener in TypeScript would look like this:
 
 ```ts
 async function listen(channel: string, cb: (data: string) => void): Promise<null> {
