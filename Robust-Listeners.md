@@ -223,8 +223,16 @@ listen(['channel_1', 'channel_2'], (msg: IListenMessage) => {
     });
 ```
 
-To further improve handling unreliable connections, you might even wrap `listen` into an `async-retry` logic, like [this one](https://github.com/vitaly-t/retry-async).
+To further improve handling unreliable connections, you might even wrap `listen` into an `async-retry` logic, like [this one](https://github.com/vitaly-t/retry-async):
 
+```ts
+function retryListen(channels: string[], cb: (msg: IListenMessage) => void): Promise<IListenResult> {
+    return retryAsync(() => listen(channels, cb), {
+        retry: 5, // retry up to 5 times
+        delay: s => (s.index + 1) * 500 // +500ms delay for each retry
+    });
+}
+```
 
 
 [Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
