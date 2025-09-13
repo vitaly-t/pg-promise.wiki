@@ -159,21 +159,53 @@ interface IListenMessage {
 
 interface IListenResult {
     cancel: (unlisten?: boolean) => Promise<void>;
-    onLostConnection?: (err: any, ctx: ILostContext) => void;
 }
 
-async function listen(channels: string[], cb: (msg: IListenMessage) => void) {
+interface IListenEvents {
+    onMessage: (msg: IListenMessage) => void;
+    onConnected?: (con: IConnected<{}, any>) => void;
+    onDisconnected?: (err: any, ctx: ILostContext) => void;
+    onFailedReconnect?: (err: any) => void;
+}
+
+async function listen(channels: string[], e?: IListenEvents): Promise<IListenResult> {
     const event = 'notification';
-    const handler = (m: IListenMessage) => cb({
+    const handler = (m: IListenMessage) => e?.onMessage({
         channel: m.channel,
         payload: m.payload,
         processId: m.processId
     });
-    let live = false;
-    const res: IListenResult = {
+    let con: IConnected<{}, any> | null = null;
+    const reconnect = async () => {
+        con = await db.connect({
+            direct: true,
+            onLost(err, ctx) {
+                con = null;
+                ctx.client.removeListener(event, handler);
+                if (typeof e?.onDisconnected === 'function') {
+                    e.onDisconnected(err, ctx);
+                }
+                reconnect()
+                    .catch(err => {
+                        if (typeof e?.onFailedReconnect === 'function') {
+                            e.onFailedReconnect(err);
+                        }
+                    });
+            }
+        });
+        con.client.on(event, handler);
+        await con.multi(pgp.helpers.concat(channels.map(a => ({
+            query: 'LISTEN $1:name',
+            values: [a]
+        }))));
+        if (typeof e?.onConnected === 'function') {
+            e.onConnected(con);
+        }
+    };
+    await reconnect();
+    return {
         async cancel(unlisten = false): Promise<void> {
-            if (live) {
-                live = false;
+            if (con) {
                 con.client.removeListener(event, handler);
                 if (unlisten) {
                     await con.multi(pgp.helpers.concat(channels.map(a => ({
@@ -182,52 +214,45 @@ async function listen(channels: string[], cb: (msg: IListenMessage) => void) {
                     }))));
                 }
                 con.done();
+                con = null;
             }
         }
     };
-    const con = await db.connect({
-        direct: true,
-        onLost(err, ctx) {
-            live = false;
-            ctx.client.removeListener(event, handler);
-            if (typeof res.onLostConnection === 'function') {
-                res.onLostConnection(err, ctx);
-            }
-            return listen(channels, cb);
-        }
-    });
-    con.client.on(event, handler);
-    await con.multi(pgp.helpers.concat(channels.map(a => ({
-        query: 'LISTEN $1:name',
-        values: [a]
-    }))));
-    live = true;
-    return res;
 }
 ```
 
 **Usage Example**
 
 ```ts
-listen(['channel_1', 'channel_2'], (msg: IListenMessage) => {
-    console.log(msg); // log messages from 2 channels
-})
+const listenEvents: IListenEvents = {
+    onMessage(msg) {
+        console.log(msg); // log messages from 2 channels
+    },
+    onConnected(con: IConnected<{}, any>) {
+        console.log('*** Connected ***');
+    },
+    onDisconnected(err: any, ctx: ILostContext) {
+        console.log('*** Disconnected:', err.message);
+    },
+    onFailedReconnect(err: any) {
+        console.error('*** Reconnect Failed:', err.message);
+    }
+};
+
+listen(['mychannel', 'mychannel_2'], listenEvents)
     .then((r: IListenResult) => {
-        console.log('*** Listening Started ***');
-        r.onLostConnection = (err, e) => {
-            console.log('Lost Connection:', err.message);
-        };
+        console.log('*** Initial Connection ***');
     })
-    .catch((err: any) => {
-        console.error('Failed Connection:', err.message);
+    .catch((e: any) => {
+        console.error('Failed Connection:', e.message)
     });
 ```
 
-To further improve handling unreliable connections, you might even wrap `listen` into an `async-retry` logic, like [this one](https://github.com/vitaly-t/retry-async):
+To further improve handling unreliable initial connections, you might want to wrap `listen` into an `async-retry` logic, like [this one](https://github.com/vitaly-t/retry-async):
 
 ```ts
-function retryListen(channels: string[], cb: (msg: IListenMessage) => void): Promise<IListenResult> {
-    return retryAsync(() => listen(channels, cb), {
+function retryListen(channels: string[], e?: IListenEvents): Promise<IListenResult> {
+    return retryAsync(() => listen(channels, e), {
         retry: 5, // retry up to 5 times
         delay: s => (s.index + 1) * 500 // +500ms delay for each retry
     });
