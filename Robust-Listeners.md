@@ -238,7 +238,7 @@ listen(['channel_1', 'channel_2'], listenEvents)
         console.log('*** Initial Connection ***');
     })
     .catch((e: any) => {
-        console.error('Failed Connection:', e.message)
+        console.error('Initial Connection Failed:', e.message)
     });
 ```
 
@@ -248,7 +248,7 @@ To further improve handling unreliable initial connections, you might wrap `list
 function retryListen(channels: string[], e?: IListenEvents): Promise<IListenResult> {
     return retryAsync(() => listen(channels, e), {
         retry: 5, // retry up to 5 times
-        delay: s => (s.index + 1) * 500 // +500ms delay for each retry
+        delay: s => (s.index + 1) * 1000 // +1s delay for each retry
     });
 }
 ```
