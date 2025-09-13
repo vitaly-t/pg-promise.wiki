@@ -158,12 +158,12 @@ interface IListenMessage {
 }
 
 interface IListenResult {
-    cancel: (unlisten?: boolean) => Promise<void>;
+    cancel: (unlisten?: boolean) => Promise<boolean>;
 }
 
 interface IListenEvents {
     onMessage: (msg: IListenMessage) => void;
-    onConnected?: (con: IConnected<{}, any>) => void;
+    onConnected?: (con: IConnected<{}, any>, count: number) => void;
     onDisconnected?: (err: any, ctx: ILostContext) => void;
     onFailedReconnect?: (err: any) => void;
 }
@@ -175,6 +175,7 @@ async function listen(channels: string[], e?: IListenEvents): Promise<IListenRes
         payload: m.payload,
         processId: m.processId
     });
+    let count = 0;
     let con: IConnected<{}, any> | null = null;
     const reconnect = async () => {
         con = await db.connect({
@@ -199,12 +200,12 @@ async function listen(channels: string[], e?: IListenEvents): Promise<IListenRes
             values: [a]
         }))));
         if (typeof e?.onConnected === 'function') {
-            e.onConnected(con);
+            e.onConnected(con, ++count);
         }
     };
     await reconnect();
     return {
-        async cancel(unlisten = false): Promise<void> {
+        async cancel(unlisten = false): Promise<boolean> {
             if (con) {
                 con.client.removeListener(event, handler);
                 if (unlisten) {
@@ -215,7 +216,9 @@ async function listen(channels: string[], e?: IListenEvents): Promise<IListenRes
                 }
                 con.done();
                 con = null;
+                return true;
             }
+            return false;
         }
     };
 }
@@ -228,19 +231,19 @@ const listenEvents: IListenEvents = {
     onMessage(msg: IListenMessage) {
         console.log(msg); // log messages from 2 channels
     },
-    onConnected(con: IConnected<{}, any>) {
-        console.log('*** Connected ***');
+    onConnected(con: IConnected<{}, any>, count: number) {
+        console.log(`*** Connected: ${count} time(s) ***`);
     },
     onDisconnected(err: any, ctx: ILostContext) {
         console.log('*** Disconnected:', err.message);
     },
     onFailedReconnect(err: any) {
-        // Listening terminated: cannot reconnect
-        console.error('*** Reconnect Failed:', err.message);
+        // Listening Terminated: cannot reconnect
+        console.error('*** Reconnect Failed:', err. Message);
     }
 };
 
-listen(['mychannel', 'mychannel_2'], listenEvents)
+listen(['channel_1', 'channel_2'], listenEvents)
     .then((r: IListenResult) => {
         console.log('*** Initial Connection ***');
     })
