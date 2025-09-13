@@ -201,4 +201,20 @@ async function listen(channels: string[], cb: (msg: IListenMessage) => void) {
 }
 ```
 
+**Usage Example**
+
+```ts
+listen(['channel_1', 'channel_2'], (msg: IListenMessage) => {
+    console.log(msg); // log messages from 2 channels
+})
+    .then((r: IListenResult) => {
+        console.log('*** Listening Started ***');
+        r.onLostConnection = (err, e) => {
+            console.log('Lost Connection:', err. Message);
+        };
+    })
+    .catch((e: any) => {
+        console. Error('Failed Connection:', e.message)
+    });
+```
 [Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
