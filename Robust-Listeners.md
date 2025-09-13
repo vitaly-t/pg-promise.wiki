@@ -242,7 +242,7 @@ listen(['channel_1', 'channel_2'], listenEvents)
     });
 ```
 
-To further improve handling unreliable initial connections, you might wrap `listen` into an `async-retry` logic, like [this one](https://github.com/vitaly-t/retry-async):
+To further improve handling unreliable initial connections, you might wrap `listen` into a `retry-async` logic, like [this one](https://github.com/vitaly-t/retry-async):
 
 ```ts
 function retryListen(channels: string[], e?: IListenEvents): Promise<IListenResult> {
@@ -255,7 +255,7 @@ function retryListen(channels: string[], e?: IListenEvents): Promise<IListenResu
 
 And/or you can change `listen` handling reconnections to use `async-retry` logic, so it can keep retrying broken connections as you like.
 
-Check out a [complete example app](https://gist.github.com/vitaly-t/57cfddf3436167a98eb7fd164c4eff13) with `asyncRetry` integrated into `listen` logic.
+Check out a [complete example app](https://gist.github.com/vitaly-t/57cfddf3436167a98eb7fd164c4eff13) with `retryAsync` integrated into `listen` logic.
 
 **TIP** ☝️
 
