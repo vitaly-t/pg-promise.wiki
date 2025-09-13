@@ -161,20 +161,20 @@ async function listen(channels: string[], cb: (msg: IListenMessage) => void) {
     let live = false;
     const con = await db.connect({
         direct: true,
-        onLost: (err, e) => {
+        onLost(err, e) {
             live = false;
             e.client.removeListener(event, handler);
             return listen(channels, cb);
         }
     });
     con.client.on(event, handler);
-    await con.multi(pgp.helpers.concat(channels. Map(a => ({
+    await con.multi(pgp.helpers.concat(channels.map(a => ({
         query: 'LISTEN $1:name',
         values: [a]
     }))));
     live = true;
     return {
-        cancel: (async (unlisten = false): Promise<void> => {
+        async cancel(unlisten = false): Promise<void> {
             if (live) {
                 live = false;
                 con.client.removeListener(event, handler);
@@ -186,7 +186,7 @@ async function listen(channels: string[], cb: (msg: IListenMessage) => void) {
                 }
                 con.done();
             }
-        })
+        }
     };
 }
 ```
