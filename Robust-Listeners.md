@@ -1,3 +1,7 @@
+**NOTE:** This all will be thrown away soon, as I started working on [pg-listener], which is what you should be using instead.
+
+---
+
 For a more up-to-date approach (in TypeScript) see the [UPDATE](#update) at the bottom.
 
 ---
@@ -264,3 +268,4 @@ Check out a [complete example app](https://gist.github.com/vitaly-t/57cfddf34361
 
 [Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
 [node-postgres]:https://github.com/brianc/node-postgres
+[pg-listener]:https://github.com/vitaly-t/pg-listener
