@@ -225,7 +225,7 @@ async function listen(channels: string[], e?: IListenEvents): Promise<IListenRes
 
 ```ts
 const listenEvents: IListenEvents = {
-    onMessage(msg) {
+    onMessage(msg: IListenMessage) {
         console.log(msg); // log messages from 2 channels
     },
     onConnected(con: IConnected<{}, any>) {
@@ -235,6 +235,7 @@ const listenEvents: IListenEvents = {
         console.log('*** Disconnected:', err.message);
     },
     onFailedReconnect(err: any) {
+        // Listening terminated: cannot reconnect
         console.error('*** Reconnect Failed:', err.message);
     }
 };
