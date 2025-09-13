@@ -217,4 +217,5 @@ listen(['channel_1', 'channel_2'], (msg: IListenMessage) => {
         console. Error('Failed Connection:', e.message)
     });
 ```
+
 [Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
