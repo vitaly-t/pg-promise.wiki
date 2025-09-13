@@ -214,7 +214,7 @@ listen(['channel_1', 'channel_2'], (msg: IListenMessage) => {
         };
     })
     .catch((e: any) => {
-        console. Error('Failed Connection:', e.message)
+        console.error('Failed Connection:', e.message);
     });
 ```
 
