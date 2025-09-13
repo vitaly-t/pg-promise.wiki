@@ -210,7 +210,7 @@ listen(['channel_1', 'channel_2'], (msg: IListenMessage) => {
     .then((r: IListenResult) => {
         console.log('*** Listening Started ***');
         r.onLostConnection = (err, e) => {
-            console.log('Lost Connection:', err. Message);
+            console.log('Lost Connection:', err.message);
         };
     })
     .catch((e: any) => {
