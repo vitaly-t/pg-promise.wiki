@@ -137,7 +137,7 @@ async function listen(channel: string, cb: (data: string) => void): Promise<null
 However, it has a number of shortcomings:
 
 * It cannot handle more than one channel listening on the connection
-* It can leak even-emitter connections, which can create a problem after a number of disconnections
+* It can leak event-emitter connections, which can create a problem after a number of disconnections
 * No error notification on lost connections
 * It doesn't let you stop listening
 
