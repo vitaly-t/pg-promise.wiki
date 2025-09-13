@@ -223,7 +223,7 @@ listen(['channel_1', 'channel_2'], (msg: IListenMessage) => {
     });
 ```
 
-For better handling of unreliable connections, you might even wrap `listen` into an `async-retry` logic, like [this one](https://github.com/vitaly-t/retry-async).
+To further improve handling unreliable connections, you might even wrap `listen` into an `async-retry` logic, like [this one](https://github.com/vitaly-t/retry-async).
 
 
 
