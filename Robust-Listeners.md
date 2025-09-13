@@ -120,7 +120,7 @@ You must provide the correct database name in the query, and make sure to execut
 
 Here are some updates, for 2025, in TypeScript.
 
-A basic listener in TypeScript would look like this:
+A basic listener in TypeScript can be implemented like this:
 
 ```ts
 async function listen(channel: string, cb: (data: string) => void): Promise<null> {
@@ -130,11 +130,19 @@ async function listen(channel: string, cb: (data: string) => void): Promise<null
 }
 ```
 
-Here's a bit more serios implementation, with support for:
+However, it has a number of shortcomings:
+
+* It cannot handle more than one channel listening on the connection
+* It can leak even-emitter connections, which can create a problem after a number of disconnections
+* It doesn't let you stop listening
+
+In all, it is only good as a quick test :)
+
+Below is a bit more serios implementation, with support for:
 
 * Multi-channel listening on one connection
 * Watching and removing event notifications
-* Support for cancelling listening, with optional un-listening
+* Support for cancelling, with optional un-listening
 
 ```ts
 interface IListenMessage {
@@ -160,7 +168,7 @@ async function listen(channels: string[], cb: (msg: IListenMessage) => void) {
         }
     });
     con.client.on(event, handler);
-    await con.multi(pgp.helpers.concat(channels.map(a => ({
+    await con.multi(pgp.helpers.concat(channels. Map(a => ({
         query: 'LISTEN $1:name',
         values: [a]
     }))));
