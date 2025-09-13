@@ -118,6 +118,8 @@ You must provide the correct database name in the query, and make sure to execut
 
 ## UPDATE
 
+Here are some updates, for 2025, in TypeScript.
+
 A basic listener in TypeScript would look like this:
 
 ```ts
@@ -125,6 +127,59 @@ async function listen(channel: string, cb: (data: string) => void): Promise<null
     const sco = await db.connect({direct: true, onLost: () => listen(channel, cb)});
     sco.client.on('notification', ({payload}) => cb(payload));
     return sco.none('LISTEN $1~', channel);
+}
+```
+
+Here's a bit more serios implementation, with support for:
+
+* Multi-channel listening on one connection
+* Watching and removing event notifications
+* Support for cancelling listening, with optional un-listening
+
+```ts
+interface IListenMessage {
+    channel: string;
+    payload: string;
+    processId: number;
+}
+
+async function listen(channels: string[], cb: (msg: IListenMessage) => void) {
+    const event = 'notification';
+    const handler = (m: IListenMessage) => cb({
+        channel: m.channel,
+        payload: m.payload,
+        processId: m.processId
+    });
+    let live = false;
+    const con = await db.connect({
+        direct: true,
+        onLost: (err, e) => {
+            live = false;
+            e.client.removeListener(event, handler);
+            return listen(channels, cb);
+        }
+    });
+    con.client.on(event, handler);
+    await con.multi(pgp.helpers.concat(channels.map(a => ({
+        query: 'LISTEN $1:name',
+        values: [a]
+    }))));
+    live = true;
+    return {
+        cancel: (async (unlisten = false): Promise<void> => {
+            if (live) {
+                live = false;
+                con.client.removeListener(event, handler);
+                if (unlisten) {
+                    await con.multi(pgp.helpers.concat(channels.map(a => ({
+                        query: 'UNLISTEN $1:name',
+                        values: [a]
+                    }))));
+                }
+                con.done();
+            }
+        })
+    };
 }
 ```
 
