@@ -1,4 +1,4 @@
-For a more up-to-date approach (in TypeScript) see the [UPDATE](#update).
+For a more up-to-date approach (in TypeScript) see the [UPDATE](#update) at the bottom.
 
 ---
 
@@ -138,9 +138,10 @@ However, it has a number of shortcomings:
 
 * It cannot handle more than one channel listening on the connection
 * It can leak even-emitter connections, which can create a problem after a number of disconnections
+* No error notification on lost connections
 * It doesn't let you stop listening
 
-In all, it is only good as a quick test :)
+In all, it is only good as a quick test, but not for real-world use.
 
 Below is a bit more serios implementation, with support for:
 
