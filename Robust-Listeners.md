@@ -1,3 +1,7 @@
+For a more up-to-date approach (in TypeScript) see the [update]:#update
+
+---
+
 Below is a complete demo application that shows how to automatically re-connect a global direct connection with permanent event listeners in it, should the physical connection fail.
 
 The demo makes use of option `onLost` of [Database.connect] method.
