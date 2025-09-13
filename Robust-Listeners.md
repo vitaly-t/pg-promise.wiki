@@ -1,4 +1,4 @@
-For a more up-to-date approach (in TypeScript) see the [update]:#update
+For a more up-to-date approach (in TypeScript) see the [update](#update)
 
 ---
 
