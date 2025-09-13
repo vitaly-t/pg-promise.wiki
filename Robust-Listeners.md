@@ -253,7 +253,7 @@ function retryListen(channels: string[], e?: IListenEvents): Promise<IListenResu
 }
 ```
 
-And/or you can change `listen` handling reconnections to use `async-retry` logic, so it can keep retrying broken connections as you like.
+And/or you can change `listen` handling reconnections to use `async-retry` logic, so it can keep retrying broken connections as you like. Best yet, read on the complete demo with that...
 
 Check out a [complete example app](https://gist.github.com/vitaly-t/57cfddf3436167a98eb7fd164c4eff13) with `retryAsync` integrated into the `listen` logic. It is by far the best and most reliable approach to handling connectivity-related issues.
 
