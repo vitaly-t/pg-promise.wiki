@@ -236,7 +236,7 @@ function retryListen(channels: string[], cb: (msg: IListenMessage) => void): Pro
 
 **TIP** ☝️
 
-> Database-connection options `keepAlive` / `keepAliveInitialDelayMillis` should be used with listeners.
+> Database-connection options `keepAlive` / `keepAliveInitialDelayMillis` should be used with listeners, to prevent the connection from dying after not receiving any events for an extended period of time.
 <br/>Check the [node-postgres] driver.
 
 [Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
