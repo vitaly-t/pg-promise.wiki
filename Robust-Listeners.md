@@ -142,6 +142,7 @@ Below is a bit more serios implementation, with support for:
 
 * Multi-channel listening on one connection
 * Watching and removing event notifications
+* Getting notified of lost connections
 * Support for cancelling, with optional un-listening
 
 ```ts
