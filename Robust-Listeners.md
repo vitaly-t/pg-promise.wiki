@@ -169,7 +169,6 @@ interface IListenEvents {
 }
 
 async function listen(channels: string[], e?: IListenEvents): Promise<IListenResult> {
-    const event = 'notification';
     const handler = (m: IListenMessage) => e?.onMessage({
         channel: m.channel,
         payload: m.payload,
@@ -182,32 +181,23 @@ async function listen(channels: string[], e?: IListenEvents): Promise<IListenRes
             direct: true,
             onLost(err, ctx) {
                 con = null;
-                ctx.client.removeListener(event, handler);
-                if (typeof e?.onDisconnected === 'function') {
-                    e.onDisconnected(err, ctx);
-                }
-                reconnect()
-                    .catch(err => {
-                        if (typeof e?.onFailedReconnect === 'function') {
-                            e.onFailedReconnect(err);
-                        }
-                    });
+                ctx.client.removeListener('notification', handler);
+                e?.onDisconnected?.(err, ctx);
+                reconnect().catch(err => e?.onFailedReconnect?.(err));
             }
         });
-        con.client.on(event, handler);
+        con.client.on('notification', handler);
         await con.multi(pgp.helpers.concat(channels.map(a => ({
             query: 'LISTEN $1:name',
             values: [a]
         }))));
-        if (typeof e?.onConnected === 'function') {
-            e.onConnected(con, ++count);
-        }
+        e?.onConnected?.(con, ++count);
     };
     await reconnect();
     return {
         async cancel(unlisten = false): Promise<boolean> {
             if (con) {
-                con.client.removeListener(event, handler);
+                con.client.removeListener('notification', handler);
                 if (unlisten) {
                     await con.multi(pgp.helpers.concat(channels.map(a => ({
                         query: 'UNLISTEN $1:name',
