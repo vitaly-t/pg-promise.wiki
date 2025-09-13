@@ -229,7 +229,7 @@ const listenEvents: IListenEvents = {
     },
     onFailedReconnect(err: any) {
         // Listening Terminated: cannot reconnect
-        console.error('*** Reconnect Failed:', err. Message);
+        console.error('*** Reconnect Failed:', err.message);
     }
 };
 
