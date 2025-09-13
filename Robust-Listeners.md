@@ -143,7 +143,7 @@ However, it has a number of shortcomings:
 
 In all, it is only good as a quick test, but not for real-world use.
 
-Below is a bit more serios implementation, with support for:
+Below is a complete implementation, with support for:
 
 * Multi-channel listening on one connection
 * Watching and removing event notifications
