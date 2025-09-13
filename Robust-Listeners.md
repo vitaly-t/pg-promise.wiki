@@ -151,6 +151,11 @@ interface IListenMessage {
     processId: number;
 }
 
+interface IListenResult {
+    cancel: (unlisten?: boolean) => Promise<void>;
+    onLostConnection?: (err: any, ctx: ILostContext) => void;
+}
+
 async function listen(channels: string[], cb: (msg: IListenMessage) => void) {
     const event = 'notification';
     const handler = (m: IListenMessage) => cb({
@@ -159,21 +164,7 @@ async function listen(channels: string[], cb: (msg: IListenMessage) => void) {
         processId: m.processId
     });
     let live = false;
-    const con = await db.connect({
-        direct: true,
-        onLost(err, e) {
-            live = false;
-            e.client.removeListener(event, handler);
-            return listen(channels, cb);
-        }
-    });
-    con.client.on(event, handler);
-    await con.multi(pgp.helpers.concat(channels.map(a => ({
-        query: 'LISTEN $1:name',
-        values: [a]
-    }))));
-    live = true;
-    return {
+    const res: IListenResult = {
         async cancel(unlisten = false): Promise<void> {
             if (live) {
                 live = false;
@@ -188,6 +179,24 @@ async function listen(channels: string[], cb: (msg: IListenMessage) => void) {
             }
         }
     };
+    const con = await db.connect({
+        direct: true,
+        onLost(err, ctx) {
+            live = false;
+            ctx.client.removeListener(event, handler);
+            if (typeof res.onLostConnection === 'function') {
+                res.onLostConnection(err, ctx);
+            }
+            return listen(channels, cb);
+        }
+    });
+    con.client.on(event, handler);
+    await con.multi(pgp.helpers.concat(channels.map(a => ({
+        query: 'LISTEN $1:name',
+        values: [a]
+    }))));
+    live = true;
+    return res;
 }
 ```
 
