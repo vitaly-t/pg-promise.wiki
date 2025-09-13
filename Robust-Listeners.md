@@ -254,19 +254,18 @@ function retryListen(channels: string[], e?: IListenEvents): Promise<IListenResu
 ```
 
 And/or you can change `listen` handling reconnections to use `async-retry` logic, so it can keep retrying broken connections as you like.
-<br/>
 To that end, replace `onLost` implementation like this:
 
 ```ts
-    onLost(err, ctx) {
-        con = null;
-        ctx.client.removeListener('notification', handler);
-        e?.onDisconnected?.(err, ctx);
-        retryAsync(reconnect, {
-            retry: 5,
-            delay: s => (s.index + 1) * 500
-        }).catch(err => e?.onFailedReconnect?.(err));
-    }
+onLost(err, ctx) {
+    con = null;
+    ctx.client.removeListener('notification', handler);
+    e?.onDisconnected?.(err, ctx);
+    retryAsync(reconnect, {
+        retry: 5,
+        delay: s => (s.index + 1) * 500
+    }).catch(err => e?.onFailedReconnect?.(err));
+}
 ```
 
 **TIP** ☝️
