@@ -218,9 +218,13 @@ listen(['channel_1', 'channel_2'], (msg: IListenMessage) => {
             console.log('Lost Connection:', err.message);
         };
     })
-    .catch((e: any) => {
-        console.error('Failed Connection:', e.message);
+    .catch((err: any) => {
+        console.error('Failed Connection:', err.message);
     });
 ```
+
+For better handling of unreliable connections, you might even wrap `listen` into an `async-retry` logic, like [this one](https://github.com/vitaly-t/retry-async).
+
+
 
 [Database.connect]: http://vitaly-t.github.io/pg-promise/Database.html#connect
