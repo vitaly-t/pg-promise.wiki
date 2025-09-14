@@ -2,7 +2,7 @@ Use the new [pg-listener] to listen for notifications and auto-handling connecti
 
 It is much better than any options that were listed here. Therefore, they are all deleted.
 
-## Testing Connectivity
+### Testing Connectivity
 
 In order to test your code properly, you need to manually disrupt DB communications.
 
