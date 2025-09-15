@@ -506,6 +506,11 @@ And you should be aware of the considerations made in the [Performance Boost].
 
 #### LISTEN / NOTIFY
 
+**IMPORTANT:** All code and examples below are for academic purposes only. Any real-world application should use [pg-listener]
+for dealing with `LISTEN` / `NOTIFY` requests, because of the complexity of reliably maintaining and restoring connectivity.
+
+---
+
 * **Temporary listener**, using the connection pool: listening will stop when the connection pool releases the physical connection, due to inactivity (see [idleTimeoutMillis]) or a connectivity error.
 
 ```js
@@ -558,8 +563,6 @@ db.connect({direct: true})
     });
 ```
 i.e. the difference is that we use `{direct: true}` to create a separate `Client`, plus we never release the connection. 
-
-However, we can still save `sco` and call `sco.done()` at some point, if we want to shut down the channel. For example, if the physical connection fails, you will need to re-create the connection and set up your listeners again. For a complete example, see [Robust Listeners].
 
 See also: [connect], [UNLISTEN]
 
@@ -709,3 +712,4 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [Performance Boost]:https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost
 [Robust Listeners]:https://github.com/vitaly-t/pg-promise/wiki/Robust-Listeners
 [Data Imports]:https://github.com/vitaly-t/pg-promise/wiki/Data-Imports
+[pg-listener]:https://github.com/vitaly-t/pg-listener
