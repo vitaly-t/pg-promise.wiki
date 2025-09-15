@@ -506,7 +506,7 @@ And you should be aware of the considerations made in the [Performance Boost].
 
 #### LISTEN / NOTIFY
 
-**IMPORTANT:** All code and examples below are for academic purposes only. Any real-world application should use [pg-listener]
+**IMPORTANT:**<br/>All code and examples below are for academic purposes only. Any real-world application should use [pg-listener]
 for dealing with `LISTEN` / `NOTIFY` requests, because of the complexity of reliably maintaining and restoring connectivity.
 
 ---
