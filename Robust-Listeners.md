@@ -1,4 +1,4 @@
-Use the new [pg-listener] to listen to notifications and auto-handling connection issues.
+Use the new [pg-listener] to listen to notifications and for auto-handling connection issues.
 
 It is much better than any options that were listed here. Therefore, they are all gone.
 
