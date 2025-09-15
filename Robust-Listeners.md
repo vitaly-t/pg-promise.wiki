@@ -1,6 +1,6 @@
 Use the new [pg-listener] to listen for notifications and auto-handling connection issues.
 
-It is much better than any options that were listed here. Therefore, they are all deleted.
+It is much better than any options that were listed here. Therefore, they are all gone.
 
 ---
 
