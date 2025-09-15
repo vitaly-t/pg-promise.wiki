@@ -547,7 +547,7 @@ db.none('NOTIFY $1:name, $2', ['my-channel', 'my payload string'])
     });
 ```
 
-* **Permanent listener**, outside of the connection pool: listening will never stop, unless the physical connection fails, or if you call `sco.done()` to release it. See also [Robust Listeners].
+* **Permanent listener**, outside of the connection pool: listening will never stop, unless the physical connection fails, or if you call `sco.done()` to release it.
 
 ```js
 db.connect({direct: true})
@@ -710,6 +710,5 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [Generators]:https://github.com/vitaly-t/pg-promise#generators
 [ES6 generators]:https://github.com/vitaly-t/pg-promise#generators
 [Performance Boost]:https://github.com/vitaly-t/pg-promise/wiki/Performance-Boost
-[Robust Listeners]:https://github.com/vitaly-t/pg-promise/wiki/Robust-Listeners
 [Data Imports]:https://github.com/vitaly-t/pg-promise/wiki/Data-Imports
 [pg-listener]:https://github.com/vitaly-t/pg-listener
