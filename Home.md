@@ -10,7 +10,7 @@
 
 [Data Imports](/vitaly-t/pg-promise/wiki/Data-Imports) - how to properly import data.
 
-[Robust Listeners](/vitaly-t/pg-promise/wiki/Robust-Listeners) - fail-proof approach to global event listeners.
+[Robust Listeners](/vitaly-t/pg-promise/wiki/Robust-Listeners) - fail-proof approach to event listeners.
 
 [Performance Boost](/vitaly-t/pg-promise/wiki/Performance-Boost) - query performance optimization.
 
