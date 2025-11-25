@@ -154,7 +154,7 @@ See also: [ParameterizedQuery], [QueryFile].
 
 #### Raw Result
 
-When you want to access the original [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L15) object for properties like [rowCount](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L17) (number of affected rows) or the [fields](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L20) (column details), use method `result(query, values)` to bypass the result verification and resolve with the [Result](https://github.com/brianc/node-postgres/blob/master/lib/result.js#L15) object passed from [PG](https://github.com/brianc/node-postgres).
+When you want to access the original [Result] object for properties like `rowCount` (number of affected rows) or the `fields` (column details), use method `result(query, values)` to bypass the result verification and resolve with the [Result] object passed from [PG](https://github.com/brianc/node-postgres).
 
 ```js
 // delete all inactive users;
@@ -701,6 +701,7 @@ See [complete usage example](https://github.com/vitaly-t/pg-promise/blob/master/
 [manyOrNone]:http://vitaly-t.github.io/pg-promise/Database.html#manyOrNone
 [any]:http://vitaly-t.github.io/pg-promise/Database.html#any
 [result]:http://vitaly-t.github.io/pg-promise/Database.html#result
+[Result]:https://node-postgres.com/apis/result
 [multi]:http://vitaly-t.github.io/pg-promise/Database.html#multi
 [multiResult]:http://vitaly-t.github.io/pg-promise/Database.html#multiResult
 [stream]:http://vitaly-t.github.io/pg-promise/Database.html#stream
